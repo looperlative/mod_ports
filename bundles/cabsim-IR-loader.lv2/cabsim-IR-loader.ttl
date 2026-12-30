@@ -70,7 +70,7 @@
             foaf:mbox <mailto:bram@moddevices.com> ;
             foaf:name "MOD" ] ;
     doap:name "IR loader cabsim" ;
-    rdfs:comment "A speaker cabinet simulator that loads an impulse response (IR) file. It is silent until you choose one: put your files in the \"Speaker Cabinet IRs\" folder. It uses the first 42.7 ms of the file and converts other sample rates to 48 kHz, so trim any silence at the start." .
+    rdfs:comment "A speaker cabinet simulator that loads an impulse response (IR) file. It is silent until you choose one in the pedal's settings: put your files in the \"Speaker Cabinets IRs\" folder first. It uses about the first 40 ms of the file and converts other sample rates to 48 kHz, so trim any silence at the start." .
 
 <http://moddevices.com/plugins/mod-devel/cabsim-IR-loader#ir> a lv2:Parameter ;
     rdfs:label "Impulse Response" ;

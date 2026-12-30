@@ -321,8 +321,9 @@ def prepare(job):
 
 
 STATE = rdflib.Namespace('http://lv2plug.in/ns/ext/state#')
-CABSIM = ('A speaker cabinet simulator that loads an impulse response (IR) file. It is silent until you choose one: put your files in the '
-          '"Speaker Cabinet IRs" folder. It uses the first 42.7 ms of the file and converts other sample rates to 48 kHz, so trim any silence at the start.')
+CABSIM = ('A speaker cabinet simulator that loads an impulse response (IR) file. It is silent until you choose one in the pedal\'s settings: '
+          'put your files in the "Speaker Cabinets IRs" folder first. It uses about the first 40 ms of the file and converts other sample '
+          'rates to 48 kHz, so trim any silence at the start.')
 BRANDS = {'airwindows': 'Airwindows', 'ams-lv2-labs': 'AMS', 'rkrlv2': 'Rakarrack', 'beatslash-lv2-labs': 'BeatSlash', 'deteriorate-lv2-labs': 'Deteriorate',
           'guitarix': 'Guitarix', 'artyfx': 'OpenAV', 'artyfx-labs': 'OpenAV', 'aether': "Dougal Stewart", 'dragonfly-reverb': 'Dragonfly'}
 
