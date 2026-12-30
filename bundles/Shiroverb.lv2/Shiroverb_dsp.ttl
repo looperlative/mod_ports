@@ -1,0 +1,143 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix epp: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/ninodewit/SHIRO-Plugins/plugins/shiroverb> a lv2:Plugin,
+        lv2:ReverbPlugin ;
+    lv2:extensionData <http://lv2plug.in/ns/ext/state#interface> ;
+    lv2:microVersion 2 ;
+    lv2:minorVersion 2 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength> ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/ninodewit/SHIRO-Plugins/plugins/shiroverb#group_reverb> ;
+            units:unit units:m ;
+            lv2:default 150.000000 ;
+            lv2:index 8 ;
+            lv2:maximum 300.000000 ;
+            lv2:minimum 1.000000 ;
+            lv2:name "roomsize" ;
+            lv2:symbol "roomsize" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/ninodewit/SHIRO-Plugins/plugins/shiroverb#group_reverb> ;
+            units:unit units:pc ;
+            lv2:default 75.000000 ;
+            lv2:index 9 ;
+            lv2:maximum 100.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "bandwidth" ;
+            lv2:symbol "bandwidth" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/ninodewit/SHIRO-Plugins/plugins/shiroverb#group_reverb> ;
+            units:unit units:hz ;
+            lv2:default 1500.000000 ;
+            lv2:index 10 ;
+            lv2:maximum 6000.000000 ;
+            lv2:minimum 500.000000 ;
+            lv2:name "tone" ;
+            lv2:portProperty epp:logarithmic ;
+            lv2:symbol "tone" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/ninodewit/SHIRO-Plugins/plugins/shiroverb#group_shimmer_mix> ;
+            units:unit units:pc ;
+            lv2:default 50.000000 ;
+            lv2:index 3 ;
+            lv2:maximum 100.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "shimmer" ;
+            lv2:symbol "shimmer" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/ninodewit/SHIRO-Plugins/plugins/shiroverb#group_reverb> ;
+            units:unit units:pc ;
+            lv2:default 50.000000 ;
+            lv2:index 4 ;
+            lv2:maximum 100.000000 ;
+            lv2:minimum 1.000000 ;
+            lv2:name "decay" ;
+            lv2:symbol "decay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/ninodewit/SHIRO-Plugins/plugins/shiroverb#group_reverb> ;
+            units:unit units:pc ;
+            lv2:default 50.000000 ;
+            lv2:index 5 ;
+            lv2:maximum 100.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "damping" ;
+            lv2:symbol "damping" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/ninodewit/SHIRO-Plugins/plugins/shiroverb#group_shimmer_mix> ;
+            units:unit units:pc ;
+            lv2:default 50.000000 ;
+            lv2:index 6 ;
+            lv2:maximum 100.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "mix" ;
+            lv2:symbol "mix" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/ninodewit/SHIRO-Plugins/plugins/shiroverb#group_shimmer_mix> ;
+            lv2:default 2.000000 ;
+            lv2:index 7 ;
+            lv2:maximum 2.000000 ;
+            lv2:minimum 0.500000 ;
+            lv2:name "ratio" ;
+            lv2:scalePoint [ rdfs:label "+ Fifth" ;
+                    rdf:value 1.500000 ],
+                [ rdfs:label "+ Octave" ;
+                    rdf:value 2.000000 ],
+                [ rdfs:label "- Octave" ;
+                    rdf:value 0.500000 ] ;
+            lv2:symbol "ratio" ] ;
+    lv2:requiredFeature <http://lv2plug.in/ns/ext/options#options>,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "SHIRO" ;
+    mod:label "Shiroverb" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-only> ;
+    doap:maintainer [ foaf:homepage <https://github.com/ninodewit/SHIRO-Plugins> ;
+            foaf:name "SHIRO" ] ;
+    doap:name "Shiroverb" ;
+    rdfs:comment """
+This shimmery reverb is based on the "Gigaverb"-genpatch and the "Pitch-Shift"-genpatch from Max MSP. 
+
+Features:
+Modeled by Shiro
+""" .
+
+<https://github.com/ninodewit/SHIRO-Plugins/plugins/shiroverb#group_shimmer_mix> a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "Shimmer/Mix" ;
+    lv2:symbol "shimmer_mix" .
+
+<https://github.com/ninodewit/SHIRO-Plugins/plugins/shiroverb#group_reverb> a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Reverb" ;
+    lv2:symbol "reverb" .
+

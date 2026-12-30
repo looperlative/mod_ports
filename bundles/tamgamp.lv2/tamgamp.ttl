@@ -1,0 +1,177 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lsp_dev: <http://lsp-plug.in/developers/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix plug: <https://github.com/sadko4u/tamgamp.lv2/lv2/> .
+@prefix plug_dev: <https://github.com/sadko4u/tamgamp.lv2/developers/> .
+@prefix plug_pg: <https://github.com/sadko4u/tamgamp.lv2/pg/> .
+@prefix pp: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+plug:tamgamp a lv2:AmplifierPlugin,
+        lv2:Plugin,
+        doap:Project ;
+    lv2:binary <tamgamp-lv2.so> ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            pg:group plug_pg:mono_in ;
+            lv2:designation pg:center ;
+            lv2:index 0 ;
+            lv2:name "Input" ;
+            lv2:symbol "in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 48 ;
+            lv2:minimum -72 ;
+            lv2:name "Input level correction" ;
+            lv2:portProperty pp:hasStrictBounds,
+                pp:logarithmic ;
+            lv2:symbol "pregain" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            pg:group plug_pg:mono_out ;
+            lv2:designation pg:center ;
+            lv2:index 1 ;
+            lv2:name "Output" ;
+            lv2:symbol "out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 50 ;
+            lv2:index 5 ;
+            lv2:maximum 100 ;
+            lv2:minimum 1 ;
+            lv2:name "Amplifier gain" ;
+            lv2:portProperty pp:hasStrictBounds ;
+            lv2:symbol "gain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 50 ;
+            lv2:index 6 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Bass" ;
+            lv2:portProperty pp:hasStrictBounds ;
+            lv2:symbol "bass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 50 ;
+            lv2:index 7 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Middle" ;
+            lv2:portProperty pp:hasStrictBounds ;
+            lv2:symbol "middle" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 50 ;
+            lv2:index 8 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Treble" ;
+            lv2:portProperty pp:hasStrictBounds ;
+            lv2:symbol "treble" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0 ;
+            lv2:index 9 ;
+            lv2:maximum 48 ;
+            lv2:minimum -72 ;
+            lv2:name "Output level correction" ;
+            lv2:portProperty pp:hasStrictBounds,
+                pp:logarithmic ;
+            lv2:symbol "out_gain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 2 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Enable" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "enable" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 3 ;
+            lv2:maximum 13 ;
+            lv2:minimum 0 ;
+            lv2:name "Amplifier chain" ;
+            lv2:portProperty pp:hasStrictBounds,
+                lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Mesa Dual Rectifier Orange Channel" ;
+                    rdf:value 5 ],
+                [ rdfs:label "Mesa Dual Rectifier Red Channel" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Fender Princeton AA1164" ;
+                    rdf:value 7 ],
+                [ rdfs:label "Fender Twin Reverb AA769 Normal" ;
+                    rdf:value 8 ],
+                [ rdfs:label "Fender Twin Reverb AA769 Vibrato" ;
+                    rdf:value 9 ],
+                [ rdfs:label "VOX AC-30 Normal Channel" ;
+                    rdf:value 10 ],
+                [ rdfs:label "VOX AC-30 Brilliant Channel" ;
+                    rdf:value 11 ],
+                [ rdfs:label "Peavey 5150II Crunch Channel" ;
+                    rdf:value 12 ],
+                [ rdfs:label "Peavey 5150II Lead Channel" ;
+                    rdf:value 13 ],
+                [ rdfs:label "none" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Mesa/Boogie DC3 Rhythm Channel" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Mesa/Boogie DC3 Lead Channel" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Marshall JCM800 Series High Input" ;
+                    rdf:value 3 ],
+                [ rdfs:label "Marshall JCM800 Series Low Input" ;
+                    rdf:value 4 ] ;
+            lv2:symbol "preamp" ] ;
+    lv2:requiredFeature urid:map ;
+    mod:brand "Tamgamp.lv2" ;
+    mod:label "Tamgamp" ;
+    doap:developer lsp_dev:v_sadovnikov ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer plug_dev:tamgamp.lv2 ;
+    doap:name "Tamgamp" ;
+    rdfs:comment "A guitar tube amplifier simulation with many amplifier models." .
+
+lsp_dev:v_sadovnikov a foaf:Person ;
+    foaf:homepage <http://lsp-plug.in/#v_sadovnikov> ;
+    foaf:mbox <mailto:lsp.plugin@gmail.com> ;
+    foaf:name "Vladimir Sadovnikov" ;
+    foaf:nick "SadKo" .
+
+plug_dev:tamgamp.lv2 a foaf:Person ;
+    foaf:homepage <https://github.com/sadko4u/tamgamp.lv2/> ;
+    foaf:name "Tamgamp.lv2" .
+
+plug_pg:mono_in a pg:InputGroup,
+        pg:MonoGroup ;
+    rdfs:label "Mono Input" ;
+    lv2:symbol "mono_in" .
+
+plug_pg:mono_out a pg:MonoGroup,
+        pg:OutputGroup ;
+    rdfs:label "Mono Output" ;
+    lv2:symbol "mono_out" .
+

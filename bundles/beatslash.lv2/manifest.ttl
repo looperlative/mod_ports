@@ -1,0 +1,33 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://github.com/blablack/beatslash-lv2/> a doap:Project ;
+    lv2:symbol "beatslash" ;
+    doap:homepage <http://objectivewave.wordpress.com/beatslash-lv2> ;
+    doap:maintainer [ foaf:mbox <mailto:blablack@gmail.com> ;
+            foaf:name "Aurelien Leblond" ] ;
+    doap:name "Beat Slash LV2" ;
+    doap:shortdesc "Beat Manipulator." .
+
+<http://github.com/blablack/beatslash-lv2/beatrepeater_mono> a lv2:Plugin ;
+    lv2:binary <beatrepeater_mono.so> ;
+    rdfs:seeAlso <beatrepeater_mono.ttl>,
+        <modgui-basic.ttl> .
+
+<http://github.com/blablack/beatslash-lv2/beatrepeater_stereo> a lv2:Plugin ;
+    lv2:binary <beatrepeater_stereo.so> ;
+    rdfs:seeAlso <beatrepeater_stereo.ttl>,
+        <modgui-basic.ttl> .
+
+<http://github.com/blablack/beatslash-lv2/beatslicer_mono> a lv2:Plugin ;
+    lv2:binary <beatslicer_mono.so> ;
+    rdfs:seeAlso <beatslicer_mono.ttl>,
+        <modgui-basic.ttl> .
+
+<http://github.com/blablack/beatslash-lv2/beatslicer_stereo> a lv2:Plugin ;
+    lv2:binary <beatslicer_stereo.so> ;
+    rdfs:seeAlso <beatslicer_stereo.ttl>,
+        <modgui-basic.ttl> .
+

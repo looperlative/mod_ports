@@ -1,0 +1,123 @@
+@prefix bsize: <http://lv2plug.in/ns/ext/buf-size#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix modgui: <http://moddevices.com/ns/modgui#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://moddevices.com/plugins/mod-devel/SuperWhammy> a lv2:Plugin,
+        lv2:SpectralPlugin ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 7 ;
+            lv2:maximum 3 ;
+            lv2:minimum 0 ;
+            lv2:name "Fidelity" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Lo-Fi" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Medium" ;
+                    rdf:value 1 ],
+                [ rdfs:label "High" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Hi-Fi" ;
+                    rdf:value 3 ] ;
+            lv2:shortName "Fidelity" ;
+            lv2:symbol "Fidelity" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In" ;
+            lv2:shortName "In" ;
+            lv2:symbol "In" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Out" ;
+            lv2:shortName "Out" ;
+            lv2:symbol "Out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 2 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Step" ;
+            lv2:shortName "Step" ;
+            lv2:symbol "Step" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 3 ;
+            lv2:maximum 24 ;
+            lv2:minimum -12 ;
+            lv2:name "First" ;
+            lv2:portProperty lv2:integer ;
+            lv2:shortName "First" ;
+            lv2:symbol "First" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 12 ;
+            lv2:index 4 ;
+            lv2:maximum 24 ;
+            lv2:minimum -12 ;
+            lv2:name "Last" ;
+            lv2:portProperty lv2:integer ;
+            lv2:shortName "Last" ;
+            lv2:symbol "Last" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 5 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Clean" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:shortName "Clean" ;
+            lv2:symbol "Clean" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 3.0 ;
+            lv2:index 6 ;
+            lv2:maximum 20.0 ;
+            lv2:minimum -20.0 ;
+            lv2:name "Gain" ;
+            lv2:shortName "Gain" ;
+            lv2:symbol "Gain" ] ;
+    lv2:requiredFeature bsize:fixedBlockLength,
+        bsize:powerOf2BlockLength ;
+    mod:brand "MOD" ;
+    mod:label "Super Whammy" ;
+    modgui:gui [ modgui:iconTemplate <modgui/icon-super-whammy.html> ;
+            modgui:resourcesDirectory <modgui> ;
+            modgui:screenshot <modgui/screenshot-super-whammy.png> ;
+            modgui:stylesheet <modgui/css-super-whammy.css> ;
+            modgui:templateData <modgui/data-super-whammy.json> ;
+            modgui:thumbnail <modgui/thumb-super-whammy.png> ] ;
+    doap:developer [ foaf:homepage <SuperWhammy.ttl> ;
+            foaf:mbox <mailto:andre_coutinho@rocketmail.com> ;
+            foaf:name "Andre" ] ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-only> ;
+    doap:maintainer [ foaf:homepage <http://moddevices.com> ;
+            foaf:mbox <mailto:devel@moddevices.com> ;
+            foaf:name "MOD Team" ] ;
+    doap:name "Super Whammy" ;
+    rdfs:comment """
+Inspired by the classic DigiTech Whammy© (*), this pitch-shifter can shift an input pitch from -12 semitones down to +24 semitones up. Originally launched in the early 90’s, the DigiTech Whammy© (*) aimed to emulate the sounds of a guitar bar vibrato with an enhanced pitch range.
+
+Features:
+Modeled by MOD Devices
+(*) 'Other product names modeled in this software are trademarks of their respective companies that do not endorse and are not associated or affiliated with MOD.
+DigiTech Whammy© is a trademark or trade name of another manufacturer and was used merely to identify the product whose sound was reviewed in the creation of this product. All other trademarks are the property of their respective holders.
+""" .
+

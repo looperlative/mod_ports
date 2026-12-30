@@ -1,0 +1,142 @@
+@prefix bufsz: <http://lv2plug.in/ns/ext/buf-size#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix work: <http://lv2plug.in/ns/ext/worker#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_redeye#vibrochump> a lv2:Plugin,
+        lv2:SimulatorPlugin ;
+    bufsz:maxBlockLength 8192 ;
+    bufsz:minBlockLength 64 ;
+    lv2:extensionData work:interface ;
+    lv2:microVersion 5 ;
+    lv2:minorVersion 28 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_redeye#vibrochump_group_amp> ;
+            lv2:default 0.0 ;
+            lv2:index 0 ;
+            lv2:maximum 20.0 ;
+            lv2:minimum -20.0 ;
+            lv2:name "Gain" ;
+            lv2:symbol "Gain" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 9 ;
+            lv2:name "in" ;
+            lv2:symbol "in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_redeye#vibrochump_group_amp> ;
+            lv2:default 0.5 ;
+            lv2:index 1 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Tone" ;
+            lv2:symbol "Tone" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_redeye#vibrochump_group_amp> ;
+            lv2:default 0.0 ;
+            lv2:index 2 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum -20.0 ;
+            lv2:name "Volume" ;
+            lv2:symbol "Volume" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_redeye#vibrochump_group_amp> ;
+            lv2:default 0.0 ;
+            lv2:index 3 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Feedback" ;
+            lv2:symbol "Feedback" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_redeye#vibrochump_group_vibrato> ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Vibe" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "Vibe" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_redeye#vibrochump_group_vibrato> ;
+            lv2:default 5.0 ;
+            lv2:index 5 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.1 ;
+            lv2:name "Speed" ;
+            lv2:symbol "Speed" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_redeye#vibrochump_group_vibrato> ;
+            lv2:default 0.0 ;
+            lv2:index 6 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Intensity" ;
+            lv2:symbol "Intensity" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_redeye#vibrochump_group_vibrato> ;
+            lv2:default 0 ;
+            lv2:index 7 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Sinewave" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "Sinewave" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 8 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_redeye> ;
+    lv2:requiredFeature bufsz:boundedBlockLength,
+        urid:map,
+        work:schedule ;
+    mod:brand "Guitarix" ;
+    mod:label "Redeye Vibro" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "GxRedeye Vibro Chump" ;
+    rdfs:comment """
+The Vibro Chump is a guitar-amp simulator, inspired by vintage Fender amplifiers. In similar fashion to the original amplifiers from that brand and era, the Vibro Chump sports a "Vibrato" control, which does not actually pitch-shift the sound, but instead, sounds like a really warm tremolo.
+Does not include cabinet simulation, best used in conjunction with the GxCabinet plugin.
+
+Features:
+Modeled by Guitarix
+""" .
+
+<http://guitarix.sourceforge.net/plugins/gx_redeye> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "GxRedeye" .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:homepage <http://guitarix.sourceforge.net> ;
+    foaf:mbox <mailto:brummer@web.de> ;
+    foaf:name "Guitarix" .
+
+<http://guitarix.sourceforge.net/plugins/gx_redeye#vibrochump_group_amp> a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Amp" ;
+    lv2:symbol "amp" .
+
+<http://guitarix.sourceforge.net/plugins/gx_redeye#vibrochump_group_vibrato> a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "Vibrato" ;
+    lv2:symbol "vibrato" .
+

@@ -1,0 +1,237 @@
+@prefix lv2:   <http://lv2plug.in/ns/lv2core#> .
+@prefix pset:  <http://lv2plug.in/ns/ext/presets#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset001>
+    state:state [
+        <urn:distrho:ProgramName> "Saw" ;
+        <urn:distrho:ProgramData> "P&255" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset002>
+    state:state [
+        <urn:distrho:ProgramName> "Pulse" ;
+        <urn:distrho:ProgramData> "P&128" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset003>
+    state:state [
+        <urn:distrho:ProgramName>
+"""Pulse Velocity""" ;
+        <urn:distrho:ProgramData>
+"""(P&256)*V/128""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset004>
+    state:state [
+        <urn:distrho:ProgramName> "Saw Decay" ;
+        <urn:distrho:ProgramData>
+"""(P&255)*((255-(T/500))&255)/256""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset005>
+    state:state [
+        <urn:distrho:ProgramName> "Phat" ;
+        <urn:distrho:ProgramData>
+"""(P&255)+((P*257/256)&127)""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset006>
+    state:state [
+        <urn:distrho:ProgramName> "Ringy" ;
+        <urn:distrho:ProgramData>
+"""(P&255)^((P*257/256)&127)""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset007>
+    state:state [
+        <urn:distrho:ProgramName> "Pulsating" ;
+        <urn:distrho:ProgramData>
+"""((P/11)^((P/12)&4095))&(T&255)""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset008>
+    state:state [
+        <urn:distrho:ProgramName> "Radio" ;
+        <urn:distrho:ProgramData>
+"""(P*P/200)&255""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset009>
+    state:state [
+        <urn:distrho:ProgramName> "Velocity" ;
+        <urn:distrho:ProgramData> "P&V" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset010>
+    state:state [
+        <urn:distrho:ProgramName> "Arp 1" ;
+        <urn:distrho:ProgramData>
+"""(P*((T/4096)&3))&255""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset011>
+    state:state [
+        <urn:distrho:ProgramName> "Hover" ;
+        <urn:distrho:ProgramData>
+"""P&((P*250/256)&255)""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset012>
+    state:state [
+        <urn:distrho:ProgramName> "Harsh" ;
+        <urn:distrho:ProgramData>
+"""(P+(P>>1)^(P>>2))&255""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset013>
+    state:state [
+        <urn:distrho:ProgramName> "Noise hit" ;
+        <urn:distrho:ProgramData>
+"""(P*P>>(T/100))&255""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset014>
+    state:state [
+        <urn:distrho:ProgramName> "Copter" ;
+        <urn:distrho:ProgramData>
+"""R&255&((P&0XFF0)>>4)""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset015>
+    state:state [
+        <urn:distrho:ProgramName> "Wide bass" ;
+        <urn:distrho:ProgramData>
+"""(P&255)-(P*256/257&128)""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset016>
+    state:state [
+        <urn:distrho:ProgramName> "Space" ;
+        <urn:distrho:ProgramData>
+"""(P%256)^(P%255)^(P%254)""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset017>
+    state:state [
+        <urn:distrho:ProgramName>
+"""Gliss Down""" ;
+        <urn:distrho:ProgramData>
+"""(T*100/(P/2000))&128""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset018>
+    state:state [
+        <urn:distrho:ProgramName> "Synth Key" ;
+        <urn:distrho:ProgramData>
+"""(T*100/(P/2000))&128""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset019>
+    state:state [
+        <urn:distrho:ProgramName>
+"""Metallic 1""" ;
+        <urn:distrho:ProgramData>
+"""(P*1000000/T)&255""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset020>
+    state:state [
+        <urn:distrho:ProgramName>
+"""Metallic 2""" ;
+        <urn:distrho:ProgramData>
+"""(P*10000/(T/10))&128""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset021>
+    state:state [
+        <urn:distrho:ProgramName>
+"""Distortion""" ;
+        <urn:distrho:ProgramData>
+"""((P+P^T)&P*257/256)&255""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset022>
+    state:state [
+        <urn:distrho:ProgramName> "Digi Pad" ;
+        <urn:distrho:ProgramData>
+"""(P*256/257)&(P^(P*257/256))""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset023>
+    state:state [
+        <urn:distrho:ProgramName> "Arp 2" ;
+        <urn:distrho:ProgramData>
+"""(T/1500%6)*P&256""" ;
+        <urn:distrho:Polyphony> "8" ;
+        <urn:distrho:PortaSpeed> "100" ;
+        <urn:distrho:OutputGain> "100" ;
+    ] .
+
+

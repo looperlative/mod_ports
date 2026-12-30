@@ -1,0 +1,169 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix param: <http://lv2plug.in/ns/ext/parameters#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://rakarrack.sourceforge.net/effects.html#eqp> a lv2:ParaEQPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio In L" ;
+            lv2:symbol "INPUT_L" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#eqp:group:mid> ;
+            units:unit units:hz ;
+            lv2:default 800 ;
+            lv2:index 9 ;
+            lv2:maximum 8000 ;
+            lv2:minimum 80 ;
+            lv2:name "Frequency" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "MFREQ" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#eqp:group:mid> ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "MGAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#eqp:group:mid> ;
+            lv2:default 0 ;
+            lv2:index 11 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "Width" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "MQ" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#eqp:group:high> ;
+            units:unit units:hz ;
+            lv2:default 12000 ;
+            lv2:index 12 ;
+            lv2:maximum 26000 ;
+            lv2:minimum 6000 ;
+            lv2:name "Frequency" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "HFREQ" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#eqp:group:high> ;
+            lv2:default 0 ;
+            lv2:index 13 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "HGAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#eqp:group:high> ;
+            lv2:default 0 ;
+            lv2:index 14 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "Width" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "HQ" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio In R" ;
+            lv2:symbol "INPUT_R" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Out L" ;
+            lv2:symbol "OUTPUT_L" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Out R" ;
+            lv2:symbol "OUTPUT_R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "BYPASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 5 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "GAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#eqp:group:low> ;
+            units:unit units:hz ;
+            lv2:default 200 ;
+            lv2:index 6 ;
+            lv2:maximum 1000 ;
+            lv2:minimum 20 ;
+            lv2:name "Frequency" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "LFREQ" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#eqp:group:low> ;
+            lv2:default 0 ;
+            lv2:index 7 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "LGAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#eqp:group:low> ;
+            lv2:default 0 ;
+            lv2:index 8 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "Width" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "LQ" ] ;
+    lv2:project <http://rakarrack.sourceforge.net/effects.html> ;
+    mod:brand "Rakarrack" ;
+    mod:label "rkr Parametric EQ" ;
+    doap:description "3 Band Parametric Eq" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "rkr Parametric EQ" ;
+    rdfs:comment "3 band parametric peak-filter equalizer." .
+
+<http://rakarrack.sourceforge.net/effects.html#eqp:group:high> a param:ControlGroup ;
+    lv2:index 2 ;
+    lv2:name "High Band" ;
+    lv2:symbol "hi" .
+
+<http://rakarrack.sourceforge.net/effects.html#eqp:group:low> a param:ControlGroup ;
+    lv2:index 0 ;
+    lv2:name "Low Band" ;
+    lv2:symbol "low" .
+
+<http://rakarrack.sourceforge.net/effects.html#eqp:group:mid> a param:ControlGroup ;
+    lv2:index 1 ;
+    lv2:name "Mid Band" ;
+    lv2:symbol "mid" .
+

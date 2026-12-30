@@ -1,0 +1,198 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix ll: <http://ll-plugins.nongnu.org/lv2/namespace#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix param: <http://lv2plug.in/ns/ext/parameters#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://github.com/blablack/ams-lv2/vco2> a lv2:Plugin,
+        mod:ControlVoltagePlugin ;
+    ll:pegName "p" ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:CVPort,
+                lv2:InputPort,
+                mod:CVPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupInput> ;
+            lv2:default 0.0 ;
+            lv2:index 0 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "Frequency" ;
+            lv2:symbol "freq" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupFrequency> ;
+            lv2:default 3 ;
+            lv2:index 5 ;
+            lv2:maximum 6 ;
+            lv2:minimum 0 ;
+            lv2:name "Octave" ;
+            lv2:symbol "octave" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupFrequency> ;
+            lv2:default 0 ;
+            lv2:index 6 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Tune" ;
+            lv2:symbol "tune" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupFrequency> ;
+            lv2:default 1 ;
+            lv2:index 7 ;
+            lv2:maximum 16 ;
+            lv2:minimum 1 ;
+            lv2:name "Harmonic" ;
+            lv2:symbol "harmonic" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupFrequency> ;
+            lv2:default 1 ;
+            lv2:index 8 ;
+            lv2:maximum 16 ;
+            lv2:minimum 1 ;
+            lv2:name "Subharmonic" ;
+            lv2:symbol "subharmonic" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupPWPhase> ;
+            lv2:default 0.5 ;
+            lv2:index 9 ;
+            lv2:maximum 0.9 ;
+            lv2:minimum 0.1 ;
+            lv2:name "PW0" ;
+            lv2:symbol "pw0" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupPWPhase> ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "PW Gain" ;
+            lv2:symbol "pwGain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupPWPhase> ;
+            lv2:default 1 ;
+            lv2:index 11 ;
+            lv2:maximum 10 ;
+            lv2:minimum 1 ;
+            lv2:name "Edge" ;
+            lv2:symbol "edge" ],
+        [ a lv2:CVPort,
+                lv2:InputPort,
+                mod:CVPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupInput> ;
+            lv2:default 0.0 ;
+            lv2:index 1 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "Exp FM" ;
+            lv2:symbol "expFM" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupPWPhase> ;
+            lv2:default 0 ;
+            lv2:index 12 ;
+            lv2:maximum 6.283 ;
+            lv2:minimum 0 ;
+            lv2:name "Phi0" ;
+            lv2:symbol "phi0" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupModulation> ;
+            lv2:default 0 ;
+            lv2:index 13 ;
+            lv2:maximum 10 ;
+            lv2:minimum 0 ;
+            lv2:name "Exp FM Gain" ;
+            lv2:symbol "expFMGain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupModulation> ;
+            lv2:default 0 ;
+            lv2:index 14 ;
+            lv2:maximum 10 ;
+            lv2:minimum 0 ;
+            lv2:name "Lin FM Gain" ;
+            lv2:symbol "linFMGain" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 15 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:CVPort,
+                lv2:InputPort,
+                mod:CVPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupInput> ;
+            lv2:default 0.0 ;
+            lv2:index 2 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "Lin FM" ;
+            lv2:symbol "linFM" ],
+        [ a lv2:CVPort,
+                lv2:InputPort,
+                mod:CVPort ;
+            pg:group <http://github.com/blablack/ams-lv2/vco2#groupInput> ;
+            lv2:default 0.0 ;
+            lv2:index 3 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "PW" ;
+            lv2:symbol "pwPort" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 6 ;
+            lv2:minimum 0 ;
+            lv2:name "Wave Form" ;
+            lv2:portProperty lv2:enumeration ;
+            lv2:scalePoint [ rdfs:label "Aux Saw 1" ;
+                    rdf:value 4 ],
+                [ rdfs:label "Aux Saw 2" ;
+                    rdf:value 5 ],
+                [ rdfs:label "Aux Saw 3" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Sine" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Triangle" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Sawtooth" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Rectangle" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "waveForm" ] ;
+    lv2:project <http://github.com/blablack/ams-lv2/> ;
+    mod:brand "AMS" ;
+    mod:label "AMS VCO2" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "AMS VCO2" ;
+    rdfs:comment "AMS VCO2, one of the modules of AMS Modular Synth." .
+
+<http://github.com/blablack/ams-lv2/vco2#group_frequency> a param:OscillatorControls ;
+    lv2:name "Frequency" ;
+    lv2:symbol "grpFrequency" .
+
+<http://github.com/blablack/ams-lv2/vco2#group_input> a param:OscillatorControls,
+        pg:InputGroup ;
+    lv2:name "Input" ;
+    lv2:symbol "grpInput" .
+
+<http://github.com/blablack/ams-lv2/vco2#group_modulation> a param:OscillatorControls ;
+    lv2:name "Modulation" ;
+    lv2:symbol "grpModulation" .
+
+<http://github.com/blablack/ams-lv2/vco2#group_pw_phase> a param:OscillatorControls ;
+    lv2:name "Pulse Width - Phase" ;
+    lv2:symbol "grpPWPhase" .
+

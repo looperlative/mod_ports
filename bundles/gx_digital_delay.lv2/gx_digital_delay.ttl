@@ -1,0 +1,198 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix guiext: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix log: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_digital_delay_#_digital_delay_> a lv2:DelayPlugin,
+        lv2:Plugin ;
+    guiext:ui <http://guitarix.sourceforge.net/plugins/gx_digital_delay_#gui> ;
+    lv2:microVersion 6 ;
+    lv2:minorVersion 28 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 0 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_digital_delay_#_digital_delay__group_delay> ;
+            lv2:default 5.0 ;
+            lv2:index 9 ;
+            lv2:maximum 18.0 ;
+            lv2:minimum 1.0 ;
+            lv2:name "NOTES" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Dotted1/2note" ;
+                    rdf:value 1 ],
+                [ rdfs:label "1/2note" ;
+                    rdf:value 2 ],
+                [ rdfs:label "1/2notetriplets" ;
+                    rdf:value 3 ],
+                [ rdfs:label "Dotted1/4note" ;
+                    rdf:value 4 ],
+                [ rdfs:label "1/4note" ;
+                    rdf:value 5 ],
+                [ rdfs:label "1/4notetriplets" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Dotted1/8note" ;
+                    rdf:value 7 ],
+                [ rdfs:label "1/8note" ;
+                    rdf:value 8 ],
+                [ rdfs:label "1/8notetriplets" ;
+                    rdf:value 9 ],
+                [ rdfs:label "Dotted1/16note" ;
+                    rdf:value 10 ],
+                [ rdfs:label "1/16note" ;
+                    rdf:value 11 ],
+                [ rdfs:label "1/16notetriplets" ;
+                    rdf:value 12 ],
+                [ rdfs:label "Dotted1/32note" ;
+                    rdf:value 13 ],
+                [ rdfs:label "1/32note" ;
+                    rdf:value 14 ],
+                [ rdfs:label "1/32notetriplets" ;
+                    rdf:value 15 ],
+                [ rdfs:label "Dotted1/64note" ;
+                    rdf:value 16 ],
+                [ rdfs:label "1/64note" ;
+                    rdf:value 17 ],
+                [ rdfs:label "1/64notetriplets" ;
+                    rdf:value 18 ] ;
+            lv2:symbol "NOTES" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_digital_delay_#_digital_delay__group_delay> ;
+            units:unit units:bpm ;
+            lv2:default 1.2e+02 ;
+            lv2:index 2 ;
+            lv2:maximum 3.6e+02 ;
+            lv2:minimum 24.0 ;
+            lv2:name "BPM" ;
+            lv2:portProperty mod:tempoRelatedDynamicScalePoints ;
+            lv2:symbol "BPM" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_digital_delay_#_digital_delay__group_delay> ;
+            lv2:default 5e+01 ;
+            lv2:index 3 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 1.0 ;
+            lv2:name "FEEDBACK" ;
+            lv2:symbol "FEEDBACK" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_digital_delay_#_digital_delay__group_mix> ;
+            lv2:default 1e+02 ;
+            lv2:index 4 ;
+            lv2:maximum 1.2e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "GAIN" ;
+            lv2:symbol "GAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_digital_delay_#_digital_delay__group_tone> ;
+            lv2:default 1.2e+02 ;
+            lv2:index 5 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "HIGHPASS" ;
+            lv2:portProperty log:logarithmic ;
+            lv2:symbol "HIGHPASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_digital_delay_#_digital_delay__group_tone> ;
+            lv2:default 1.2e+04 ;
+            lv2:index 6 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "HOWPASS" ;
+            lv2:portProperty log:logarithmic ;
+            lv2:symbol "HOWPASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_digital_delay_#_digital_delay__group_mix> ;
+            lv2:default 5e+01 ;
+            lv2:index 7 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 1.0 ;
+            lv2:name "LEVEL" ;
+            lv2:symbol "LEVEL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_digital_delay_#_digital_delay__group_tone> ;
+            lv2:default 0.0 ;
+            lv2:index 8 ;
+            lv2:maximum 3.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "MODE" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "plain" ;
+                    rdf:value 0 ],
+                [ rdfs:label "presence" ;
+                    rdf:value 1 ],
+                [ rdfs:label "tape" ;
+                    rdf:value 2 ],
+                [ rdfs:label "tape2" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "MODE" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_digital_delay_> ;
+    mod:brand "Guitarix" ;
+    mod:label "Digital Delay" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gxdigital_delay" ;
+    rdfs:comment """
+The increasing availability of cheap digital signal processing electronics in the 70s-80s resulted in the development of the first digital delays on the market. The first digital delay in pedal form was the Boss DD-2© (*) in 1984. 
+
+The GxDigital_delay offers flexibility over the signal processing with classic controls such as feedback, mix and time, as well as a basic EQ for some on the spot manipulations. 
+
+Features:
+Modeled by Guitarix 
+
+(*) “Other product names modeled in this software are trademarks of their respective companies that do not endorse and are not associated or affiliated with MOD.
+BOSS DD-2© is a trademark or trade name of another manufacturer and was used merely to identify the product whose sound was reviewed in the creation of this product. All other 
+trademarks are the property of their respective holders.”
+""" .
+
+<http://guitarix.sourceforge.net/plugins/gx_digital_delay_> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gx_digital_delay_" .
+
+<http://guitarix.sourceforge.net/plugins/gx_digital_delay_#gui> a guiext:GtkUI ;
+    guiext:binary <gx_digital_delay_gui.so> .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:mbox <mailto:guitarix-developer@lists.sourceforge.net> ;
+    foaf:name "Guitarix" .
+
+<http://guitarix.sourceforge.net/plugins/gx_digital_delay_#_digital_delay__group_mix> a pg:InputGroup ;
+    lv2:index 2 ;
+    lv2:name "Mix" ;
+    lv2:symbol "mix" .
+
+<http://guitarix.sourceforge.net/plugins/gx_digital_delay_#_digital_delay__group_delay> a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Delay" ;
+    lv2:symbol "delay" .
+
+<http://guitarix.sourceforge.net/plugins/gx_digital_delay_#_digital_delay__group_tone> a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "Tone" ;
+    lv2:symbol "tone" .
+

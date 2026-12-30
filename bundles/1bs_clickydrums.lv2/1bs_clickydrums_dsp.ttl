@@ -1,0 +1,747 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsz: <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix unit: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/linuxmao-org/shiru-plugins/1bs_clickydrums> a lv2:InstrumentPlugin,
+        lv2:Plugin ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    lv2:extensionData <http://kxstudio.sf.net/ns/lv2ext/programs#Interface>,
+        opts:interface,
+        <http://lv2plug.in/ns/ext/state#interface>,
+        <http://lv2plug.in/ns/ext/worker#interface> ;
+    lv2:microVersion 13 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 250 ;
+            lv2:index 75 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Polyphony" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "pPOLY" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 76 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "Output gain" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "pGAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 8 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "C (Kick) Drum volume" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "n1VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 6.250000 ;
+            lv2:index 9 ;
+            lv2:maximum 250.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "C# (Crash) Duration" ;
+            lv2:symbol "n2DURA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 10 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "C# (Crash) Pulse min" ;
+            lv2:symbol "n2PMIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.014000 ;
+            lv2:index 11 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "C# (Crash) Pulse max" ;
+            lv2:symbol "n2PMAX" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 12 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "C# (Crash) Rand seed" ;
+            lv2:symbol "n2SEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 13 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "C# (Crash) Sound type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Clicky" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Squeaky" ;
+                    rdf:value 1.000000 ] ;
+            lv2:symbol "n2TYPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.688000 ;
+            lv2:index 14 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "C# (Crash) Drum volume" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "n2VOLU" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 3.000000 ;
+            lv2:index 15 ;
+            lv2:maximum 250.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "D (Snare) Duration" ;
+            lv2:symbol "n3DURA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.019000 ;
+            lv2:index 16 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "D (Snare) Pulse min" ;
+            lv2:symbol "n3PMIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.057000 ;
+            lv2:index 17 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "D (Snare) Pulse max" ;
+            lv2:symbol "n3PMAX" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 18 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "D (Snare) Rand seed" ;
+            lv2:symbol "n3SEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 19 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "D (Snare) Sound type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Clicky" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Squeaky" ;
+                    rdf:value 1.000000 ] ;
+            lv2:symbol "n3TYPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 20 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "D (Snare) Drum volume" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "n3VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 4.000000 ;
+            lv2:index 21 ;
+            lv2:maximum 250.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "D# (Ride) Duration" ;
+            lv2:symbol "n4DURA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 22 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "D# (Ride) Pulse min" ;
+            lv2:symbol "n4PMIN" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports <http://lv2plug.in/ns/ext/midi#MidiEvent> ;
+            rsz:minimumSize 2048 ;
+            lv2:index 2 ;
+            lv2:name "Events Input" ;
+            lv2:symbol "lv2_events_in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.015000 ;
+            lv2:index 23 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "D# (Ride) Pulse max" ;
+            lv2:symbol "n4PMAX" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 24 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "D# (Ride) Rand seed" ;
+            lv2:symbol "n4SEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 25 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "D# (Ride) Sound type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Clicky" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Squeaky" ;
+                    rdf:value 1.000000 ] ;
+            lv2:symbol "n4TYPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.648000 ;
+            lv2:index 26 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "D# (Ride) Drum volume" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "n4VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 5.250000 ;
+            lv2:index 27 ;
+            lv2:maximum 250.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "E (Clap) Duration" ;
+            lv2:symbol "n5DURA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.677000 ;
+            lv2:index 28 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "E (Clap) Pulse min" ;
+            lv2:symbol "n5PMIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 29 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "E (Clap) Pulse max" ;
+            lv2:symbol "n5PMAX" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.783000 ;
+            lv2:index 30 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "E (Clap) Rand seed" ;
+            lv2:symbol "n5SEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 3.000000 ;
+            lv2:index 3 ;
+            lv2:maximum 250.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "C (Kick) Duration" ;
+            lv2:symbol "n1DURA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 31 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "E (Clap) Sound type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Clicky" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Squeaky" ;
+                    rdf:value 1.000000 ] ;
+            lv2:symbol "n5TYPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 32 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "E (Clap) Drum volume" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "n5VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 4.250000 ;
+            lv2:index 33 ;
+            lv2:maximum 250.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "F (Cowbell) Duration" ;
+            lv2:symbol "n6DURA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 34 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "F (Cowbell) Pulse min" ;
+            lv2:symbol "n6PMIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.012000 ;
+            lv2:index 35 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "F (Cowbell) Pulse max" ;
+            lv2:symbol "n6PMAX" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 36 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "F (Cowbell) Rand seed" ;
+            lv2:symbol "n6SEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 37 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "F (Cowbell) Sound type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Clicky" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Squeaky" ;
+                    rdf:value 1.000000 ] ;
+            lv2:symbol "n6TYPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 4 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "C (Kick) Pulse min" ;
+            lv2:symbol "n1PMIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.829000 ;
+            lv2:index 38 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "F (Cowbell) Drum volume" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "n6VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 1.250000 ;
+            lv2:index 39 ;
+            lv2:maximum 250.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "F# (Closed hat) Duration" ;
+            lv2:symbol "n7DURA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 40 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "F# (Closed hat) Pulse min" ;
+            lv2:symbol "n7PMIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.009000 ;
+            lv2:index 41 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "F# (Closed hat) Pulse max" ;
+            lv2:symbol "n7PMAX" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 42 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "F# (Closed hat) Rand seed" ;
+            lv2:symbol "n7SEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 43 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "F# (Closed hat) Sound type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Clicky" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Squeaky" ;
+                    rdf:value 1.000000 ] ;
+            lv2:symbol "n7TYPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.721000 ;
+            lv2:index 44 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "F# (Closed hat) Drum volume" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "n7VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 5 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "C (Kick) Pulse max" ;
+            lv2:symbol "n1PMAX" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 16.750000 ;
+            lv2:index 45 ;
+            lv2:maximum 250.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "G (Low tom) Duration" ;
+            lv2:symbol "n8DURA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 46 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "G (Low tom) Pulse min" ;
+            lv2:symbol "n8PMIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 47 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "G (Low tom) Pulse max" ;
+            lv2:symbol "n8PMAX" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 48 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "G (Low tom) Rand seed" ;
+            lv2:symbol "n8SEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 49 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "G (Low tom) Sound type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Clicky" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Squeaky" ;
+                    rdf:value 1.000000 ] ;
+            lv2:symbol "n8TYPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 50 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "G (Low tom) Drum volume" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "n8VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 3.000000 ;
+            lv2:index 51 ;
+            lv2:maximum 250.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "G# (Medium hat) Duration" ;
+            lv2:symbol "n9DURA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 52 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "G# (Medium hat) Pulse min" ;
+            lv2:symbol "n9PMIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.146000 ;
+            lv2:index 6 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "C (Kick) Rand seed" ;
+            lv2:symbol "n1SEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.010000 ;
+            lv2:index 53 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "G# (Medium hat) Pulse max" ;
+            lv2:symbol "n9PMAX" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 54 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "G# (Medium hat) Rand seed" ;
+            lv2:symbol "n9SEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 55 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "G# (Medium hat) Sound type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Clicky" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Squeaky" ;
+                    rdf:value 1.000000 ] ;
+            lv2:symbol "n9TYPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.739000 ;
+            lv2:index 56 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "G# (Medium hat) Drum volume" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "n9VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 19.000000 ;
+            lv2:index 57 ;
+            lv2:maximum 250.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "A (Mid tom) Duration" ;
+            lv2:symbol "n10DURA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 58 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "A (Mid tom) Pulse min" ;
+            lv2:symbol "n10PMIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.792000 ;
+            lv2:index 59 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "A (Mid tom) Pulse max" ;
+            lv2:symbol "n10PMAX" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 60 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "A (Mid tom) Rand seed" ;
+            lv2:symbol "n10SEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 7 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "C (Kick) Sound type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Squeaky" ;
+                    rdf:value 1.000000 ],
+                [ rdfs:label "Clicky" ;
+                    rdf:value 0.000000 ] ;
+            lv2:symbol "n1TYPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 61 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "A (Mid tom) Sound type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Clicky" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Squeaky" ;
+                    rdf:value 1.000000 ] ;
+            lv2:symbol "n10TYPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 62 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "A (Mid tom) Drum volume" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "n10VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 4.000000 ;
+            lv2:index 63 ;
+            lv2:maximum 250.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "A# (Open hat) Duration" ;
+            lv2:symbol "n11DURA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 64 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "A# (Open hat) Pulse min" ;
+            lv2:symbol "n11PMIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.006000 ;
+            lv2:index 65 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "A# (Open hat) Pulse max" ;
+            lv2:symbol "n11PMAX" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 66 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "A# (Open hat) Rand seed" ;
+            lv2:symbol "n11SEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 67 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "A# (Open hat) Sound type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Clicky" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Squeaky" ;
+                    rdf:value 1.000000 ] ;
+            lv2:symbol "n11TYPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.779000 ;
+            lv2:index 68 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "A# (Open hat) Drum volume" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "n11VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 16.750000 ;
+            lv2:index 69 ;
+            lv2:maximum 250.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "B (Hi tom) Duration" ;
+            lv2:symbol "n12DURA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 70 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "B (Hi tom) Pulse min" ;
+            lv2:symbol "n12PMIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.620000 ;
+            lv2:index 71 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "B (Hi tom) Pulse max" ;
+            lv2:symbol "n12PMAX" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 72 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "B (Hi tom) Rand seed" ;
+            lv2:symbol "n12SEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 73 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "B (Hi tom) Sound type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Clicky" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Squeaky" ;
+                    rdf:value 1.000000 ] ;
+            lv2:symbol "n12TYPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 74 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "B (Hi tom) Drum volume" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "n12VOLU" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map>,
+        <http://lv2plug.in/ns/ext/worker#schedule> ;
+    mod:brand "Shiru" ;
+    mod:label "1bitstudio - clickydrums" ;
+    doap:license <http://spdx.org/licenses/WTFPL> ;
+    doap:maintainer [ foaf:homepage <https://github.com/linuxmao-org/shiru-plugins/1bs_clickydrums> ;
+            foaf:name "Shiru" ] ;
+    doap:name "1bitstudio - clickydrums" ;
+    rdfs:comment """
+v0.13 03.06.19 [LinuxMAO]
+""" .
+

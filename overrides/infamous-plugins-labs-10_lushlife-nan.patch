@@ -1,0 +1,30 @@
+diff -ru a/infamous-plugins-labs/src/lushlife/retuner.cc b/infamous-plugins-labs/src/lushlife/retuner.cc
+--- a/src/lushlife/retuner.cc
++++ b/src/lushlife/retuner.cc
+@@ -95,7 +95,7 @@
+     _invplan = fftwf_plan_dft_c2r_1d (_fftlen, _fftFdata, _fftTdata, FFTW_ESTIMATE);
+ 
+     // Clear input buffer.
+-    memset (_ipbuff, 0, (_ipsize + 1) * sizeof (float));
++    memset (_ipbuff, 0, (_ipsize + 3) * sizeof (float));
+ 
+     // Create crossfade function, half of raised cosine.
+     for (i = 0; i < _frsize; i++)
+@@ -133,6 +133,7 @@
+     _lastnote = -1;
+     _count = 0;
+     //_cycle = _frsize;
++    _pc = _frsize;
+     _error = 0.0f;
+     //_ratio = 1.0f;
+     //_xfade = false;
+@@ -368,6 +369,9 @@
+                     _lastnote = -1;
+                 }
+                 
++                // no pitch found: use the last good one, not 0 (which made every output NaN)
++                if (!_cycle[p]) _cycle[p] = _pc;
++
+                 //update ratios
+                 for (int shftdx = 0; shftdx < _nshift; shftdx++)
+                 {

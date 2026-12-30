@@ -1,0 +1,159 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:zamaudio:ZamEQ2> a lv2:EQPlugin,
+        lv2:Plugin ;
+    lv2:extensionData <http://kxstudio.sf.net/ns/lv2ext/programs#Interface>,
+        <http://lv2plug.in/ns/ext/state#interface> ;
+    lv2:microVersion 7 ;
+    lv2:minorVersion 2 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 3000.000000 ;
+            lv2:index 7 ;
+            lv2:maximum 14000.000000 ;
+            lv2:minimum 20.000000 ;
+            lv2:name "Frequency 2" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "f2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 0.000000 ;
+            lv2:index 8 ;
+            lv2:maximum 20.000000 ;
+            lv2:minimum -50.000000 ;
+            lv2:name "Boost/Cut L" ;
+            lv2:symbol "boostl" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 250.000000 ;
+            lv2:index 9 ;
+            lv2:maximum 14000.000000 ;
+            lv2:minimum 20.000000 ;
+            lv2:name "Frequency L" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "fl" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 0.000000 ;
+            lv2:index 10 ;
+            lv2:maximum 20.000000 ;
+            lv2:minimum -50.000000 ;
+            lv2:name "Boost/Cut H" ;
+            lv2:symbol "boosth" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 8000.000000 ;
+            lv2:index 11 ;
+            lv2:maximum 14000.000000 ;
+            lv2:minimum 20.000000 ;
+            lv2:name "Frequency H" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "fh" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 0.000000 ;
+            lv2:index 12 ;
+            lv2:maximum 12.000000 ;
+            lv2:minimum -12.000000 ;
+            lv2:name "Master Gain" ;
+            lv2:symbol "master" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit [ rdfs:label " " ;
+                    unit:render "%f  " ;
+                    unit:symbol " " ] ;
+            lv2:default 0.000000 ;
+            lv2:index 13 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Peaks ON" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "peaks" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 0.000000 ;
+            lv2:index 2 ;
+            lv2:maximum 20.000000 ;
+            lv2:minimum -50.000000 ;
+            lv2:name "Boost/Cut 1" ;
+            lv2:symbol "boost1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit [ rdfs:label " " ;
+                    unit:render "%f  " ;
+                    unit:symbol " " ] ;
+            lv2:default 1.000000 ;
+            lv2:index 3 ;
+            lv2:maximum 6.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Bandwidth 1" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "bw1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 500.000000 ;
+            lv2:index 4 ;
+            lv2:maximum 14000.000000 ;
+            lv2:minimum 20.000000 ;
+            lv2:name "Frequency 1" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "f1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 0.000000 ;
+            lv2:index 5 ;
+            lv2:maximum 20.000000 ;
+            lv2:minimum -50.000000 ;
+            lv2:name "Boost/Cut 2" ;
+            lv2:symbol "boost2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit [ rdfs:label " " ;
+                    unit:render "%f  " ;
+                    unit:symbol " " ] ;
+            lv2:default 1.000000 ;
+            lv2:index 6 ;
+            lv2:maximum 6.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Bandwidth 2" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "bw2" ] ;
+    lv2:requiredFeature <http://lv2plug.in/ns/ext/options#options>,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "ZamAudio" ;
+    mod:label "ZamEQ2" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-or-later> ;
+    doap:maintainer [ foaf:homepage <http://www.zamaudio.com> ;
+            foaf:name "Damien Zammit" ] ;
+    doap:name "ZamEQ2" ;
+    rdfs:comment """
+Two band parametric equaliser with high and low shelving circuits.
+""" .
+

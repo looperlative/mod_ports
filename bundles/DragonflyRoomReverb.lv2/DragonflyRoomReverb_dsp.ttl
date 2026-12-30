@@ -1,0 +1,280 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsz: <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix unit: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:dragonfly:room> a lv2:Plugin,
+        lv2:ReverbPlugin,
+        doap:Project ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    lv2:extensionData opts:interface,
+        <http://lv2plug.in/ns/ext/state#interface>,
+        <http://lv2plug.in/ns/ext/worker#interface> ;
+    lv2:microVersion 8 ;
+    lv2:minorVersion 4 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_levels> ;
+            unit:unit unit:pc ;
+            lv2:default 20 ;
+            lv2:index 9 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Late Level" ;
+            lv2:symbol "late_level" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_space> ;
+            unit:unit [ a unit:Unit ;
+                    rdfs:label "m" ;
+                    unit:render "%f m" ;
+                    unit:symbol "m" ] ;
+            lv2:default 12 ;
+            lv2:index 10 ;
+            lv2:maximum 32 ;
+            lv2:minimum 8 ;
+            lv2:name "Size" ;
+            lv2:symbol "size" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_space> ;
+            unit:unit unit:pc ;
+            lv2:default 100 ;
+            lv2:index 11 ;
+            lv2:maximum 150 ;
+            lv2:minimum 50 ;
+            lv2:name "Width" ;
+            lv2:symbol "width" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_space> ;
+            unit:unit unit:ms ;
+            lv2:default 8 ;
+            lv2:index 12 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Predelay" ;
+            lv2:symbol "predelay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_decay> ;
+            unit:unit unit:s ;
+            lv2:default 0.40000000596 ;
+            lv2:index 13 ;
+            lv2:maximum 10 ;
+            lv2:minimum 0.10000000149 ;
+            lv2:name "Decay" ;
+            lv2:symbol "decay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_space> ;
+            unit:unit unit:pc ;
+            lv2:default 70 ;
+            lv2:index 14 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Diffuse" ;
+            lv2:symbol "diffuse" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_decay> ;
+            unit:unit unit:hz ;
+            lv2:default 0.800000011921 ;
+            lv2:index 15 ;
+            lv2:maximum 5 ;
+            lv2:minimum 0 ;
+            lv2:name "Spin" ;
+            lv2:symbol "spin" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_decay> ;
+            unit:unit unit:pc ;
+            lv2:default 40 ;
+            lv2:index 16 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Wander" ;
+            lv2:symbol "wander" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_tone> ;
+            unit:unit unit:hz ;
+            lv2:default 16000 ;
+            lv2:index 17 ;
+            lv2:maximum 16000 ;
+            lv2:minimum 1000 ;
+            lv2:name "High Cut" ;
+            lv2:symbol "in_high_cut" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Input 2" ;
+            lv2:symbol "lv2_audio_in_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_tone> ;
+            unit:unit unit:hz ;
+            lv2:default 10000 ;
+            lv2:index 18 ;
+            lv2:maximum 16000 ;
+            lv2:minimum 1000 ;
+            lv2:name "Early Damp" ;
+            lv2:symbol "early_damp" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_tone> ;
+            unit:unit unit:hz ;
+            lv2:default 9400 ;
+            lv2:index 19 ;
+            lv2:maximum 16000 ;
+            lv2:minimum 1000 ;
+            lv2:name "Late Damp" ;
+            lv2:symbol "late_damp" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_tone> ;
+            unit:unit unit:pc ;
+            lv2:default 50 ;
+            lv2:index 20 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Low Boost" ;
+            lv2:symbol "low_boost" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_tone> ;
+            unit:unit unit:hz ;
+            lv2:default 600 ;
+            lv2:index 21 ;
+            lv2:maximum 1050 ;
+            lv2:minimum 50 ;
+            lv2:name "Boost Freq" ;
+            lv2:symbol "boost_freq" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_tone> ;
+            unit:unit unit:hz ;
+            lv2:default 4 ;
+            lv2:index 22 ;
+            lv2:maximum 200 ;
+            lv2:minimum 0 ;
+            lv2:name "Low Cut" ;
+            lv2:symbol "in_low_cut" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports atom:String ;
+            rsz:minimumSize 2048 ;
+            lv2:index 4 ;
+            lv2:name "Events Input" ;
+            lv2:symbol "lv2_events_in" ],
+        [ a atom:AtomPort,
+                lv2:OutputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports atom:String ;
+            rsz:minimumSize 2048 ;
+            lv2:index 5 ;
+            lv2:name "Events Output" ;
+            lv2:symbol "lv2_events_out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_levels> ;
+            unit:unit unit:pc ;
+            lv2:default 80 ;
+            lv2:index 6 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Dry Level" ;
+            lv2:symbol "dry_level" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_levels> ;
+            unit:unit unit:pc ;
+            lv2:default 10 ;
+            lv2:index 7 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Early Level" ;
+            lv2:symbol "early_level" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:dragonfly:room#group_levels> ;
+            unit:unit unit:pc ;
+            lv2:default 20 ;
+            lv2:index 8 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Early Send" ;
+            lv2:symbol "early_send" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map>,
+        <http://lv2plug.in/ns/ext/worker#schedule> ;
+    mod:brand "Dragonfly" ;
+    mod:label "Room Reverb" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer [ foaf:homepage <https://michaelwillis.github.io/dragonfly-reverb> ;
+            foaf:name "Michael Willis" ] ;
+    doap:name "Dragonfly Room Reverb" ;
+    rdfs:comment """
+Dragonfly Room Reverb is a high fidelity reverb effect.
+It has several different room presets, as well as a small number of hall presets and effect presets.
+
+Please note that the Dry Level, Early Level, Early Send and Late Level controls are decoupled from the preset.
+This allows you to set the levels and explore the different presets without the levels changing.
+
+The plugin has basic controls to set the Size, Width, Predelay and Decay.
+There are also more advanced controls to further tweak the reverb: Diffuse, Spin and Wander.
+Finally, there are two filter sections with controls for: High Cut, Early Damp, Late Damp, Low Cut, Low Boost and Boost Freq.
+
+Features:
+Plugin by Michael Willis
+Based on ProG Reverb from Freeverb3VST
+GUI by FistfulOfStars
+""" .
+
+<urn:dragonfly:room#group_decay> a pg:InputGroup ;
+    lv2:index 2 ;
+    lv2:name "Decay" ;
+    lv2:symbol "decay" .
+
+<urn:dragonfly:room#group_levels> a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Levels" ;
+    lv2:symbol "levels" .
+
+<urn:dragonfly:room#group_space> a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "Space" ;
+    lv2:symbol "space" .
+
+<urn:dragonfly:room#group_tone> a pg:InputGroup ;
+    lv2:index 3 ;
+    lv2:name "Tone" ;
+    lv2:symbol "tone" .
+

@@ -1,0 +1,168 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://rakarrack.sourceforge.net/effects.html#Otrem:preset:fast> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Otrem> ;
+    rdfs:seeAlso <otrem_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Otrem:preset:hard_pan> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Otrem> ;
+    rdfs:seeAlso <otrem_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Otrem:preset:hard_ramp> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Otrem> ;
+    rdfs:seeAlso <otrem_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Otrem:preset:ramp_down> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Otrem> ;
+    rdfs:seeAlso <otrem_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Otrem:preset:soft_pan> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Otrem> ;
+    rdfs:seeAlso <otrem_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Otrem:preset:trem_2> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Otrem> ;
+    rdfs:seeAlso <otrem_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Otrem> a lv2:ModulatorPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio In L" ;
+            lv2:symbol "INPUT_L" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio In R" ;
+            lv2:symbol "INPUT_R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 16 ;
+            lv2:index 9 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "LFO L/R Delay" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "STDF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "Panning" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "PAN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 11 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Invert" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "INV" ;
+            rdfs:comment "Switches optical isolator circuit characteristics for a different tone" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Out L" ;
+            lv2:symbol "OUTPUT_L" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Out R" ;
+            lv2:symbol "OUTPUT_R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "BYPASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 64 ;
+            lv2:index 5 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Depth" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "DEPTH" ;
+            rdfs:comment "How much the volume changes from the LFO sweep" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:bpm ;
+            lv2:default 33 ;
+            lv2:index 6 ;
+            lv2:maximum 600 ;
+            lv2:minimum 1 ;
+            lv2:name "Tempo" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "TEMPO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 7 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Randomness" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "RND" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 8 ;
+            lv2:maximum 11 ;
+            lv2:minimum 0 ;
+            lv2:name "LFO Type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Sine" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Triangle" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Ramp Up" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Ramp Down" ;
+                    rdf:value 3 ],
+                [ rdfs:label "ZigZag" ;
+                    rdf:value 4 ],
+                [ rdfs:label "Modulated Square" ;
+                    rdf:value 5 ],
+                [ rdfs:label "Modulated Saw" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Lorenz Fractal" ;
+                    rdf:value 7 ],
+                [ rdfs:label "Lorenz Fractal XY" ;
+                    rdf:value 8 ],
+                [ rdfs:label "Random Sample and Hold" ;
+                    rdf:value 9 ],
+                [ rdfs:label "Triangle Topped Sine" ;
+                    rdf:value 10 ],
+                [ rdfs:label "Triangle Bottomed Sine" ;
+                    rdf:value 11 ] ;
+            lv2:symbol "TYPE" ] ;
+    lv2:project <http://rakarrack.sourceforge.net/effects.html> ;
+    mod:brand "Rakarrack" ;
+    mod:label "rkr OpticalTrem" ;
+    doap:description "Optical Tremolo Emulation" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "rkr OpticalTrem" ;
+    rdfs:comment "An optical tremolo effect emulation such as often built into a guitar amplifier. This varies the signal volume through an LFO." .
+

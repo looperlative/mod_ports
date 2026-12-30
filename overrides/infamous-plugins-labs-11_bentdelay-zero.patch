@@ -1,0 +1,12 @@
+diff -ruN a/inf/src/bentdelay/falter.c b/inf/src/bentdelay/falter.c
+--- a/src/bentdelay/falter.c	2026-12-30 08:15:13.444154155 -0800
++++ b/src/bentdelay/falter.c	2026-12-30 08:15:13.687561042 -0800
+@@ -64,7 +64,7 @@
+     //    tmp = tmp>>1;                     //if using higher sampling rates then it will wrap around once you've 
+     //if(sample_rate<50000)//44.1 or 48kHz  //exceeded the 16 bits, but who seriously uses 196k?exceeded the 16 bits, but who seriously uses 196k?
+     //    tmp = tmp>>1;
+-    plug->buf = (float*)malloc(tmp*sizeof(float));
++    plug->buf = (float*)calloc(tmp,sizeof(float));
+     plug->w = 0;
+     plug->mask = tmp-1;
+ 

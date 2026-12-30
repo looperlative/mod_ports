@@ -1,0 +1,201 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix ll: <http://ll-plugins.nongnu.org/lv2/namespace#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://github.com/blablack/ams-lv2/fftvocoder> a lv2:Plugin,
+        mod:ControlVoltagePlugin ;
+    ll:pegName "p" ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Modulator" ;
+            lv2:symbol "modulator" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 9 ;
+            lv2:maximum 3 ;
+            lv2:minimum -3 ;
+            lv2:name "Pitch Shift (octaves)" ;
+            lv2:symbol "pitchshift_octaves" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 5 ;
+            lv2:minimum -5 ;
+            lv2:name "VC Pitch Shift" ;
+            lv2:symbol "vcpitchshift" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 11 ;
+            lv2:maximum 999 ;
+            lv2:minimum -999 ;
+            lv2:name "Frequency (Bode) Shift" ;
+            lv2:symbol "freq_bode_shift" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 12 ;
+            lv2:maximum 500 ;
+            lv2:minimum -500 ;
+            lv2:name "VC Freq Shift" ;
+            lv2:symbol "vcfreqshift" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 13 ;
+            lv2:maximum 6.28 ;
+            lv2:minimum -6.28 ;
+            lv2:name "Phase Shift" ;
+            lv2:symbol "phaseshift" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 14 ;
+            lv2:maximum 5 ;
+            lv2:minimum 0 ;
+            lv2:name "FFT Window Function" ;
+            lv2:portProperty lv2:enumeration ;
+            lv2:scalePoint [ rdfs:label "Rectangular" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Trapezoidal" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Hann (Cosine)" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Hamming (Cosine)" ;
+                    rdf:value 3 ],
+                [ rdfs:label "Tukey (flattop cosine)" ;
+                    rdf:value 4 ],
+                [ rdfs:label "Blackman-Nutall (minimum spill)" ;
+                    rdf:value 5 ] ;
+            lv2:symbol "fftwindowfunction" ],
+        [ a lv2:CVPort,
+                lv2:InputPort,
+                mod:CVPort ;
+            lv2:default 0.0 ;
+            lv2:index 1 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "Pitch Shift" ;
+            lv2:symbol "pitchshift" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 15 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Dynamic Splicing" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "dynamicsplicing" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 16 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "R-Theta Modulator" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "rthetamodulator" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            lv2:default 0.0 ;
+            lv2:index 17 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "Altered Mod" ;
+            lv2:symbol "alteredmod" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 18 ;
+            lv2:name "Vocoder Out" ;
+            lv2:symbol "vocoderout" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            lv2:default 0.0 ;
+            lv2:index 19 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "Modulator FFT" ;
+            lv2:symbol "modulatorfft" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            lv2:default 0.0 ;
+            lv2:index 20 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "Mod 1st H" ;
+            lv2:symbol "mod1stH" ],
+        [ a lv2:CVPort,
+                lv2:InputPort,
+                mod:CVPort ;
+            lv2:default 0.0 ;
+            lv2:index 2 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "Freq Shift" ;
+            lv2:symbol "freqshift" ],
+        [ a lv2:CVPort,
+                lv2:InputPort,
+                mod:CVPort ;
+            lv2:default 0.0 ;
+            lv2:index 3 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "Channels" ;
+            lv2:symbol "channels" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 4 ;
+            lv2:name "Carrier" ;
+            lv2:symbol "carrier" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 16 ;
+            lv2:index 5 ;
+            lv2:maximum 999 ;
+            lv2:minimum 1 ;
+            lv2:name "Bins/Channel" ;
+            lv2:symbol "bins_channel" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 6 ;
+            lv2:maximum 100 ;
+            lv2:minimum -100 ;
+            lv2:name "VC Bins/Channels" ;
+            lv2:symbol "vcbins_channels" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 7 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Attack Time" ;
+            lv2:symbol "attacktime" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 8 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Release Time" ;
+            lv2:symbol "releasetime" ] ;
+    lv2:project <http://github.com/blablack/ams-lv2/> ;
+    mod:brand "AMS" ;
+    mod:label "AMS FFT Vocoder" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "AMS FFT Vocoder" ;
+    rdfs:comment "AMS FFT Vocoder, one of the modules of AMS Modular Synth." .
+

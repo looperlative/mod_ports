@@ -1,0 +1,110 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://rakarrack.sourceforge.net/effects.html#ShelfBoost:preset:bass> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#ShelfBoost> ;
+    rdfs:seeAlso <shelfboost_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#ShelfBoost:preset:mid> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#ShelfBoost> ;
+    rdfs:seeAlso <shelfboost_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#ShelfBoost:preset:trebble> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#ShelfBoost> ;
+    rdfs:seeAlso <shelfboost_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#ShelfBoost> a lv2:FilterPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio In L" ;
+            lv2:symbol "INPUT_L" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 10 ;
+            lv2:index 9 ;
+            lv2:maximum 127 ;
+            lv2:minimum 1 ;
+            lv2:name "Level" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "LEVEL" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio In R" ;
+            lv2:symbol "INPUT_R" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Out L" ;
+            lv2:symbol "OUTPUT_L" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Out R" ;
+            lv2:symbol "OUTPUT_R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "BYPASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 32 ;
+            lv2:index 5 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "GAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 6 ;
+            lv2:maximum 64 ;
+            lv2:minimum -64 ;
+            lv2:name "Presence" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "PRES" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 2020 ;
+            lv2:index 7 ;
+            lv2:maximum 16000 ;
+            lv2:minimum 220 ;
+            lv2:name "Tone" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "TONE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 8 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Stereo" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "STEREO" ] ;
+    lv2:project <http://rakarrack.sourceforge.net/effects.html> ;
+    mod:brand "Rakarrack" ;
+    mod:label "rkr Shelf Boost" ;
+    doap:description "Tone Booster" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "rkr Shelf Boost" ;
+    rdfs:comment "Low-shelf filter for simple control of your tone." .
+

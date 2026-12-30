@@ -1,0 +1,350 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix ll: <http://ll-plugins.nongnu.org/lv2/namespace#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://github.com/blablack/ams-lv2/stereomixer_8ch> a lv2:Plugin,
+        mod:ControlVoltagePlugin ;
+    ll:pegName "p" ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 0 ;
+            lv2:maximum 10 ;
+            lv2:minimum 0 ;
+            lv2:name "Master Volume" ;
+            lv2:symbol "masterVolume" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 9 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Volume 2" ;
+            lv2:symbol "volume2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan 2" ;
+            lv2:symbol "pan2" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 11 ;
+            lv2:name "In 3" ;
+            lv2:symbol "in3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 12 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mute 3" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "mute3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 13 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Solo 3" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "solo3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 14 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Volume 3" ;
+            lv2:symbol "volume3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 15 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan 3" ;
+            lv2:symbol "pan3" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 16 ;
+            lv2:name "In 4" ;
+            lv2:symbol "in4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 17 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mute 4" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "mute4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 18 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Solo 4" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "solo4" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In 1" ;
+            lv2:symbol "in1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 19 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Volume 4" ;
+            lv2:symbol "volume4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 20 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan 4" ;
+            lv2:symbol "pan4" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 21 ;
+            lv2:name "In 5" ;
+            lv2:symbol "in5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 22 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mute 5" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "mute5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 23 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Solo 5" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "solo5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 24 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Volume 5" ;
+            lv2:symbol "volume5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 25 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan 5" ;
+            lv2:symbol "pan5" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 26 ;
+            lv2:name "In 6" ;
+            lv2:symbol "in6" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 27 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mute 6" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "mute6" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 28 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Solo 6" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "solo6" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 2 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mute 1" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "mute1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 29 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Volume 6" ;
+            lv2:symbol "volume6" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 30 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan 6" ;
+            lv2:symbol "pan6" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 31 ;
+            lv2:name "In 7" ;
+            lv2:symbol "in7" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 32 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mute 7" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "mute7" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 33 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Solo 7" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "solo7" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 34 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Volume 7" ;
+            lv2:symbol "volume7" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 35 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan 7" ;
+            lv2:symbol "pan7" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 36 ;
+            lv2:name "In 8" ;
+            lv2:symbol "in8" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 37 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mute 8" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "mute8" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 38 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Solo 8" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "solo8" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 3 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Solo 1" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "solo1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 39 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Volume 8" ;
+            lv2:symbol "volume8" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 40 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan 8" ;
+            lv2:symbol "pan8" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 41 ;
+            lv2:name "Out Left" ;
+            lv2:symbol "outL" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 42 ;
+            lv2:name "Out Right" ;
+            lv2:symbol "outR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 4 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Volume 1" ;
+            lv2:symbol "volume1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 5 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan 1" ;
+            lv2:symbol "pan1" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 6 ;
+            lv2:name "In 2" ;
+            lv2:symbol "in2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 7 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mute 2" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "mute2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 8 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Solo 2" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "solo2" ] ;
+    lv2:project <http://github.com/blablack/ams-lv2/> ;
+    mod:brand "AMS" ;
+    mod:label "AMS Stereo Mixer 8 channels" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "AMS Stereo Mixer 8 channels" ;
+    rdfs:comment "AMS Stereo Mixer 8 channels, one of the modules of AMS Modular Synth." .
+

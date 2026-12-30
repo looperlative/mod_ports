@@ -1,0 +1,252 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsz: <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix unit: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/linuxmao-org/regrader> a lv2:DelayPlugin,
+        lv2:Plugin ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    lv2:extensionData opts:interface ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 16.000000 ;
+            lv2:index 9 ;
+            lv2:maximum 16.000000 ;
+            lv2:minimum 1.000000 ;
+            lv2:name "Bit resolution" ;
+            lv2:symbol "BitResolution" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 10 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "BitCrusher chain" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "BitResolutionChain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 0.100000 ;
+            lv2:index 11 ;
+            lv2:maximum 10.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Bit LFO rate" ;
+            lv2:symbol "LFOBitResolution" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.750000 ;
+            lv2:index 12 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Bit LFO depth" ;
+            lv2:symbol "LFOBitResolutionDepth" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 32 ;
+            lv2:index 13 ;
+            lv2:maximum 32 ;
+            lv2:minimum 0 ;
+            lv2:name "Decimator resolution" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "Decimator" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 14 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Decimator chain" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "DecimatorChain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 15 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Decimator rate" ;
+            lv2:symbol "LFODecimator" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 16 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Filter chain" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "FilterChain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 11025.000000 ;
+            lv2:index 17 ;
+            lv2:maximum 22050.000000 ;
+            lv2:minimum 30.000000 ;
+            lv2:name "Filter cutoff" ;
+            lv2:symbol "FilterCutoff" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 0.707107 ;
+            lv2:index 18 ;
+            lv2:maximum 0.707107 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Filter resonance" ;
+            lv2:symbol "FilterResonance" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Input 2" ;
+            lv2:symbol "lv2_audio_in_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 0.100000 ;
+            lv2:index 19 ;
+            lv2:maximum 10.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Filter LFO rate" ;
+            lv2:symbol "LFOFilter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 20 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Filter LFO depth" ;
+            lv2:symbol "LFOFilterDepth" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 21 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Flanger chain" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "FlangerChain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 0.100000 ;
+            lv2:index 22 ;
+            lv2:maximum 10.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Flanger LFO rate" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "FlangerRate" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 23 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Flanger width" ;
+            lv2:symbol "FlangerWidth" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 24 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Flanger feedback" ;
+            lv2:symbol "FlangerFeedback" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.100000 ;
+            lv2:index 25 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Flanger delay" ;
+            lv2:symbol "FlangerDelay" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:index 26 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Output gain" ;
+            lv2:symbol "VuPPM" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports <http://lv2plug.in/ns/ext/time#Position> ;
+            rsz:minimumSize 2048 ;
+            lv2:index 4 ;
+            lv2:name "Events Input" ;
+            lv2:symbol "lv2_events_in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:s ;
+            lv2:default 0.125000 ;
+            lv2:index 5 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Delay time" ;
+            lv2:symbol "DelayTime" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 6 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Delay host sync" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "DelayHostSync" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.200000 ;
+            lv2:index 7 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Delay feedback" ;
+            lv2:symbol "DelayFeedback" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 8 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Delay mix" ;
+            lv2:symbol "DelayMix" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "Igorski" ;
+    mod:label "Regrader" ;
+    doap:license <http://spdx.org/licenses/MIT> ;
+    doap:maintainer [ foaf:homepage <https://www.igorski.nl/download/regrader--degenerative-delay-processor> ;
+            foaf:name "Igorski" ] ;
+    doap:name "Regrader" ;
+    rdfs:comment "A delay effect where the repeats degrade in resolution" .
+

@@ -1,0 +1,111 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://radig.com/plugins/loopor> a lv2:Plugin,
+        lv2:UtilityPlugin ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In1" ;
+            lv2:symbol "in1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 9 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Dub" ;
+            lv2:portProperty pprops:trigger,
+                lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "dub" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:index 10 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Dry Amount" ;
+            lv2:symbol "dry" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In2" ;
+            lv2:symbol "in2" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Out1" ;
+            lv2:symbol "out1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Out2" ;
+            lv2:symbol "out2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default -70.0 ;
+            lv2:index 4 ;
+            lv2:maximum 24.0 ;
+            lv2:minimum -90.0 ;
+            lv2:name "Threshold" ;
+            lv2:symbol "threshold" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 5 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Activate" ;
+            lv2:portProperty pprops:trigger,
+                lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "activate" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 6 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Reset" ;
+            lv2:portProperty pprops:trigger,
+                lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "reset" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 7 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Undo" ;
+            lv2:portProperty pprops:trigger,
+                lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "undo" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 8 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Redo" ;
+            lv2:portProperty pprops:trigger,
+                lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "redo" ] ;
+    lv2:project <http://lv2plug.in/ns/lv2> ;
+    mod:brand "Stevie" ;
+    mod:label "Loopor" ;
+    doap:license <http://spdx.org/licenses/MIT> ;
+    doap:name "Loopor" ;
+    rdfs:comment "A loop pedal with overdub and undo." .
+

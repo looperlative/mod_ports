@@ -1,0 +1,2332 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsz: <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipdrum> a lv2:InstrumentPlugin,
+        lv2:Plugin ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    lv2:extensionData <http://kxstudio.sf.net/ns/lv2ext/programs#Interface>,
+        opts:interface,
+        <http://lv2plug.in/ns/ext/state#interface>,
+        <http://lv2plug.in/ns/ext/worker#interface> ;
+    lv2:microVersion 41 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 9 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Tone Level" ;
+            lv2:symbol "n1TLVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.032000 ;
+            lv2:index 99 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Noise Release Time" ;
+            lv2:symbol "n3DC2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.238000 ;
+            lv2:index 100 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Noise Release Time" ;
+            lv2:symbol "n4DC2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.255000 ;
+            lv2:index 101 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Noise Release Time" ;
+            lv2:symbol "n5DC2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.072000 ;
+            lv2:index 102 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Noise Release Time" ;
+            lv2:symbol "n6DC2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.042000 ;
+            lv2:index 103 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Noise Release Time" ;
+            lv2:symbol "n7DC2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.247000 ;
+            lv2:index 104 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Noise Release Time" ;
+            lv2:symbol "n8DC2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 105 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Noise Main Pitch" ;
+            lv2:symbol "n1PT1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.914000 ;
+            lv2:index 106 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Noise Main Pitch" ;
+            lv2:symbol "n2PT1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 107 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Noise Main Pitch" ;
+            lv2:symbol "n3PT1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 108 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Noise Main Pitch" ;
+            lv2:symbol "n4PT1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.114000 ;
+            lv2:index 10 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Tone Level" ;
+            lv2:symbol "n2TLVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.054000 ;
+            lv2:index 109 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Noise Main Pitch" ;
+            lv2:symbol "n5PT1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.035000 ;
+            lv2:index 110 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Noise Main Pitch" ;
+            lv2:symbol "n6PT1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 111 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Noise Main Pitch" ;
+            lv2:symbol "n7PT1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 112 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Noise Main Pitch" ;
+            lv2:symbol "n8PT1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 113 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Noise Secondary Pitch" ;
+            lv2:symbol "n1PT2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.554000 ;
+            lv2:index 114 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Noise Secondary Pitch" ;
+            lv2:symbol "n2PT2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.021000 ;
+            lv2:index 115 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Noise Secondary Pitch" ;
+            lv2:symbol "n3PT2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.379000 ;
+            lv2:index 116 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Noise Secondary Pitch" ;
+            lv2:symbol "n4PT2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.154000 ;
+            lv2:index 117 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Noise Secondary Pitch" ;
+            lv2:symbol "n5PT2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 118 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Noise Secondary Pitch" ;
+            lv2:symbol "n6PT2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 11 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Tone Level" ;
+            lv2:symbol "n3TLVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 119 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Noise Secondary Pitch" ;
+            lv2:symbol "n7PT2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 120 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Noise Secondary Pitch" ;
+            lv2:symbol "n8PT2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 121 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Noise Secondary Pitch Offset" ;
+            lv2:symbol "n12OFN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 122 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Noise Secondary Pitch Offset" ;
+            lv2:symbol "n22OFN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.032000 ;
+            lv2:index 123 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Noise Secondary Pitch Offset" ;
+            lv2:symbol "n32OFN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.041000 ;
+            lv2:index 124 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Noise Secondary Pitch Offset" ;
+            lv2:symbol "n42OFN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.024000 ;
+            lv2:index 125 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Noise Secondary Pitch Offset" ;
+            lv2:symbol "n52OFN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 126 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Noise Secondary Pitch Offset" ;
+            lv2:symbol "n62OFN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 127 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Noise Secondary Pitch Offset" ;
+            lv2:symbol "n72OFN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 128 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Noise Secondary Pitch Offset" ;
+            lv2:symbol "n82OFN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.135000 ;
+            lv2:index 12 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Tone Level" ;
+            lv2:symbol "n4TLVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 129 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Noise Secondary Pitch Duration" ;
+            lv2:symbol "n12LNN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.077000 ;
+            lv2:index 130 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Noise Secondary Pitch Duration" ;
+            lv2:symbol "n22LNN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.098000 ;
+            lv2:index 131 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Noise Secondary Pitch Duration" ;
+            lv2:symbol "n32LNN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.133000 ;
+            lv2:index 132 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Noise Secondary Pitch Duration" ;
+            lv2:symbol "n42LNN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.109000 ;
+            lv2:index 133 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Noise Secondary Pitch Duration" ;
+            lv2:symbol "n52LNN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 134 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Noise Secondary Pitch Duration" ;
+            lv2:symbol "n62LNN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 135 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Noise Secondary Pitch Duration" ;
+            lv2:symbol "n72LNN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 136 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Noise Secondary Pitch Duration" ;
+            lv2:symbol "n82LNN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 137 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Noise Period" ;
+            lv2:symbol "n1PRDN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 138 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Noise Period" ;
+            lv2:symbol "n2PRDN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 13 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Tone Level" ;
+            lv2:symbol "n5TLVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 139 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Noise Period" ;
+            lv2:symbol "n3PRDN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 140 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Noise Period" ;
+            lv2:symbol "n4PRDN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 141 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Noise Period" ;
+            lv2:symbol "n5PRDN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 142 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Noise Period" ;
+            lv2:symbol "n6PRDN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 143 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Noise Period" ;
+            lv2:symbol "n7PRDN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 144 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Noise Period" ;
+            lv2:symbol "n8PRDN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 145 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Noise Seed" ;
+            lv2:symbol "n1PSEN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 146 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Noise Seed" ;
+            lv2:symbol "n2PSEN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 147 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Noise Seed" ;
+            lv2:symbol "n3PSEN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 148 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Noise Seed" ;
+            lv2:symbol "n4PSEN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 14 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Tone Level" ;
+            lv2:symbol "n6TLVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 149 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Noise Seed" ;
+            lv2:symbol "n5PSEN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.050000 ;
+            lv2:index 150 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Noise Seed" ;
+            lv2:symbol "n6PSEN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 151 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Noise Seed" ;
+            lv2:symbol "n7PSEN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 152 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Noise Seed" ;
+            lv2:symbol "n8PSEN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 153 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Noise Type" ;
+            lv2:symbol "n1TYPN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 154 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Noise Type" ;
+            lv2:symbol "n2TYPN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 155 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Noise Type" ;
+            lv2:symbol "n3TYPN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 156 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Noise Type" ;
+            lv2:symbol "n4TYPN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 157 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Noise Type" ;
+            lv2:symbol "n5TYPN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 158 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Noise Type" ;
+            lv2:symbol "n6TYPN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.263000 ;
+            lv2:index 15 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Tone Level" ;
+            lv2:symbol "n7TLVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 159 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Noise Type" ;
+            lv2:symbol "n7TYPN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 160 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Noise Type" ;
+            lv2:symbol "n8TYPN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 161 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Retrigger Time" ;
+            lv2:symbol "n1RTME" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 162 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Retrigger Time" ;
+            lv2:symbol "n2RTME" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 163 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Retrigger Time" ;
+            lv2:symbol "n3RTME" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 164 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Retrigger Time" ;
+            lv2:symbol "n4RTME" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.358000 ;
+            lv2:index 165 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Retrigger Time" ;
+            lv2:symbol "n5RTME" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 166 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Retrigger Time" ;
+            lv2:symbol "n6RTME" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 167 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Retrigger Time" ;
+            lv2:symbol "n7RTME" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 168 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Retrigger Time" ;
+            lv2:symbol "n8RTME" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 16 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Tone Level" ;
+            lv2:symbol "n8TLVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 169 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Retrigger Count" ;
+            lv2:symbol "n1RCNT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 170 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Retrigger Count" ;
+            lv2:symbol "n2RCNT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 171 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Retrigger Count" ;
+            lv2:symbol "n3RCNT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 172 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Retrigger Count" ;
+            lv2:symbol "n4RCNT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.407000 ;
+            lv2:index 173 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Retrigger Count" ;
+            lv2:symbol "n5RCNT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 174 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Retrigger Count" ;
+            lv2:symbol "n6RCNT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 175 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Retrigger Count" ;
+            lv2:symbol "n7RCNT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 176 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Retrigger Count" ;
+            lv2:symbol "n8RCNT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 177 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Retrigger Route" ;
+            lv2:symbol "n1RRTE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 178 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Retrigger Route" ;
+            lv2:symbol "n2RRTE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.088000 ;
+            lv2:index 17 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Tone Decay Time" ;
+            lv2:symbol "n1TDC1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 179 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Retrigger Route" ;
+            lv2:symbol "n3RRTE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 180 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Retrigger Route" ;
+            lv2:symbol "n4RRTE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 181 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Retrigger Route" ;
+            lv2:symbol "n5RRTE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 182 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Retrigger Route" ;
+            lv2:symbol "n6RRTE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 183 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Retrigger Route" ;
+            lv2:symbol "n7RRTE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 184 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Retrigger Route" ;
+            lv2:symbol "n8RRTE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 185 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Filter Low Pass" ;
+            lv2:symbol "n1LLPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 186 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Filter Low Pass" ;
+            lv2:symbol "n2LLPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 187 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Filter Low Pass" ;
+            lv2:symbol "n3LLPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 188 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Filter Low Pass" ;
+            lv2:symbol "n4LLPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.142000 ;
+            lv2:index 18 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Tone Decay Time" ;
+            lv2:symbol "n2TDC1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 189 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Filter Low Pass" ;
+            lv2:symbol "n5LLPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 190 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Filter Low Pass" ;
+            lv2:symbol "n6LLPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 191 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Filter Low Pass" ;
+            lv2:symbol "n7LLPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 192 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Filter Low Pass" ;
+            lv2:symbol "n8LLPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 193 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Filter High Pass" ;
+            lv2:symbol "n1HHPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 194 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Filter High Pass" ;
+            lv2:symbol "n2HHPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 195 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Filter High Pass" ;
+            lv2:symbol "n3HHPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 196 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Filter High Pass" ;
+            lv2:symbol "n4HHPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 197 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Filter High Pass" ;
+            lv2:symbol "n5HHPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 198 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Filter High Pass" ;
+            lv2:symbol "n6HHPF" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.101000 ;
+            lv2:index 19 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Tone Decay Time" ;
+            lv2:symbol "n3TDC1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 199 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Filter High Pass" ;
+            lv2:symbol "n7HHPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 200 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Filter High Pass" ;
+            lv2:symbol "n8HHPF" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 201 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Filter Route" ;
+            lv2:symbol "n1FLTR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 202 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Filter Route" ;
+            lv2:symbol "n2FLTR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 203 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Filter Route" ;
+            lv2:symbol "n3FLTR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 204 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Filter Route" ;
+            lv2:symbol "n4FLTR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 205 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Filter Route" ;
+            lv2:symbol "n5FLTR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 206 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Filter Route" ;
+            lv2:symbol "n6FLTR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 207 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Filter Route" ;
+            lv2:symbol "n7FLTR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 208 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Filter Route" ;
+            lv2:symbol "n8FLTR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.540000 ;
+            lv2:index 20 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Tone Decay Time" ;
+            lv2:symbol "n4TDC1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 209 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Drum Output" ;
+            lv2:symbol "n1GRPO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 210 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Drum Output" ;
+            lv2:symbol "n2GRPO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 211 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Drum Output" ;
+            lv2:symbol "n3GRPO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 212 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Drum Output" ;
+            lv2:symbol "n4GRPO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 213 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Drum Output" ;
+            lv2:symbol "n5GRPO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 214 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Drum Output" ;
+            lv2:symbol "n6GRPO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 215 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Drum Output" ;
+            lv2:symbol "n7GRPO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 216 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Drum Output" ;
+            lv2:symbol "n8GRPO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 217 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Drum Bit Depth" ;
+            lv2:symbol "n1BDPT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 218 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Drum Bit Depth" ;
+            lv2:symbol "n2BDPT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.065000 ;
+            lv2:index 21 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Tone Decay Time" ;
+            lv2:symbol "n5TDC1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 219 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Drum Bit Depth" ;
+            lv2:symbol "n3BDPT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 220 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Drum Bit Depth" ;
+            lv2:symbol "n4BDPT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 221 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Drum Bit Depth" ;
+            lv2:symbol "n5BDPT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 222 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Drum Bit Depth" ;
+            lv2:symbol "n6BDPT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 223 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Drum Bit Depth" ;
+            lv2:symbol "n7BDPT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 224 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Drum Bit Depth" ;
+            lv2:symbol "n8BDPT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 225 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Drum Update Rate" ;
+            lv2:symbol "n1UPDR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 226 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Drum Update Rate" ;
+            lv2:symbol "n2UPDR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 227 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Drum Update Rate" ;
+            lv2:symbol "n3UPDR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 228 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Drum Update Rate" ;
+            lv2:symbol "n4UPDR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.034000 ;
+            lv2:index 22 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Tone Decay Time" ;
+            lv2:symbol "n6TDC1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 229 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Drum Update Rate" ;
+            lv2:symbol "n5UPDR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 230 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Drum Update Rate" ;
+            lv2:symbol "n6UPDR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 231 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Drum Update Rate" ;
+            lv2:symbol "n7UPDR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 232 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Drum Update Rate" ;
+            lv2:symbol "n8UPDR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.607143 ;
+            lv2:index 233 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Drum Volume" ;
+            lv2:symbol "n1VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.332000 ;
+            lv2:index 234 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Drum Volume" ;
+            lv2:symbol "n2VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.292000 ;
+            lv2:index 235 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Drum Volume" ;
+            lv2:symbol "n3VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.185000 ;
+            lv2:index 236 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Drum Volume" ;
+            lv2:symbol "n4VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.413000 ;
+            lv2:index 237 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Drum Volume" ;
+            lv2:symbol "n5VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.307000 ;
+            lv2:index 238 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Drum Volume" ;
+            lv2:symbol "n6VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.042000 ;
+            lv2:index 23 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Tone Decay Time" ;
+            lv2:symbol "n7TDC1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.204000 ;
+            lv2:index 239 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Drum Volume" ;
+            lv2:symbol "n7VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.422000 ;
+            lv2:index 240 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Drum Volume" ;
+            lv2:symbol "n8VOLU" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 241 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Drum Pan" ;
+            lv2:symbol "n1PANO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.220000 ;
+            lv2:index 242 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Drum Pan" ;
+            lv2:symbol "n2PANO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 243 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Drum Pan" ;
+            lv2:symbol "n3PANO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.857000 ;
+            lv2:index 244 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Drum Pan" ;
+            lv2:symbol "n4PANO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.435000 ;
+            lv2:index 245 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Drum Pan" ;
+            lv2:symbol "n5PANO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.629000 ;
+            lv2:index 246 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Drum Pan" ;
+            lv2:symbol "n6PANO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 247 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Drum Pan" ;
+            lv2:symbol "n7PANO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.285000 ;
+            lv2:index 248 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Drum Pan" ;
+            lv2:symbol "n8PANO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.212000 ;
+            lv2:index 24 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Tone Decay Time" ;
+            lv2:symbol "n8TDC1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 249 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Vel to Volume" ;
+            lv2:symbol "n1VDVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 250 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Vel to Volume" ;
+            lv2:symbol "n2VDVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 251 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Vel to Volume" ;
+            lv2:symbol "n3VDVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 252 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Vel to Volume" ;
+            lv2:symbol "n4VDVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 253 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Vel to Volume" ;
+            lv2:symbol "n5VDVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 254 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Vel to Volume" ;
+            lv2:symbol "n6VDVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 255 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Vel to Volume" ;
+            lv2:symbol "n7VDVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 256 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Vel to Volume" ;
+            lv2:symbol "n8VDVL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 257 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Vel to Tone Pitch" ;
+            lv2:symbol "n1VTPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 258 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Vel to Tone Pitch" ;
+            lv2:symbol "n2VTPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.171000 ;
+            lv2:index 25 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Tone Sustain Level" ;
+            lv2:symbol "n1TDCL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 259 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Vel to Tone Pitch" ;
+            lv2:symbol "n3VTPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 260 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Vel to Tone Pitch" ;
+            lv2:symbol "n4VTPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 261 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Vel to Tone Pitch" ;
+            lv2:symbol "n5VTPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 262 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Vel to Tone Pitch" ;
+            lv2:symbol "n6VTPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 263 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Vel to Tone Pitch" ;
+            lv2:symbol "n7VTPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 264 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Vel to Tone Pitch" ;
+            lv2:symbol "n8VTPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 265 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Vel to Noise Pitch" ;
+            lv2:symbol "n1VNPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 266 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Vel to Noise Pitch" ;
+            lv2:symbol "n2VNPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 267 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Vel to Noise Pitch" ;
+            lv2:symbol "n3VNPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 268 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Vel to Noise Pitch" ;
+            lv2:symbol "n4VNPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.125000 ;
+            lv2:index 26 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Tone Sustain Level" ;
+            lv2:symbol "n2TDCL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 269 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Vel to Noise Pitch" ;
+            lv2:symbol "n5VNPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 270 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Vel to Noise Pitch" ;
+            lv2:symbol "n6VNPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 271 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Vel to Noise Pitch" ;
+            lv2:symbol "n7VNPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 272 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Vel to Noise Pitch" ;
+            lv2:symbol "n8VNPL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 273 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Vel to Tone Overdrive" ;
+            lv2:symbol "n1VODL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 274 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Vel to Tone Overdrive" ;
+            lv2:symbol "n2VODL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 275 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Vel to Tone Overdrive" ;
+            lv2:symbol "n3VODL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 276 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Vel to Tone Overdrive" ;
+            lv2:symbol "n4VODL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 277 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Vel to Tone Overdrive" ;
+            lv2:symbol "n5VODL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 278 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Vel to Tone Overdrive" ;
+            lv2:symbol "n6VODL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.074000 ;
+            lv2:index 27 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Tone Sustain Level" ;
+            lv2:symbol "n3TDCL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 279 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Vel to Tone Overdrive" ;
+            lv2:symbol "n7VODL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 280 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Vel to Tone Overdrive" ;
+            lv2:symbol "n8VODL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 281 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Hat F# Length" ;
+            lv2:symbol "p1LNH" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.600000 ;
+            lv2:index 282 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Hat G# Length" ;
+            lv2:symbol "pL2NH" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.700000 ;
+            lv2:index 283 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Hat A# Length" ;
+            lv2:symbol "pLN3H" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 284 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Hat Pan Width" ;
+            lv2:symbol "pHPAN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 285 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Tom G Pitch Offset" ;
+            lv2:symbol "p1PTT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.600000 ;
+            lv2:index 286 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Tom A Pitch Offset" ;
+            lv2:symbol "pP2TT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.700000 ;
+            lv2:index 287 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Tom B Pitch Offset" ;
+            lv2:symbol "pPT3T" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 288 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Tom Pan Width" ;
+            lv2:symbol "pTPAN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.037000 ;
+            lv2:index 28 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Tone Sustain Level" ;
+            lv2:symbol "n4TDCL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 289 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Output Gain" ;
+            lv2:symbol "pGAIN" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Output 3" ;
+            lv2:symbol "lv2_audio_out_3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.014000 ;
+            lv2:index 29 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Tone Sustain Level" ;
+            lv2:symbol "n5TDCL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.083000 ;
+            lv2:index 30 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Tone Sustain Level" ;
+            lv2:symbol "n6TDCL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.011000 ;
+            lv2:index 31 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Tone Sustain Level" ;
+            lv2:symbol "n7TDCL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.056000 ;
+            lv2:index 32 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Tone Sustain Level" ;
+            lv2:symbol "n8TDCL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.101000 ;
+            lv2:index 33 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Tone Release Time" ;
+            lv2:symbol "n1TDC2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.754000 ;
+            lv2:index 34 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Tone Release Time" ;
+            lv2:symbol "n2TDC2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.051000 ;
+            lv2:index 35 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Tone Release Time" ;
+            lv2:symbol "n3TDC2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.204000 ;
+            lv2:index 36 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Tone Release Time" ;
+            lv2:symbol "n4TDC2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 37 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Tone Release Time" ;
+            lv2:symbol "n5TDC2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.251000 ;
+            lv2:index 38 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Tone Release Time" ;
+            lv2:symbol "n6TDC2" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Output 4" ;
+            lv2:symbol "lv2_audio_out_4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.019000 ;
+            lv2:index 39 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Tone Release Time" ;
+            lv2:symbol "n7TDC2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.139000 ;
+            lv2:index 40 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Tone Release Time" ;
+            lv2:symbol "n8TDC2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.079000 ;
+            lv2:index 41 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Tone Pitch" ;
+            lv2:symbol "n1TNPI" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.624000 ;
+            lv2:index 42 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Tone Pitch" ;
+            lv2:symbol "n2TNPI" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.104000 ;
+            lv2:index 43 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Tone Pitch" ;
+            lv2:symbol "n3TNPI" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.870000 ;
+            lv2:index 44 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Tone Pitch" ;
+            lv2:symbol "n4TNPI" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.155000 ;
+            lv2:index 45 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Tone Pitch" ;
+            lv2:symbol "n5TNPI" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.254000 ;
+            lv2:index 46 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Tone Pitch" ;
+            lv2:symbol "n6TNPI" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.948000 ;
+            lv2:index 47 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Tone Pitch" ;
+            lv2:symbol "n7TNPI" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.140000 ;
+            lv2:index 48 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Tone Pitch" ;
+            lv2:symbol "n8TNPI" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 4 ;
+            lv2:name "Audio Output 5" ;
+            lv2:symbol "lv2_audio_out_5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.324000 ;
+            lv2:index 49 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Tone Slide" ;
+            lv2:symbol "n1TNSL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.499000 ;
+            lv2:index 50 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Tone Slide" ;
+            lv2:symbol "n2TNSL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.494000 ;
+            lv2:index 51 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Tone Slide" ;
+            lv2:symbol "n3TNSL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 52 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Tone Slide" ;
+            lv2:symbol "n4TNSL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.359000 ;
+            lv2:index 53 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Tone Slide" ;
+            lv2:symbol "n5TNSL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 54 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Tone Slide" ;
+            lv2:symbol "n6TNSL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 55 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Tone Slide" ;
+            lv2:symbol "n7TNSL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.389000 ;
+            lv2:index 56 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Tone Slide" ;
+            lv2:symbol "n8TNSL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.666667 ;
+            lv2:index 57 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Tone Waveform" ;
+            lv2:symbol "n1TWAV" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 58 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Tone Waveform" ;
+            lv2:symbol "n2TWAV" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 5 ;
+            lv2:name "Audio Output 6" ;
+            lv2:symbol "lv2_audio_out_6" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.729000 ;
+            lv2:index 59 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Tone Waveform" ;
+            lv2:symbol "n3TWAV" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 60 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Tone Waveform" ;
+            lv2:symbol "n4TWAV" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 61 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Tone Waveform" ;
+            lv2:symbol "n5TWAV" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.713000 ;
+            lv2:index 62 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Tone Waveform" ;
+            lv2:symbol "n6TWAV" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 63 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Tone Waveform" ;
+            lv2:symbol "n7TWAV" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.953000 ;
+            lv2:index 64 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Tone Waveform" ;
+            lv2:symbol "n8TWAV" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.053571 ;
+            lv2:index 65 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Tone Overdrive" ;
+            lv2:symbol "n1TOVR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 66 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Tone Overdrive" ;
+            lv2:symbol "n2TOVR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.137000 ;
+            lv2:index 67 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Tone Overdrive" ;
+            lv2:symbol "n3TOVR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 68 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Tone Overdrive" ;
+            lv2:symbol "n4TOVR" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 6 ;
+            lv2:name "Audio Output 7" ;
+            lv2:symbol "lv2_audio_out_7" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 69 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Tone Overdrive" ;
+            lv2:symbol "n5TOVR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 70 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Tone Overdrive" ;
+            lv2:symbol "n6TOVR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 71 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Tone Overdrive" ;
+            lv2:symbol "n7TOVR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.013000 ;
+            lv2:index 72 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Tone Overdrive" ;
+            lv2:symbol "n8TOVR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.267857 ;
+            lv2:index 73 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Noise Level" ;
+            lv2:symbol "n1LVLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.832000 ;
+            lv2:index 74 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Noise Level" ;
+            lv2:symbol "n2LVLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.620000 ;
+            lv2:index 75 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Noise Level" ;
+            lv2:symbol "n3LVLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 76 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Noise Level" ;
+            lv2:symbol "n4LVLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 77 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Noise Level" ;
+            lv2:symbol "n5LVLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.422000 ;
+            lv2:index 78 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Noise Level" ;
+            lv2:symbol "n6LVLN" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 7 ;
+            lv2:name "Audio Output 8" ;
+            lv2:symbol "lv2_audio_out_8" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.778000 ;
+            lv2:index 79 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Noise Level" ;
+            lv2:symbol "n7LVLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.269000 ;
+            lv2:index 80 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Noise Level" ;
+            lv2:symbol "n8LVLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.033000 ;
+            lv2:index 81 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Noise Decay Time" ;
+            lv2:symbol "n1DC1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.488000 ;
+            lv2:index 82 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Noise Decay Time" ;
+            lv2:symbol "n2DC1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.248000 ;
+            lv2:index 83 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Noise Decay Time" ;
+            lv2:symbol "n3DC1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.033000 ;
+            lv2:index 84 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Noise Decay Time" ;
+            lv2:symbol "n4DC1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.040000 ;
+            lv2:index 85 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Noise Decay Time" ;
+            lv2:symbol "n5DC1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.080000 ;
+            lv2:index 86 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Noise Decay Time" ;
+            lv2:symbol "n6DC1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.108000 ;
+            lv2:index 87 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Noise Decay Time" ;
+            lv2:symbol "n7DC1N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.118000 ;
+            lv2:index 88 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Noise Decay Time" ;
+            lv2:symbol "n8DC1N" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports <http://lv2plug.in/ns/ext/midi#MidiEvent> ;
+            rsz:minimumSize 2048 ;
+            lv2:index 8 ;
+            lv2:name "Events Input" ;
+            lv2:symbol "lv2_events_in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 89 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Noise Sustain Level" ;
+            lv2:symbol "n1DCLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.272000 ;
+            lv2:index 90 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Noise Sustain Level" ;
+            lv2:symbol "n2DCLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.335000 ;
+            lv2:index 91 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 3 Noise Sustain Level" ;
+            lv2:symbol "n3DCLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.180000 ;
+            lv2:index 92 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 4 Noise Sustain Level" ;
+            lv2:symbol "n4DCLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.086000 ;
+            lv2:index 93 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 5 Noise Sustain Level" ;
+            lv2:symbol "n5DCLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.017000 ;
+            lv2:index 94 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 6 Noise Sustain Level" ;
+            lv2:symbol "n6DCLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.131000 ;
+            lv2:index 95 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 7 Noise Sustain Level" ;
+            lv2:symbol "n7DCLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.050000 ;
+            lv2:index 96 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 8 Noise Sustain Level" ;
+            lv2:symbol "n8DCLN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 97 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 1 Noise Release Time" ;
+            lv2:symbol "n1DC2N" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.545000 ;
+            lv2:index 98 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Note 2 Noise Release Time" ;
+            lv2:symbol "n2DC2N" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map>,
+        <http://lv2plug.in/ns/ext/worker#schedule> ;
+    mod:brand "Shiru" ;
+    mod:label "ChipDrum" ;
+    doap:license <http://spdx.org/licenses/WTFPL> ;
+    doap:maintainer [ foaf:homepage <https://github.com/linuxmao-org/shiru-plugins/chipdrum> ;
+            foaf:name "Shiru" ] ;
+    doap:name "ChipDrum" ;
+    rdfs:comment """
+v0.41 03.06.19 [LinuxMAO]
+""" .
+

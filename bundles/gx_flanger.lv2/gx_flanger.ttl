@@ -1,0 +1,104 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix guiext: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_flanger#_flanger> a lv2:FlangerPlugin,
+        lv2:Plugin ;
+    guiext:ui <http://guitarix.sourceforge.net/plugins/gx_flanger#gui> ;
+    lv2:microVersion 4 ;
+    lv2:minorVersion 28 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 0 ;
+            lv2:maximum 5.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "DEPTH" ;
+            lv2:symbol "depth" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5.0 ;
+            lv2:index 1 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "WIDTH" ;
+            lv2:symbol "width" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 0.2 ;
+            lv2:index 2 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.05 ;
+            lv2:name "FREQ" ;
+            lv2:symbol "freq" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default -0.707 ;
+            lv2:index 3 ;
+            lv2:maximum 0.99 ;
+            lv2:minimum -0.99 ;
+            lv2:name "FEEDBACK" ;
+            lv2:symbol "feedback" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 100.0 ;
+            lv2:index 4 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "WET" ;
+            lv2:symbol "dry_wet" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 5 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "MIX" ;
+            lv2:symbol "mix" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 6 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 7 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_flanger> ;
+    mod:brand "Guitarix" ;
+    mod:label "Flanger" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "GxFlanger" ;
+    rdfs:comment """
+
+"Flanging /ˈflændʒɪŋ/ is an audio effect produced by mixing two identical signals together, one signal delayed by a small and gradually changing period, usually smaller than 20 milliseconds. This produces a swept comb filter effect: peaks and notches are produced in the resulting frequency spectrum, related to each other in a linear harmonic series. Varying the time delay causes these to sweep up and down the frequency spectrum. A flanger is an effects unit that creates this effect.
+
+Part of the output signal is usually fed back to the input (a "re-circulating delay line"), producing a resonance effect which further enhances the intensity of the peaks and troughs. The phase of the fed-back signal is sometimes inverted, producing another variation on the flanging sound." Wikipedia
+
+*Unofficial documentation
+
+source: http://en.wikipedia.org/wiki/Flanging
+
+""" .
+
+<http://guitarix.sourceforge.net/plugins/gx_flanger> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gx_flanger" .
+
+<http://guitarix.sourceforge.net/plugins/gx_flanger#gui> a guiext:GtkUI ;
+    guiext:binary <gx_flanger_gui.so> .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:mbox <mailto:brummer@web.de> ;
+    foaf:name "Guitarix" .
+

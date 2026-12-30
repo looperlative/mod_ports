@@ -1,0 +1,442 @@
+diff -ruN a/gx/trunk/src/LV2/gx_detune.lv2/detune.cc b/gx/trunk/src/LV2/gx_detune.lv2/detune.cc
+--- a/trunk/src/LV2/gx_detune.lv2/detune.cc	2026-12-30 08:15:13.357474040 -0800
++++ b/trunk/src/LV2/gx_detune.lv2/detune.cc	2026-12-30 08:15:13.685406818 -0800
+@@ -132,12 +132,15 @@
+   resampin2(NULL),
+   resampout(NULL),
+   indata2(NULL),
++  wet(0),
++  dry(0),
++  latency(0),
+   latency_(NULL),
+   latencyr_(NULL),
+   latencyr(0.0),
+   ftPlanForward(0),
+   ftPlanInverse(0) {
+-    gRover = inFifoLatency;
++    gRover = inFifoLatency = 0;
+     version = PLUGINLV2_VERSION;
+     id = "smbPitchShift";
+     name = N_("Detune");
+@@ -201,8 +204,8 @@
+         //create FFTW plan
+         ftPlanForward = fftwf_plan_dft_1d(fftFrameSize, fftw_in, fftw_out, FFTW_FORWARD, FFTW_MEASURE);
+         ftPlanInverse = fftwf_plan_dft_1d(fftFrameSize, fftw_in, fftw_out, FFTW_BACKWARD, FFTW_MEASURE);
+-        fpb = new float[fftFrameSize2];
+-        expect = new float[fftFrameSize2];
++        fpb = new float[fftFrameSize2+1];
++        expect = new float[fftFrameSize2+1];
+         hanning = new float[fftFrameSize];
+         hanningd = new float[fftFrameSize];
+         resampin = new float[fftFrameSize];
+@@ -233,10 +236,10 @@
+     memset(gAnaFreq, 0, MAX_FRAME_LENGTH*sizeof(float));
+     memset(gAnaMagn, 0, MAX_FRAME_LENGTH*sizeof(float));
+     
+-    for (k = 0; k < fftFrameSize2;k++) {
++    for (k = 0; k <= fftFrameSize2;k++) {
+         fpb[k] = (double)k*freqPerBin;
+     }
+-    for (k = 0; k < fftFrameSize2;k++) {
++    for (k = 0; k <= fftFrameSize2;k++) {
+         expect[k] = (double)k*expct;
+     }
+     for (k = 0; k < fftFrameSize;k++) {
+@@ -268,14 +271,14 @@
+ {
+     ready = false;
+     mem_allocated = false;
+-    if (fpb) { delete fpb; fpb = 0; }
+-    if (expect) { delete expect; expect = 0; }
+-    if (hanning) { delete hanning; hanning = 0; }
+-    if (hanningd) { delete hanningd; hanningd = 0; }
+-    if (resampin) { delete resampin; resampin = 0; }
+-    if (resampin2) { delete resampin2; resampin2 = 0; }
+-    if (resampout) { delete resampout; resampout = 0; }
+-    if (indata2) { delete indata2; indata2 = 0; }
++    if (fpb) { delete[] fpb; fpb = 0; }
++    if (expect) { delete[] expect; expect = 0; }
++    if (hanning) { delete[] hanning; hanning = 0; }
++    if (hanningd) { delete[] hanningd; hanningd = 0; }
++    if (resampin) { delete[] resampin; resampin = 0; }
++    if (resampin2) { delete[] resampin2; resampin2 = 0; }
++    if (resampout) { delete[] resampout; resampout = 0; }
++    if (indata2) { delete[] indata2; indata2 = 0; }
+     if (ftPlanForward)
+         {fftwf_destroy_plan(ftPlanForward);ftPlanForward = 0; }
+     if (ftPlanInverse) 
+diff -ruN a/gx/trunk/src/LV2/gx_livelooper.lv2/livelooper.cc b/gx/trunk/src/LV2/gx_livelooper.lv2/livelooper.cc
+--- a/trunk/src/LV2/gx_livelooper.lv2/livelooper.cc	2026-12-30 08:15:13.386013918 -0800
++++ b/trunk/src/LV2/gx_livelooper.lv2/livelooper.cc	2026-12-30 08:15:13.686164408 -0800
+@@ -31,6 +31,10 @@
+ namespace livelooper {
+ 
+ 
++static const int tape_len = 4194304;
++// keep a tape position inside the tape
++static inline int tp(float x) { return x > 0 ? (x < tape_len ? int(x) : tape_len - 1) : 0; }
++
+ class LiveLooper: public PluginLV2 {
+ private:
+ 	int fSamplingFreq;
+@@ -284,6 +288,8 @@
+ 	fConst0 = (1e+01f / float(fmin(192000, fmax(1, fSamplingFreq))));
+ 	fConst1 = (0 - fConst0);
+     fConst2 = (1.0 / float(fmin(192000, fmax(1, fSamplingFreq))));
++    rectime0 = rectime1 = rectime2 = rectime3 = tape_len*fConst2;
++    fclips1 = fclips2 = fclips3 = fclips4 = 0;
+ }
+ 
+ void LiveLooper::init_static(unsigned int samplingFreq, PluginLV2 *p)
+@@ -310,10 +316,10 @@
+ {
+     ready = false;
+ 	mem_allocated = false;
+-	if (tape1) { delete tape1; tape1 = 0; }
+-	if (tape2) { delete tape2; tape2 = 0; }
+-	if (tape3) { delete tape3; tape3 = 0; }
+-	if (tape4) { delete tape4; tape4 = 0; }
++	if (tape1) { delete[] tape1; tape1 = 0; }
++	if (tape2) { delete[] tape2; tape2 = 0; }
++	if (tape3) { delete[] tape3; tape3 = 0; }
++	if (tape4) { delete[] tape4; tape4 = 0; }
+ }
+ 
+ inline int LiveLooper::load_from_wave(std::string fname, float *tape)
+@@ -326,16 +332,16 @@
+     if (sf ) {
+         f = sfinfo.frames;
+         c = sfinfo.channels;
+-        n = f*c;
++        n = (c == 1 && f < tape_len) ? f : (c == 1 ? tape_len : 0);  // we only write mono files
+         fSize = sf_read_float(sf,tape,n);
++        sf_close(sf);
+     }
+-    sf_close(sf);
+     return fSize;
+ }
+ 
+ inline void LiveLooper::load_array(std::string name)
+ {
+-    std::string pPath = getenv("HOME");
++    std::string pPath = (getenv("HOME") ? getenv("HOME") : "/tmp");
+     pPath += loop_dir;
+     RecSize1[1] = load_from_wave(pPath+name+"1.wav", tape1);
+     IOTAR1= RecSize1[1] - int(RecSize1[1]*(100-fclips1)*0.01);
+@@ -361,17 +367,18 @@
+     
+     SNDFILE * sf = sf_open(fname.c_str(), SFM_WRITE, &sfinfo);
+     if (sf) {
+-        size_t lSize = 4194304 - int(fSize/fConst2);
++        int lSize = tape_len - int(fSize/fConst2);
++        lSize = lSize < 0 ? 0 : lSize > tape_len ? tape_len : lSize;
+         sf_write_float(sf,tape, lSize);
+         sf_write_sync(sf);
++        sf_close(sf);
+     }
+-    sf_close(sf);
+ }
+ 
+ inline void LiveLooper::save_array(std::string name)
+ {
+     struct stat sb;
+-    std::string pPath = getenv("HOME");
++    std::string pPath = (getenv("HOME") ? getenv("HOME") : "/tmp");
+     pPath += loop_dir;
+     if (!(stat(pPath.c_str(), &sb) == 0 && S_ISDIR(sb.st_mode))) {
+         mkdir(pPath.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH);
+@@ -563,7 +570,7 @@
+         int iTemp3 = fmin(4194304-1, (int)(4194304 - iTemp2));
+ 		if (iSlow3 == 1) {
+         IOTA1 = IOTA1>int(iTemp3*iClip1)? iTemp3 - int(iTemp3*iClips1):IOTA1+1;
+-		tape1[IOTA1] = fTemp1;
++		tape1[tp(IOTA1)] = fTemp1;
+         }
+         if (rfplay1) {
+         IOTAR1 = IOTAR1-speed1< (iTemp3 - int(iTemp3*iClips1))? int(iTemp3*iClip1):(IOTAR1-speed1)-1;
+@@ -584,7 +591,7 @@
+ 		int iTemp7 = fmin(4194304-1, (int)(4194304 - iTemp6));
+ 		if (iSlow6 == 1) {
+ 		IOTA2 = IOTA2>int(iTemp7*iClip2)? iTemp7 - int(iTemp7*iClips2):IOTA2+1;
+-		tape2[IOTA2] = fTemp5;
++		tape2[tp(IOTA2)] = fTemp5;
+         }
+ 		if (rfplay2) {
+         IOTAR2 = IOTAR2-speed2< (iTemp7 - int(iTemp7*iClips2))? int(iTemp7*iClip2):(IOTAR2-speed2)-1;
+@@ -605,7 +612,7 @@
+ 		int iTemp11 = fmin(4194304-1, (int)(4194304 - iTemp10));
+ 		if (iSlow9 == 1) {
+ 		IOTA3 = IOTA3>int(iTemp11*iClip3)? iTemp11 - int(iTemp11*iClips3):IOTA3+1;
+-		tape3[IOTA3] = fTemp9;
++		tape3[tp(IOTA3)] = fTemp9;
+         }
+ 		if (rfplay3) {
+         IOTAR3 = IOTAR3-speed3< (iTemp11 - int(iTemp11*iClips3))? int(iTemp11*iClip3):(IOTAR3-speed3)-1;
+@@ -626,7 +633,7 @@
+ 		int iTemp15 = fmin(4194304-1, (int)(4194304 - iTemp14));
+ 		if (iSlow12 == 1) {
+ 		IOTA4 = IOTA4>int(iTemp15*iClip4)? iTemp15 - int(iTemp15*iClips4):IOTA4+1;
+-		tape4[IOTA4] = fTemp13;
++		tape4[tp(IOTA4)] = fTemp13;
+         }
+ 		if (rfplay4) {
+         IOTAR4 = IOTAR4-speed4< (iTemp15 - int(iTemp15*iClips4))? int(iTemp15*iClip4):(IOTAR4-speed4)-1;
+@@ -639,7 +646,7 @@
+ 		fRec17[0] = fmax(0.0f, fmin(1.0f, (fRec17[1] + fTemp16)));
+ 		iRec18[0] = ((int(((fRec17[1] >= 1.0f) & (iRec19[1] != iTemp15))))?iTemp15:iRec18[1]);
+ 		iRec19[0] = ((int(((fRec17[1] <= 0.0f) & (iRec18[1] != iTemp15))))?iTemp15:iRec19[1]);
+-		output0[i] = (float)((fSlow15 * ((fSlow14 * ((fRec17[0] * tape4[int(IOTAR4)]) + ((1.0f - fRec17[0]) * tape4[int(IOTAR4)]))) + ((fSlow11 * ((fRec12[0] * tape3[int(IOTAR3)]) + ((1.0f - fRec12[0]) * tape3[int(IOTAR3)]))) + ((fSlow8 * ((fRec7[0] * tape2[int(IOTAR2)]) + ((1.0f - fRec7[0]) * tape2[int(IOTAR2)]))) + (fSlow5 * ((fRec2[0] * tape1[int(IOTAR1)]) + ((1.0f - fRec2[0]) * tape1[int(IOTAR1)]))))))) + (fTemp0));
++		output0[i] = (float)((fSlow15 * ((fSlow14 * ((fRec17[0] * tape4[tp(IOTAR4)]) + ((1.0f - fRec17[0]) * tape4[tp(IOTAR4)]))) + ((fSlow11 * ((fRec12[0] * tape3[tp(IOTAR3)]) + ((1.0f - fRec12[0]) * tape3[tp(IOTAR3)]))) + ((fSlow8 * ((fRec7[0] * tape2[tp(IOTAR2)]) + ((1.0f - fRec7[0]) * tape2[tp(IOTAR2)]))) + (fSlow5 * ((fRec2[0] * tape1[tp(IOTAR1)]) + ((1.0f - fRec2[0]) * tape1[tp(IOTAR1)]))))))) + (fTemp0));
+ 		// post processing
+ 		iRec19[1] = iRec19[0];
+ 		iRec18[1] = iRec18[0];
+diff -ruN a/gx/trunk/src/LV2/gx_vibe.lv2/vibe.cc b/gx/trunk/src/LV2/gx_vibe.lv2/vibe.cc
+--- a/trunk/src/LV2/gx_vibe.lv2/vibe.cc	2026-12-30 08:15:13.421435812 -0800
++++ b/trunk/src/LV2/gx_vibe.lv2/vibe.cc	2026-12-30 08:15:13.687405637 -0800
+@@ -25,17 +25,18 @@
+ #include <cassert>
+ #include "gx_pluginlv2.h"
+ 
+-namespace vibe_mono_lfo_sine {
+-static int 	iVec0[2];
++// LFO state belongs to each instance
++struct vibe_mono_lfo_sine {
++int 	iVec0[2];
+ FAUSTFLOAT 	fslider0;
+ FAUSTFLOAT	*fslider0_;
+-static double 	fConst0;
+-static double 	fRec2[2];
+-static double 	fRec1[2];
+-static double 	fRec0[2];
+-static int	fSamplingFreq;
++double 	fConst0;
++double 	fRec2[2];
++double 	fRec1[2];
++double 	fRec0[2];
++int	fSamplingFreq;
+ 
+-static void clear_state_f()
++void clear_state_f()
+ {
+ 	for (int i=0; i<2; i++) iVec0[i] = 0;
+ 	for (int i=0; i<2; i++) fRec2[i] = 0;
+@@ -43,7 +44,7 @@
+ 	for (int i=0; i<2; i++) fRec0[i] = 0;
+ }
+ 
+-static void init(unsigned int samplingFreq)
++void init(unsigned int samplingFreq)
+ {
+ 	fSamplingFreq = samplingFreq;
+ 	fConst0 = (100.53096491487338 / double(min(192000, max(1, fSamplingFreq))));
+@@ -69,28 +70,29 @@
+ #undef fslider0
+ }
+ 
+-} // end namespace vibe_mono_lfo_sine
++}; // struct vibe_mono_lfo_sine
+ 
+ 
+-namespace vibe_lfo_sine {
+-static int 	iVec0[2];
++// LFO state belongs to each instance
++struct vibe_lfo_sine {
++int 	iVec0[2];
+ FAUSTFLOAT 	fslider0;
+ FAUSTFLOAT	*fslider0_;
+-static double 	fConst0;
+-static double 	fRec0[2];
+-static double 	fRec1[2];
++double 	fConst0;
++double 	fRec0[2];
++double 	fRec1[2];
+ FAUSTFLOAT 	fslider1;
+ FAUSTFLOAT	*fslider1_;
+-static int	fSamplingFreq;
++int	fSamplingFreq;
+ 
+-static void clear_state_f()
++void clear_state_f()
+ {
+ 	for (int i=0; i<2; i++) iVec0[i] = 0;
+ 	for (int i=0; i<2; i++) fRec0[i] = 0;
+ 	for (int i=0; i<2; i++) fRec1[i] = 0;
+ }
+ 
+-static void init(unsigned int samplingFreq)
++void init(unsigned int samplingFreq)
+ {
+ 	fSamplingFreq = samplingFreq;
+ 	fConst0 = (100.53096491487338 / double(min(192000, max(1, fSamplingFreq))));
+@@ -123,7 +125,7 @@
+ #undef fslider1
+ }
+ 
+-} // end namespace vibe_lfo_sine
++}; // struct vibe_lfo_sine
+ 
+ 
+ namespace vibe {
+@@ -191,20 +193,10 @@
+     inline bool hasValue() { return idx < size; }
+     inline bool need_next() { sample %= period; return sample++ == 0; }
+     inline void fetch(float& left, float& right) { left = store_l[idx]; right = store_r[idx]; ++idx; }
+-    inline void compute(void (*func)(int,float*));
+-    inline void compute(void (*func)(int,float*,float*));
++    inline void compute(vibe_mono_lfo_sine& l) { l.compute(size, store_l); idx = 0; }
++    inline void compute(vibe_lfo_sine& l) { l.compute(size, store_l, store_r); idx = 0; }
+ };
+ 
+-inline void NextValue::compute(void (*func)(int,float*)) {
+-    func(size, store_l);
+-    idx = 0;
+-}
+-
+-inline void NextValue::compute(void (*func)(int,float*,float*)) {
+-    func(size, store_l, store_r);
+-    idx = 0;
+-}
+-
+ /****************************************************************
+  ** class Vibe
+  */
+@@ -226,60 +218,62 @@
+ private:
+     void connect(uint32_t port,void* data);
+     bool Pstereo;
+-    float Ppanning;
+-    float *Ppanning_;
++    float Ppanning{};
++    float *Ppanning_{};
+  
+-    float Pwidth;
+-    float Pdepth;
+-    float *Pwidth_;
+-    float *Pdepth_;
+-    float rpanning, lpanning;
+-    float wet_dry;
+-    float flrcross, fcross;
+-    float fb;
+-    float *wet_dry_;
+-    float *flrcross_, *fcross_;
+-    float *fb_;
++    float Pwidth{};
++    float Pdepth{};
++    float *Pwidth_{};
++    float *Pdepth_{};
++    float rpanning{}, lpanning{};
++    float wet_dry{};
++    float flrcross{}, fcross{};
++    float fb{};
++    float *wet_dry_{};
++    float *flrcross_{}, *fcross_{};
++    float *fb_{};
+   
+-    float Ra, Rb, b, dTC, dRCl, dRCr, lampTC, ilampTC, minTC, alphal, alphar, stepl, stepr, oldstepl, oldstepr;
+-    float fbr, fbl;
+-    float dalphal, dalphar;
+-    float lstep,rstep;
+-    float lfol, lfor;
+-    float gl, oldgl;
+-    float gr, oldgr; 
++    float Ra{}, Rb{}, b{}, dTC{}, dRCl{}, dRCr{}, lampTC{}, ilampTC{}, minTC{}, alphal{}, alphar{}, stepl{}, stepr{}, oldstepl{}, oldstepr{};
++    float fbr{}, fbl{};
++    float dalphal{}, dalphar{};
++    float lstep{}, rstep{};
++    float lfol{}, lfor{};
++    float gl{}, oldgl{};
++    float gr{}, oldgr{}; 
+   
+     class fparams {
+     public:
+-	float x1;
+-	float y1;
++	float x1{};
++	float y1{};
+ 	//filter coefficients
+-	float n0;
+-	float n1;
+-	float d0;
+-	float d1; 
++	float n0{};
++	float n1{};
++	float d0{};
++	float d1{}; 
+     } vc[8], vcvo[8], ecvc[8], vevo[8];
+ 
+     NextValue lfo;
++    vibe_lfo_sine sine;
++    vibe_mono_lfo_sine sine_mono;
+ 
+     inline float vibefilter(float data, fparams *ftype, int stage);
+     void init_vibes(unsigned int samplerate);
+     void modulate(float ldrl, float ldrr);
+     inline float bjt_shape(float data);
+ 
+-    float R1;
+-    float Rv;
+-    float C2;
+-    float C1[8];
+-    float beta;  //transistor forward gain.
+-    float gain, k;
+-    float oldcvolt[8];
+-    float en1[8], en0[8], ed1[8], ed0[8];
+-    float cn1[8], cn0[8], cd1[8], cd0[8];
+-    float ecn1[8], ecn0[8], ecd1[8], ecd0[8];
+-    float on1[8], on0[8], od1[8], od0[8];
++    float R1{};
++    float Rv{};
++    float C2{};
++    float C1[8]{};
++    float beta{};  //transistor forward gain.
++    float gain{}, k{};
++    float oldcvolt[8]{};
++    float en1[8]{}, en0[8]{}, ed1[8]{}, ed0[8]{};
++    float cn1[8]{}, cn0[8]{}, cd1[8]{}, cd0[8]{};
++    float ecn1[8]{}, ecn0[8]{}, ecd1[8]{}, ecd0[8]{};
++    float on1[8]{}, on0[8]{}, od1[8]{}, od0[8]{};
+ 
+-    float cSAMPLE_RATE;  // 1 / fSAMPLE_RATE
++    float cSAMPLE_RATE{};  // 1 / fSAMPLE_RATE
+ };
+ 
+ Vibe::Vibe(bool stereo)
+@@ -324,11 +318,11 @@
+ 		fb_ = (float*)data; // , -0.6,-1,1,0.01 
+ 		break;
+ 	case TEMPO: 
+-		vibe_lfo_sine::fslider0_ = (float*)data; // , 4.4, 0.1, 1e+01, 0.1 
+-		vibe_mono_lfo_sine::fslider0_ = (float*)data; // , 4.4, 0.1, 1e+01, 0.1 
++		sine.fslider0_ = (float*)data; // , 4.4, 0.1, 1e+01, 0.1 
++		sine_mono.fslider0_ = (float*)data; // , 4.4, 0.1, 1e+01, 0.1 
+ 		break;
+ 	case DF: 
+-		vibe_lfo_sine::fslider1_ = (float*)data; // , 0.11, -0.5, 0.5, 0.01
++		sine.fslider1_ = (float*)data; // , 0.11, -0.5, 0.5, 0.01
+ 		break;
+ 	default:
+ 		break;
+@@ -441,9 +435,9 @@
+ 	if (lfo.need_next()) {
+ 	    if (!lfo.hasValue()) {
+ 		if (Pstereo) {
+-		    lfo.compute(vibe_lfo_sine::compute);
++		    lfo.compute(sine);
+ 		} else {
+-		    lfo.compute(vibe_mono_lfo_sine::compute);
++		    lfo.compute(sine_mono);
+ 		}
+ 	    }
+ 	    lfo.fetch(lfol, lfor);
+@@ -634,9 +628,9 @@
+ 
+ void Vibe::init_vibes(unsigned int samplerate) {
+     if (Pstereo) {
+-	vibe_lfo_sine::init(samplerate);
++	sine.init(samplerate);
+     } else {
+-	vibe_mono_lfo_sine::init(samplerate);
++	sine_mono.init(samplerate);
+     }
+ 
+     cSAMPLE_RATE = 1.0 / samplerate;

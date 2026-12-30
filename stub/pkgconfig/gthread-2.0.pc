@@ -1,0 +1,5 @@
+Name: gthread-2.0
+Description: stand-in
+Version: 2.66.0
+Libs: -lpthread
+Cflags:

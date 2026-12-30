@@ -1,0 +1,152 @@
+@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua>
+    a lv2:Plugin ;
+    lv2:binary <evalua_dsp.so> ;
+    rdfs:seeAlso <evalua_dsp.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset001>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Saw" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset002>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Pulse" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset003>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Pulse Velocity" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset004>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Saw Decay" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset005>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Phat" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset006>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Ringy" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset007>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Pulsating" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset008>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Radio" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset009>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Velocity" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset010>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Arp 1" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset011>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Hover" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset012>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Harsh" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset013>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Noise hit" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset014>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Copter" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset015>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Wide bass" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset016>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Space" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset017>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Gliss Down" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset018>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Synth Key" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset019>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Metallic 1" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset020>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Metallic 2" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset021>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Distortion" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset022>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Digi Pad" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/evalua#preset023>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/evalua> ;
+    rdfs:label "Arp 2" ;
+    rdfs:seeAlso <presets.ttl> .
+
+
+
+# Generated by mod_ports/tools/basic_gui.py
+<https://github.com/linuxmao-org/shiru-plugins/evalua>
+    <http://www.w3.org/2000/01/rdf-schema#seeAlso> <modgui-basic.ttl> .

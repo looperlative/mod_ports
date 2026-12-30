@@ -1,0 +1,83 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pprop: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time1: <http://lv2plug.in/ns/ext/time#> .
+@prefix ui: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.openavproductions.com/artyfx#vihda> a lv2:Plugin,
+        lv2:SpatialPlugin ;
+    ui:ui <http://www.openavproductions.com/artyfx#vihda/gui> ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 2 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input L" ;
+            lv2:symbol "inputL" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Input R" ;
+            lv2:symbol "inputR" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Output Left" ;
+            lv2:symbol "outputL" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Output Right" ;
+            lv2:symbol "outputR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 4 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Width" ;
+            lv2:symbol "width" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 5 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Invert" ;
+            lv2:symbol "invert" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 6 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Active" ;
+            lv2:portProperty pprop:notOnGUI,
+                lv2:toggled ;
+            lv2:symbol "active" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports time1:Position ;
+            lv2:index 7 ;
+            lv2:name "Control" ;
+            lv2:symbol "control" ] ;
+    lv2:project <http://www.openavproductions.com/artyfx> ;
+    lv2:requiredFeature <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "OpenAV" ;
+    mod:label "Vihda" ;
+    doap:description "Stereo Widener" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "Vihda" ;
+    rdfs:comment "A stereo widener plugin based on a mid-side matrix with inversion of the right channel." .
+
+<http://www.openavproductions.com/artyfx#vihda/gui> a ui:X11UI ;
+    ui:binary <artyfx_ui.so> ;
+    lv2:extensionData ui:idleInterface ;
+    lv2:optionalFeature ui:noUserResize .
+

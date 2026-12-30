@@ -1,0 +1,230 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:distrho:SwankyAmp> a lv2:Plugin,
+        lv2:SimulatorPlugin ;
+    lv2:extensionData <http://kxstudio.sf.net/ns/lv2ext/programs#Interface>,
+        <http://lv2plug.in/ns/ext/options#interface>,
+        <http://lv2plug.in/ns/ext/state#interface> ;
+    lv2:microVersion 4 ;
+    lv2:minorVersion 2 ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:designation lv2:freeWheeling ;
+            lv2:index 0 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Freewheel" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#notOnGUI>,
+                lv2:toggled ;
+            lv2:symbol "lv2_freewheel" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 9 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "TsHigh" ;
+            lv2:symbol "tshigh" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 10 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "TsPresence" ;
+            lv2:symbol "tspresence" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 11 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "TsSelection" ;
+            lv2:symbol "tsselection" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 12 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "GainStages" ;
+            lv2:symbol "gainstages" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 13 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "GainOverhead" ;
+            lv2:symbol "gainoverhead" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 14 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "LowCut" ;
+            lv2:symbol "lowcut" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 15 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "CabOnOff" ;
+            lv2:symbol "cabonoff" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 16 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "CabBrightness" ;
+            lv2:symbol "cabbrightness" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 17 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "CabDistance" ;
+            lv2:symbol "cabdistance" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.350000 ;
+            lv2:index 18 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "CabDynamic" ;
+            lv2:symbol "cabdynamic" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.300000 ;
+            lv2:index 19 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "PreAmpDrive" ;
+            lv2:symbol "preampdrive" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 20 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "PreAmpTight" ;
+            lv2:symbol "preamptight" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 21 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "PreAmpGrit" ;
+            lv2:symbol "preampgrit" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.400000 ;
+            lv2:index 22 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "PowerAmpDrive" ;
+            lv2:symbol "powerampdrive" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 23 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "PowerAmpTight" ;
+            lv2:symbol "poweramptight" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 24 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "PowerAmpGrit" ;
+            lv2:symbol "powerampgrit" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.200000 ;
+            lv2:index 25 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "PowerAmpSag" ;
+            lv2:symbol "powerampsag" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 26 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "PowerAmpSagRatio" ;
+            lv2:symbol "powerampsagratio" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Input 2" ;
+            lv2:symbol "lv2_audio_in_2" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 4 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 5 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "InputLevel" ;
+            lv2:symbol "inputlevel" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 6 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "OutputLevel" ;
+            lv2:symbol "outputlevel" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 7 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "TsLow" ;
+            lv2:symbol "tslow" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 8 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "TsMid" ;
+            lv2:symbol "tsmid" ] ;
+    lv2:requiredFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "Resonant DSP" ;
+    mod:label "Swanky Amp" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-only> ;
+    doap:maintainer [ foaf:name "Resonant DSP" ] ;
+    doap:name "Swanky Amp" ;
+    rdfs:comment "A tube guitar amplifier simulation with cabinet." .
+

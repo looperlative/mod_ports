@@ -1,0 +1,91 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://rakarrack.sourceforge.net/effects.html#cabe> a lv2:FilterPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio In L" ;
+            lv2:symbol "INPUT_L" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio In R" ;
+            lv2:symbol "INPUT_R" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Out L" ;
+            lv2:symbol "OUTPUT_L" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Out R" ;
+            lv2:symbol "OUTPUT_R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "BYPASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 5 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "GAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 6 ;
+            lv2:maximum 10 ;
+            lv2:minimum 0 ;
+            lv2:name "Preset" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Jensen Alinco P12-N" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Jensen Alinco P15-N" ;
+                    rdf:value 3 ],
+                [ rdfs:label "Eminence Delta Demon" ;
+                    rdf:value 4 ],
+                [ rdfs:label "Celestion EVH12" ;
+                    rdf:value 5 ],
+                [ rdfs:label "Eminence Copperhead" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Mesa Boogie" ;
+                    rdf:value 7 ],
+                [ rdfs:label "Jazz-Chorus" ;
+                    rdf:value 8 ],
+                [ rdfs:label "Vox-Bright" ;
+                    rdf:value 9 ],
+                [ rdfs:label "Marshall I" ;
+                    rdf:value 10 ],
+                [ rdfs:label "Marshall 4-12\"" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Celestion G12M" ;
+                    rdf:value 1 ] ;
+            lv2:symbol "PRESET" ] ;
+    lv2:project <http://rakarrack.sourceforge.net/effects.html> ;
+    mod:brand "Rakarrack" ;
+    mod:label "rkr Cabinet" ;
+    doap:description "Guitar Cabinet Emulation" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "rkr Cabinet" ;
+    rdfs:comment "Equalizer with preset curves to match the effect of various guitar cabinets." .
+

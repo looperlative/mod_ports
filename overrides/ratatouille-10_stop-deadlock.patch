@@ -1,0 +1,173 @@
+diff -ruN a/Ratatouille/NeuralModel.cpp b/Ratatouille/NeuralModel.cpp
+--- a/Ratatouille/NeuralModel.cpp	2026-12-30 09:11:49.497840413 -0800
++++ b/Ratatouille/NeuralModel.cpp	2026-12-30 09:11:49.573485259 -0800
+@@ -7,6 +7,7 @@
+  */
+ 
+ 
++#include <chrono>
+ #include "ModelerSelector.h"
+ 
+ 
+@@ -107,7 +108,7 @@
+        // fprintf(stderr, "Load file %s\n", modelFile.c_str());
+         std::unique_lock<std::mutex> lk(WMutex);
+         ready.store(false, std::memory_order_release);
+-        SyncWait->wait(lk);
++        SyncWait->wait_for(lk, std::chrono::milliseconds(250)); // no audio cycle comes when the plugin is being removed
+         delete model;
+        // fprintf(stderr, "delete model\n");
+         model = nullptr;
+@@ -171,7 +172,7 @@
+ void NeuralModel::unloadModel() {
+     std::unique_lock<std::mutex> lk(WMutex);
+     ready.store(false, std::memory_order_release);
+-    SyncWait->wait(lk);
++    SyncWait->wait_for(lk, std::chrono::milliseconds(250)); // no audio cycle comes when the plugin is being removed
+     delete model;
+    // fprintf(stderr, "delete model\n");
+     model = nullptr;
+diff -ruN a/Ratatouille/ParallelThread.h b/Ratatouille/ParallelThread.h
+--- a/Ratatouille/ParallelThread.h	2026-12-30 09:11:49.482061213 -0800
++++ b/Ratatouille/ParallelThread.h	2026-12-30 09:11:49.485954315 -0800
+@@ -234,10 +234,15 @@
+             pRun.store(false, std::memory_order_release);
+             if (pThd.joinable()) {
+                 set<ProcessPtr, &ProcessPtr::dummyFunc>(this);
+-                #if __cplusplus > 201703L
+-                pWorkCond.store(true);
+-                #endif
+-                pWorkCond.notify_one();
++                // one signal can get lost when the thread is just about to wait,
++                // and join() would then block for ever, so repeat it until the loop is left
++                while (!pDone.load(std::memory_order_acquire)) {
++                    #if __cplusplus > 201703L
++                    pWorkCond.store(true);
++                    #endif
++                    pWorkCond.notify_one();
++                    usleep(100);
++                }
+                 pThd.join();
+             }
+         }
+@@ -248,6 +253,7 @@
+     std::atomic<bool> pRun;
+     std::atomic<bool> pWait;
+     std::atomic<bool> isWaiting;
++    std::atomic<bool> pDone{true};
+ 
+     #if __cplusplus > 201703L
+     std::atomic<bool> pWorkCond;
+@@ -280,6 +286,7 @@
+             stop();
+         };
+         pRun.store(true, std::memory_order_release);
++        pDone.store(false, std::memory_order_release);
+         pThd = std::thread([this]() {
+             #if __cplusplus <= 201703L
+             std::unique_lock<std::mutex> lk(pWaitWork);
+@@ -300,6 +307,7 @@
+                 pWait.store(false, std::memory_order_release);
+             }
+             // when done
++            pDone.store(true, std::memory_order_release);
+         });    
+     }
+ 
+diff -ruN a/Ratatouille/Ratatouille.cpp b/Ratatouille/Ratatouille.cpp
+--- a/Ratatouille/Ratatouille.cpp	2026-12-30 09:11:49.489921600 -0800
++++ b/Ratatouille/Ratatouille.cpp	2026-12-30 09:11:49.574023246 -0800
+@@ -10,6 +10,7 @@
+ #define MINGW_STDTHREAD_REDUNDANCY_WARNING
+ #endif
+ 
++#include <chrono>
+ #include <atomic>
+ #include <mutex>
+ #include <condition_variable>
+@@ -295,6 +296,10 @@
+ 
+ // destructor
+ Xratatouille::~Xratatouille() {
++    // the threads use everything below, so they go first
++    xrworker.stop();
++    pro.stop();
++    par.stop();
+     dcb->del_instance(dcb);
+     cdelay->del_instance(cdelay);
+     pdelay->del_instance(pdelay);
+@@ -302,9 +307,6 @@
+     conv.cleanup();
+     conv1.stop_process();
+     conv1.cleanup();
+-    xrworker.stop();
+-    pro.stop();
+-    par.stop();
+     delete[] bufferoutput0;
+ };
+ 
+@@ -514,7 +516,7 @@
+             conv.set_not_runnable();
+             conv.stop_process();
+             std::unique_lock<std::mutex> lk(WMutex);
+-            Sync.wait(lk);
++            Sync.wait_for(lk, std::chrono::milliseconds(250)); // no audio cycle comes when the plugin is being removed
+         }
+ 
+         conv.cleanup();
+@@ -533,7 +535,7 @@
+             conv1.set_not_runnable();
+             conv1.stop_process();
+             std::unique_lock<std::mutex> lk(WMutex);
+-            Sync.wait(lk);
++            Sync.wait_for(lk, std::chrono::milliseconds(250)); // no audio cycle comes when the plugin is being removed
+         }
+ 
+         conv1.cleanup();
+@@ -572,7 +574,7 @@
+                 conv.set_not_runnable();
+                 conv.stop_process();
+                 std::unique_lock<std::mutex> lk(WMutex);
+-                Sync.wait(lk);
++                Sync.wait_for(lk, std::chrono::milliseconds(250)); // no audio cycle comes when the plugin is being removed
+             }
+ 
+             conv.cleanup();
+@@ -596,7 +598,7 @@
+                 conv1.set_not_runnable();
+                 conv1.stop_process();
+                 std::unique_lock<std::mutex> lk(WMutex);
+-                Sync.wait(lk);
++                Sync.wait_for(lk, std::chrono::milliseconds(250)); // no audio cycle comes when the plugin is being removed
+             }
+ 
+             conv1.cleanup();
+diff -ruN a/Ratatouille/RtNeuralModel.cpp b/Ratatouille/RtNeuralModel.cpp
+--- a/Ratatouille/RtNeuralModel.cpp	2026-12-30 09:11:49.505620723 -0800
++++ b/Ratatouille/RtNeuralModel.cpp	2026-12-30 09:11:49.573728838 -0800
+@@ -7,6 +7,7 @@
+  */
+ 
+ 
++#include <chrono>
+ #include "ModelerSelector.h"
+ 
+ 
+@@ -124,7 +125,7 @@
+        // fprintf(stderr, "Load file %s\n", modelFile.c_str());
+         std::unique_lock<std::mutex> lk(WMutex);
+         ready.store(false, std::memory_order_release);
+-        SyncWait->wait(lk);
++        SyncWait->wait_for(lk, std::chrono::milliseconds(250)); // no audio cycle comes when the plugin is being removed
+         delete model;
+        // fprintf(stderr, "delete model\n");
+         model = nullptr;
+@@ -184,7 +185,7 @@
+ void RtNeuralModel::unloadModel() {
+     std::unique_lock<std::mutex> lk(WMutex);
+     ready.store(false, std::memory_order_release);
+-    SyncWait->wait(lk);
++    SyncWait->wait_for(lk, std::chrono::milliseconds(250)); // no audio cycle comes when the plugin is being removed
+     delete model;
+    // fprintf(stderr, "delete model\n");
+     model = nullptr;

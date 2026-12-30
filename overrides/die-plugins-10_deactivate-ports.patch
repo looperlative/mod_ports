@@ -1,0 +1,26 @@
+diff -ruN a/plugins/a-comp.lv2/a-comp.c b/plugins/a-comp.lv2/a-comp.c
+--- a/plugins/a-comp.lv2/a-comp.c	2026-12-30 08:21:13.914728996 -0800
++++ b/plugins/a-comp.lv2/a-comp.c	2026-12-30 08:21:13.976628811 -0800
+@@ -470,7 +470,8 @@
+ static void
+ deactivate(LV2_Handle instance)
+ {
+-	activate(instance);
++	/* activate() writes to the meter ports, which the host may have freed by now */
++	(void)instance;
+ }
+ 
+ static void
+diff -ruN a/plugins/a-exp.lv2/a-exp.c b/plugins/a-exp.lv2/a-exp.c
+--- a/plugins/a-exp.lv2/a-exp.c	2026-12-30 08:21:13.919155398 -0800
++++ b/plugins/a-exp.lv2/a-exp.c	2026-12-30 08:21:13.976854253 -0800
+@@ -474,7 +474,8 @@
+ static void
+ deactivate(LV2_Handle instance)
+ {
+-	activate(instance);
++	/* activate() writes to the meter ports, which the host may have freed by now */
++	(void)instance;
+ }
+ 
+ static void

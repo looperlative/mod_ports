@@ -1,0 +1,72 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.openavproductions.com/artyfx#roomy> a lv2:Plugin,
+        lv2:ReverbPlugin ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 2 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In Left" ;
+            lv2:symbol "in_left" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In Right" ;
+            lv2:symbol "in_right" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Output Left" ;
+            lv2:symbol "out_left" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Output Right" ;
+            lv2:symbol "out_right" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 4 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Time" ;
+            lv2:shortName "Decay" ;
+            lv2:symbol "time" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 5 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Damping" ;
+            lv2:symbol "damping" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 6 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Dry/Wet Mix" ;
+            lv2:shortName "Mix" ;
+            lv2:symbol "dry_wet" ] ;
+    lv2:project <http://www.openavproductions.com/artyfx> ;
+    mod:brand "OpenAV" ;
+    mod:label "Roomy" ;
+    doap:description "Spacious Reverb" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "Roomy" ;
+    rdfs:comment """
+Our most easy to use reverb is the roomy reverb. It doesn't get more straightforward than this!
+With 3 simple controls, it takes just a blink to get the roomy pedal to sound good. The Decay knob allows you to set the duration of the reverb, the Damping knob allows you to control the high frequencies in the reverb tail, producing a warmer sound with less “edge”, and finally the Mix knob selects the amount of dry and wet signal. 
+Room reverbs add a natural color and liveliness to the sound. When you’re going for a natural, in-person kind of sound (a pretty common goal in acoustic styles of music), the roomy reverb is a good choice. 
+
+Features:
+Modeled by OpenAV
+""" .
+

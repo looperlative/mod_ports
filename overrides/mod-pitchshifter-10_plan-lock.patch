@@ -1,0 +1,168 @@
+diff -ruN a/2Voices/src/2Voices.cpp b/2Voices/src/2Voices.cpp
+--- a/2Voices/src/2Voices.cpp	2026-12-30 06:52:20.000000000 -0800
++++ b/2Voices/src/2Voices.cpp	2026-12-30 09:26:43.184352862 -0800
+@@ -1,3 +1,4 @@
++#include <pthread.h>
+ #include <stdlib.h>
+ #include <cmath>
+ #include "PitchShifterClasses.h"
+@@ -46,8 +47,12 @@
+     }
+     void Realloc(uint32_t n_samples, int nBuffers)
+     {
++        // FFT planning holds a lock shared by all plugins; the host must not cancel this thread meanwhile
++        int cancelState;
++        pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &cancelState);
+         Destruct();
+         Construct(n_samples, nBuffers, SampleRate, wisdomFile.c_str());
++        pthread_setcancelstate(cancelState, NULL);
+     }
+ 
+     void SetFidelity(int fidelity, uint32_t n_samples)
+diff -ruN a/Capo/src/Capo.cpp b/Capo/src/Capo.cpp
+--- a/Capo/src/Capo.cpp	2026-12-30 06:52:20.000000000 -0800
++++ b/Capo/src/Capo.cpp	2026-12-30 09:26:43.183215070 -0800
+@@ -1,3 +1,4 @@
++#include <pthread.h>
+ #include <stdlib.h>
+ #include <cmath>
+ #include "PitchShifterClasses.h"
+@@ -41,8 +42,12 @@
+     }
+     void Realloc(uint32_t n_samples, int nBuffers)
+     {
++        // FFT planning holds a lock shared by all plugins; the host must not cancel this thread meanwhile
++        int cancelState;
++        pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &cancelState);
+     	Destruct();
+     	Construct(n_samples, nBuffers, SampleRate, wisdomFile.c_str());
++        pthread_setcancelstate(cancelState, NULL);
+     }
+ 
+     void SetFidelity(int fidelity, uint32_t n_samples)
+diff -ruN a/Drop/src/Drop.cpp b/Drop/src/Drop.cpp
+--- a/Drop/src/Drop.cpp	2026-12-30 06:52:20.000000000 -0800
++++ b/Drop/src/Drop.cpp	2026-12-30 09:26:43.183455665 -0800
+@@ -1,3 +1,4 @@
++#include <pthread.h>
+ #include <stdlib.h>
+ #include <cmath>
+ #include "PitchShifterClasses.h"
+@@ -41,8 +42,12 @@
+     }
+     void Realloc(uint32_t n_samples, int nBuffers)
+     {
++        // FFT planning holds a lock shared by all plugins; the host must not cancel this thread meanwhile
++        int cancelState;
++        pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &cancelState);
+     	Destruct();
+     	Construct(n_samples, nBuffers, SampleRate, wisdomFile.c_str());
++        pthread_setcancelstate(cancelState, NULL);
+     }
+ 
+     void SetFidelity(int fidelity, uint32_t n_samples)
+diff -ruN a/Harmonizer/src/Harmonizer.cpp b/Harmonizer/src/Harmonizer.cpp
+--- a/Harmonizer/src/Harmonizer.cpp	2026-12-30 06:52:20.000000000 -0800
++++ b/Harmonizer/src/Harmonizer.cpp	2026-12-30 09:26:43.184212249 -0800
+@@ -1,3 +1,4 @@
++#include <pthread.h>
+ #include <stdlib.h>
+ #include <cmath>
+ #include "PitchShifterClasses.h"
+@@ -50,8 +51,12 @@
+     }
+     void Realloc(uint32_t n_samples, int nBuffers, int nBuffers2)
+     {
++        // FFT planning holds a lock shared by all plugins; the host must not cancel this thread meanwhile
++        int cancelState;
++        pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &cancelState);
+         Destruct();
+         Construct(n_samples, nBuffers, nBuffers2, SampleRate, wisdomFile.c_str());
++        pthread_setcancelstate(cancelState, NULL);
+     }
+ 
+     void SetFidelity(int fidelity, uint32_t n_samples)
+diff -ruN a/Harmonizer2/src/Harmonizer2.cpp b/Harmonizer2/src/Harmonizer2.cpp
+--- a/Harmonizer2/src/Harmonizer2.cpp	2026-12-30 06:52:20.000000000 -0800
++++ b/Harmonizer2/src/Harmonizer2.cpp	2026-12-30 09:26:43.183772136 -0800
+@@ -1,3 +1,4 @@
++#include <pthread.h>
+ #include <stdlib.h>
+ #include <cmath>
+ #include "PitchShifterClasses.h"
+@@ -55,8 +56,12 @@
+     }
+     void Realloc(uint32_t n_samples, int nBuffers, int nBuffers2)
+     {
++        // FFT planning holds a lock shared by all plugins; the host must not cancel this thread meanwhile
++        int cancelState;
++        pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &cancelState);
+         Destruct();
+         Construct(n_samples, nBuffers, nBuffers2, SampleRate, wisdomFile.c_str());
++        pthread_setcancelstate(cancelState, NULL);
+     }
+ 
+     void SetFidelity(int fidelity, uint32_t n_samples)
+diff -ruN a/HarmonizerCS/src/HarmonizerCS.cpp b/HarmonizerCS/src/HarmonizerCS.cpp
+--- a/HarmonizerCS/src/HarmonizerCS.cpp	2026-12-30 06:52:20.000000000 -0800
++++ b/HarmonizerCS/src/HarmonizerCS.cpp	2026-12-30 09:26:43.184068986 -0800
+@@ -1,3 +1,4 @@
++#include <pthread.h>
+ #include <stdlib.h>
+ #include <cmath>
+ #include "PitchShifterClasses.h"
+@@ -50,8 +51,12 @@
+     }
+     void Realloc(uint32_t n_samples, int nBuffers, int nBuffers2)
+     {
++        // FFT planning holds a lock shared by all plugins; the host must not cancel this thread meanwhile
++        int cancelState;
++        pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &cancelState);
+         Destruct();
+         Construct(n_samples, nBuffers, nBuffers2, SampleRate, wisdomFile.c_str());
++        pthread_setcancelstate(cancelState, NULL);
+     }
+ 
+     void SetFidelity(int fidelity, uint32_t n_samples)
+diff -ruN a/SuperCapo/src/SuperCapo.cpp b/SuperCapo/src/SuperCapo.cpp
+--- a/SuperCapo/src/SuperCapo.cpp	2026-12-30 06:52:20.000000000 -0800
++++ b/SuperCapo/src/SuperCapo.cpp	2026-12-30 09:26:43.183922951 -0800
+@@ -1,3 +1,4 @@
++#include <pthread.h>
+ #include <stdlib.h>
+ #include <cmath>
+ #include "PitchShifterClasses.h"
+@@ -41,8 +42,12 @@
+     }
+     void Realloc(uint32_t n_samples, int nBuffers)
+     {
++        // FFT planning holds a lock shared by all plugins; the host must not cancel this thread meanwhile
++        int cancelState;
++        pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &cancelState);
+     	Destruct();
+     	Construct(n_samples, nBuffers, SampleRate, wisdomFile.c_str());
++        pthread_setcancelstate(cancelState, NULL);
+     }
+ 
+     void SetFidelity(int fidelity, uint32_t n_samples)
+diff -ruN a/SuperWhammy/src/SuperWhammy.cpp b/SuperWhammy/src/SuperWhammy.cpp
+--- a/SuperWhammy/src/SuperWhammy.cpp	2026-12-30 06:52:20.000000000 -0800
++++ b/SuperWhammy/src/SuperWhammy.cpp	2026-12-30 09:26:43.183617495 -0800
+@@ -1,3 +1,4 @@
++#include <pthread.h>
+ #include <stdlib.h>
+ #include <cmath>
+ #include "PitchShifterClasses.h"
+@@ -45,8 +46,12 @@
+     }
+     void Realloc(uint32_t n_samples, int nBuffers)
+     {
++        // FFT planning holds a lock shared by all plugins; the host must not cancel this thread meanwhile
++        int cancelState;
++        pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &cancelState);
+     	Destruct();
+     	Construct(n_samples, nBuffers, SampleRate, wisdomFile.c_str());
++        pthread_setcancelstate(cancelState, NULL);
+     }
+ 
+     void SetFidelity(int fidelity, uint32_t n_samples)

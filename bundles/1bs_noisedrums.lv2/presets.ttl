@@ -1,0 +1,1603 @@
+@prefix lv2:   <http://lv2plug.in/ns/lv2core#> .
+@prefix pset:  <http://lv2plug.in/ns/ext/presets#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+
+<https://github.com/linuxmao-org/shiru-plugins/1bs_noisedrums#preset001>
+    state:state [
+        <urn:distrho:ProgramName> "Kit 1" ;
+    ] ;
+
+    lv2:port [
+        lv2:symbol "n1VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b1DURA" ;
+        pset:value 0.003000 ;
+    ] ,
+    [
+        lv2:symbol "n1b1PTCH" ;
+        pset:value 0.558000 ;
+    ] ,
+    [
+        lv2:symbol "n1b1PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n1b1PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b2DURA" ;
+        pset:value 0.032000 ;
+    ] ,
+    [
+        lv2:symbol "n1b2PTCH" ;
+        pset:value 0.010000 ;
+    ] ,
+    [
+        lv2:symbol "n1b2PERD" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n1b2PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b3DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b3PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1b3PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n1b3PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b4DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b4PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1b4PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n1b4PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b5DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b5PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1b5PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n1b5PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b6DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b6PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1b6PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n1b6PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b7DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b7PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1b7PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n1b7PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b8DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1b8PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1b8PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n1b8PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2VOLU" ;
+        pset:value 0.745000 ;
+    ] ,
+    [
+        lv2:symbol "n2b1DURA" ;
+        pset:value 0.055000 ;
+    ] ,
+    [
+        lv2:symbol "n2b1PTCH" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2b1PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n2b1PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2b2DURA" ;
+        pset:value 0.086000 ;
+    ] ,
+    [
+        lv2:symbol "n2b2PTCH" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2b2PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n2b2PWDT" ;
+        pset:value 0.576000 ;
+    ] ,
+    [
+        lv2:symbol "n2b3DURA" ;
+        pset:value 0.172000 ;
+    ] ,
+    [
+        lv2:symbol "n2b3PTCH" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2b3PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n2b3PWDT" ;
+        pset:value 0.340000 ;
+    ] ,
+    [
+        lv2:symbol "n2b4DURA" ;
+        pset:value 0.170000 ;
+    ] ,
+    [
+        lv2:symbol "n2b4PTCH" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2b4PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n2b4PWDT" ;
+        pset:value 0.109000 ;
+    ] ,
+    [
+        lv2:symbol "n2b5DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2b5PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2b5PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n2b5PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2b6DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2b6PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2b6PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n2b6PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2b7DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2b7PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2b7PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n2b7PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2b8DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2b8PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2b8PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n2b8PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b1DURA" ;
+        pset:value 0.020000 ;
+    ] ,
+    [
+        lv2:symbol "n3b1PTCH" ;
+        pset:value 0.015000 ;
+    ] ,
+    [
+        lv2:symbol "n3b1PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n3b1PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b2DURA" ;
+        pset:value 0.028000 ;
+    ] ,
+    [
+        lv2:symbol "n3b2PTCH" ;
+        pset:value 0.533000 ;
+    ] ,
+    [
+        lv2:symbol "n3b2PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n3b2PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b3DURA" ;
+        pset:value 0.065000 ;
+    ] ,
+    [
+        lv2:symbol "n3b3PTCH" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b3PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n3b3PWDT" ;
+        pset:value 0.117000 ;
+    ] ,
+    [
+        lv2:symbol "n3b4DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b4PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3b4PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n3b4PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b5DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b5PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3b5PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n3b5PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b6DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b6PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3b6PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n3b6PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b7DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b7PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3b7PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n3b7PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b8DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3b8PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3b8PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n3b8PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4VOLU" ;
+        pset:value 0.779000 ;
+    ] ,
+    [
+        lv2:symbol "n4b1DURA" ;
+        pset:value 0.097000 ;
+    ] ,
+    [
+        lv2:symbol "n4b1PTCH" ;
+        pset:value 0.254000 ;
+    ] ,
+    [
+        lv2:symbol "n4b1PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n4b1PWDT" ;
+        pset:value 0.277000 ;
+    ] ,
+    [
+        lv2:symbol "n4b2DURA" ;
+        pset:value 0.105000 ;
+    ] ,
+    [
+        lv2:symbol "n4b2PTCH" ;
+        pset:value 0.138000 ;
+    ] ,
+    [
+        lv2:symbol "n4b2PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n4b2PWDT" ;
+        pset:value 0.119000 ;
+    ] ,
+    [
+        lv2:symbol "n4b3DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4b3PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4b3PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n4b3PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4b4DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4b4PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4b4PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n4b4PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4b5DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4b5PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4b5PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n4b5PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4b6DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4b6PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4b6PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n4b6PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4b7DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4b7PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4b7PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n4b7PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4b8DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4b8PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4b8PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n4b8PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5b1DURA" ;
+        pset:value 0.012000 ;
+    ] ,
+    [
+        lv2:symbol "n5b1PTCH" ;
+        pset:value 0.069000 ;
+    ] ,
+    [
+        lv2:symbol "n5b1PERD" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n5b1PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5b2DURA" ;
+        pset:value 0.047000 ;
+    ] ,
+    [
+        lv2:symbol "n5b2PTCH" ;
+        pset:value 0.819000 ;
+    ] ,
+    [
+        lv2:symbol "n5b2PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n5b2PWDT" ;
+        pset:value 0.814000 ;
+    ] ,
+    [
+        lv2:symbol "n5b3DURA" ;
+        pset:value 0.137000 ;
+    ] ,
+    [
+        lv2:symbol "n5b3PTCH" ;
+        pset:value 0.831000 ;
+    ] ,
+    [
+        lv2:symbol "n5b3PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n5b3PWDT" ;
+        pset:value 0.072000 ;
+    ] ,
+    [
+        lv2:symbol "n5b4DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5b4PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5b4PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n5b4PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5b5DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5b5PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5b5PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n5b5PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5b6DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5b6PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5b6PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n5b6PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5b7DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5b7PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5b7PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n5b7PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5b8DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5b8PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5b8PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n5b8PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b1DURA" ;
+        pset:value 0.027000 ;
+    ] ,
+    [
+        lv2:symbol "n6b1PTCH" ;
+        pset:value 0.021000 ;
+    ] ,
+    [
+        lv2:symbol "n6b1PERD" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n6b1PWDT" ;
+        pset:value 0.137000 ;
+    ] ,
+    [
+        lv2:symbol "n6b2DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b2PTCH" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b2PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n6b2PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b3DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b3PTCH" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b3PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n6b3PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b4DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b4PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6b4PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n6b4PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b5DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b5PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6b5PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n6b5PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b6DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b6PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6b6PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n6b6PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b7DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b7PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6b7PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n6b7PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b8DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6b8PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6b8PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n6b8PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b1DURA" ;
+        pset:value 0.036000 ;
+    ] ,
+    [
+        lv2:symbol "n7b1PTCH" ;
+        pset:value 0.305000 ;
+    ] ,
+    [
+        lv2:symbol "n7b1PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n7b1PWDT" ;
+        pset:value 0.225000 ;
+    ] ,
+    [
+        lv2:symbol "n7b2DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b2PTCH" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b2PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n7b2PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b3DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b3PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7b3PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n7b3PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b4DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b4PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7b4PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n7b4PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b5DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b5PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7b5PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n7b5PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b6DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b6PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7b6PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n7b6PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b7DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b7PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7b7PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n7b7PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b8DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7b8PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7b8PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n7b8PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b1DURA" ;
+        pset:value 0.037000 ;
+    ] ,
+    [
+        lv2:symbol "n8b1PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8b1PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n8b1PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b2DURA" ;
+        pset:value 0.099000 ;
+    ] ,
+    [
+        lv2:symbol "n8b2PTCH" ;
+        pset:value 0.041000 ;
+    ] ,
+    [
+        lv2:symbol "n8b2PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n8b2PWDT" ;
+        pset:value 0.125000 ;
+    ] ,
+    [
+        lv2:symbol "n8b3DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b3PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8b3PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n8b3PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b4DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b4PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8b4PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n8b4PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b5DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b5PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8b5PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n8b5PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b6DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b6PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8b6PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n8b6PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b7DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b7PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8b7PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n8b7PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b8DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8b8PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8b8PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n8b8PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b1DURA" ;
+        pset:value 0.038000 ;
+    ] ,
+    [
+        lv2:symbol "n9b1PTCH" ;
+        pset:value 0.303000 ;
+    ] ,
+    [
+        lv2:symbol "n9b1PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n9b1PWDT" ;
+        pset:value 0.226000 ;
+    ] ,
+    [
+        lv2:symbol "n9b2DURA" ;
+        pset:value 0.044000 ;
+    ] ,
+    [
+        lv2:symbol "n9b2PTCH" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b2PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n9b2PWDT" ;
+        pset:value 0.197000 ;
+    ] ,
+    [
+        lv2:symbol "n9b3DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b3PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n9b3PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n9b3PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b4DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b4PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n9b4PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n9b4PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b5DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b5PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n9b5PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n9b5PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b6DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b6PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n9b6PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n9b6PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b7DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b7PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n9b7PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n9b7PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b8DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9b8PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n9b8PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n9b8PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b1DURA" ;
+        pset:value 0.034000 ;
+    ] ,
+    [
+        lv2:symbol "n10b1PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n10b1PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n10b1PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b2DURA" ;
+        pset:value 0.066000 ;
+    ] ,
+    [
+        lv2:symbol "n10b2PTCH" ;
+        pset:value 0.061000 ;
+    ] ,
+    [
+        lv2:symbol "n10b2PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n10b2PWDT" ;
+        pset:value 0.118000 ;
+    ] ,
+    [
+        lv2:symbol "n10b3DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b3PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n10b3PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n10b3PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b4DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b4PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n10b4PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n10b4PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b5DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b5PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n10b5PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n10b5PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b6DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b6PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n10b6PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n10b6PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b7DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b7PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n10b7PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n10b7PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b8DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10b8PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n10b8PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n10b8PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b1DURA" ;
+        pset:value 0.109000 ;
+    ] ,
+    [
+        lv2:symbol "n11b1PTCH" ;
+        pset:value 0.306000 ;
+    ] ,
+    [
+        lv2:symbol "n11b1PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n11b1PWDT" ;
+        pset:value 0.217000 ;
+    ] ,
+    [
+        lv2:symbol "n11b2DURA" ;
+        pset:value 0.071000 ;
+    ] ,
+    [
+        lv2:symbol "n11b2PTCH" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b2PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n11b2PWDT" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n11b3DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b3PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n11b3PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n11b3PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b4DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b4PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n11b4PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n11b4PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b5DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b5PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n11b5PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n11b5PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b6DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b6PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n11b6PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n11b6PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b7DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b7PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n11b7PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n11b7PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b8DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11b8PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n11b8PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n11b8PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b1DURA" ;
+        pset:value 0.033000 ;
+    ] ,
+    [
+        lv2:symbol "n12b1PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n12b1PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n12b1PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b2DURA" ;
+        pset:value 0.073000 ;
+    ] ,
+    [
+        lv2:symbol "n12b2PTCH" ;
+        pset:value 0.065000 ;
+    ] ,
+    [
+        lv2:symbol "n12b2PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n12b2PWDT" ;
+        pset:value 0.117000 ;
+    ] ,
+    [
+        lv2:symbol "n12b3DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b3PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n12b3PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n12b3PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b4DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b4PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n12b4PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n12b4PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b5DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b5PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n12b5PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n12b5PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b6DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b6PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n12b6PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n12b6PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b7DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b7PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n12b7PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n12b7PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b8DURA" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12b8PTCH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n12b8PERD" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n12b8PWDT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "pPOLY" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "pGAIN" ;
+        pset:value 1.000000 ;
+    ] .
+
+

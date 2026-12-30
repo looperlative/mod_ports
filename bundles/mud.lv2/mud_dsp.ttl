@@ -1,0 +1,71 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://remaincalm.org/plugins/mud> a lv2:FilterPlugin,
+        lv2:Plugin ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    lv2:extensionData <http://kxstudio.sf.net/ns/lv2ext/programs#Interface>,
+        <http://lv2plug.in/ns/ext/state#interface> ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 2 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 50.000000 ;
+            lv2:index 2 ;
+            lv2:maximum 100.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Mix" ;
+            lv2:symbol "mix" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 50.000000 ;
+            lv2:index 3 ;
+            lv2:maximum 100.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Filter" ;
+            lv2:symbol "filter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 4 ;
+            lv2:maximum 100.000000 ;
+            lv2:minimum -100.000000 ;
+            lv2:name "LFO" ;
+            lv2:symbol "lfo" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "remaincalm" ;
+    mod:label "mud modulation/filter" ;
+    doap:license <http://spdx.org/licenses/LGPL-3.0-only> ;
+    doap:maintainer [ foaf:name "remaincalm.org" ] ;
+    doap:name "mud" ;
+    rdfs:comment """
+Mud is a dark and dirty modulation/filter effect. It is particularly useful to fans of grittier, more lo-fi sounds, but it is capable of interesting univibe-style modulation too.
+
+MIX blends between the dry and processed signal, FILTER sets a combination of bandpass filter frequency and resonance and LFO sets a combination of speed and depth for the effect, with the left side being deep and the right side being mellow.
+
+Features:
+Plugin by remaincalm
+""" .
+

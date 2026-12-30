@@ -1,0 +1,277 @@
+diff -ruN a/det/src/granulator_mono.cpp b/det/src/granulator_mono.cpp
+--- a/src/granulator_mono.cpp	2026-12-30 08:15:13.288063420 -0800
++++ b/src/granulator_mono.cpp	2026-12-30 08:15:13.684489090 -0800
+@@ -17,17 +17,14 @@
+ 
+     m_recordingGrainPosition = 0;
+     m_grainPosition = 0;
+-    m_grainIndex = 0;
+ 
+     m_lastAttack = -1;
+     m_lastRelease = -1;
+     m_lastGrainSize = -1;
+ 
+-    m_recordingGrain = new float[10];
+-    m_envelope = new float[10];
+-    m_playingGrain = new float[10];
++    m_recordingGrain = newGrain(10);
++    m_playingGrain = newGrain(10);
+     m_grains.insert(m_grains.begin(), m_recordingGrain);
+-    m_sizeGrains.insert(m_sizeGrains.begin(), 10);
+ 
+     m_playingGrainMode = true;
+     m_silencePosition = 0;
+@@ -86,8 +83,8 @@
+         m_lastRelease = release;
+         m_lastGrainSize = grainSize;
+ 
+-        m_recordingGrain = new float[m_lastGrainSize];
+-        m_envelope = gen_full_envelope(m_lastGrainSize, m_lastAttack, m_lastRelease);
++        m_recordingGrain = newGrain(m_lastGrainSize);
++        m_envelope.reset(gen_full_envelope(m_lastGrainSize, m_lastAttack, m_lastRelease));
+         m_recordingGrainPosition = 0;
+     }
+ 
+@@ -95,17 +92,16 @@
+     {
+         if(m_recordingGrainPosition < m_lastGrainSize)
+         {
+-            m_recordingGrain[m_recordingGrainPosition] = p(p_input)[n] * m_envelope[m_recordingGrainPosition] * *p(p_inputGain) ;
++            (*m_recordingGrain)[m_recordingGrainPosition] = p(p_input)[n] * m_envelope[m_recordingGrainPosition] * *p(p_inputGain) ;
+         }
+         else
+         {
+             m_grains.insert(m_grains.begin(), m_recordingGrain);
+-            m_sizeGrains.insert(m_sizeGrains.begin(), m_lastGrainSize);
+ 
+             m_recordingGrainPosition = 0;
+             if(m_lastGrainSize > 0)
+             {
+-                m_recordingGrain = new float[m_lastGrainSize];
++                m_recordingGrain = newGrain(m_lastGrainSize);
+             }
+         }
+         m_recordingGrainPosition++;
+@@ -114,7 +110,6 @@
+     while(m_grains.size() > grainSpread)
+     {
+         m_grains.pop_back();
+-        m_sizeGrains.pop_back();
+     }
+ 
+     //printf("Grain Avl: %lu Index: %i\n", m_grains.size(), m_grainIndex);
+@@ -123,15 +118,15 @@
+     {
+         if(m_playingGrainMode)
+         {
+-            if(m_grainPosition >= m_sizeGrains[m_grainIndex])
++            if(m_grainPosition >= int(m_playingGrain->size()))
+             {
+                 m_grainPosition = 0;
+-                m_grainIndex = rand() % m_grains.size();
+-                m_playingGrain = m_grains[m_grainIndex];
++                int grainIndex = rand() % m_grains.size();
++                m_playingGrain = m_grains[grainIndex];
+                 m_playingGrainMode = false;
+             }
+             if(*p(p_bypass) < 0.5)
+-                p(p_output)[n] = m_playingGrain[m_grainPosition] * *p(p_outputGain);
++                p(p_output)[n] = (*m_playingGrain)[m_grainPosition] * *p(p_outputGain);
+             else
+                 p(p_output)[n] = p(p_input)[n];
+             m_grainPosition++;
+diff -ruN a/det/src/granulator_mono.hpp b/det/src/granulator_mono.hpp
+--- a/src/granulator_mono.hpp	2026-12-30 08:15:13.288149294 -0800
++++ b/src/granulator_mono.hpp	2026-12-30 08:15:13.683899064 -0800
+@@ -1,6 +1,9 @@
+ #ifndef GRANULATOR_MONO_H
+ #define GRANULATOR_MONO_H
+ 
++#include <memory>
++#include <vector>
++
+ #include <lvtk-1/lvtk/plugin.hpp>
+ 
+ #include "granulator_mono_ttl.hpp"
+@@ -14,25 +17,28 @@
+ 		void run(uint32_t nframes);
+ 
+ 	private:
++		// a grain knows its own length and is freed when nothing plays or keeps it
++		typedef std::shared_ptr<std::vector<float> > Grain;
++		static Grain newGrain(int size) { return std::make_shared<std::vector<float> >(size, 0.0f); }
++
+ 		double m_rate;
+ 
+ 		int m_lastGrainSize;
+ 
+ 		int m_lastAttack, m_lastRelease;
+-		float* m_envelope;
++		std::unique_ptr<float[]> m_envelope;
+ 
+ 		int m_recordingGrainPosition;
+-		float *m_recordingGrain;
++		Grain m_recordingGrain;
+ 
+ 		bool m_playingGrainMode;
+ 
+-		int m_grainIndex, m_grainPosition;
+-		float *m_playingGrain;
++		int m_grainPosition;
++		Grain m_playingGrain;
+ 
+ 		int m_silencePosition;
+ 
+-		std::vector<float*> m_grains;
+-		std::vector<int> m_sizeGrains;
++		std::vector<Grain> m_grains;
+ };
+ 
+ #endif
+diff -ruN a/det/src/granulator_stereo.cpp b/det/src/granulator_stereo.cpp
+--- a/src/granulator_stereo.cpp	2026-12-30 08:15:13.288544803 -0800
++++ b/src/granulator_stereo.cpp	2026-12-30 08:15:13.684960276 -0800
+@@ -17,20 +17,17 @@
+ 
+     m_recordingGrainPosition = 0;
+     m_grainPosition = 0;
+-    m_grainIndex = 0;
+ 
+     m_lastAttack = -1;
+     m_lastRelease = -1;
+     m_lastGrainSize = -1;
+ 
+-    m_recordingGrainL = new float[10];
+-    m_recordingGrainR = new float[10];
+-    m_envelope = new float[10];
+-    m_playingGrainL = new float[10];
+-    m_playingGrainR = new float[10];
++    m_recordingGrainL = newGrain(10);
++    m_recordingGrainR = newGrain(10);
++    m_playingGrainL = newGrain(10);
++    m_playingGrainR = newGrain(10);
+     m_grainsL.insert(m_grainsL.begin(), m_recordingGrainL);
+     m_grainsR.insert(m_grainsR.begin(), m_recordingGrainR);
+-    m_sizeGrains.insert(m_sizeGrains.begin(), 10);
+ 
+     m_playingGrainMode = true;
+     m_silencePosition = 0;
+@@ -89,9 +86,9 @@
+         m_lastRelease = release;
+         m_lastGrainSize = grainSize;
+ 
+-        m_recordingGrainL = new float[m_lastGrainSize];
+-        m_recordingGrainR = new float[m_lastGrainSize];
+-        m_envelope = gen_full_envelope(m_lastGrainSize, m_lastAttack, m_lastRelease);
++        m_recordingGrainL = newGrain(m_lastGrainSize);
++        m_recordingGrainR = newGrain(m_lastGrainSize);
++        m_envelope.reset(gen_full_envelope(m_lastGrainSize, m_lastAttack, m_lastRelease));
+         m_recordingGrainPosition = 0;
+     }
+ 
+@@ -99,20 +96,19 @@
+     {
+         if(m_recordingGrainPosition < m_lastGrainSize)
+         {
+-            m_recordingGrainL[m_recordingGrainPosition] = p(p_inputL)[n] * m_envelope[m_recordingGrainPosition] * *p(p_inputGain) ;
+-            m_recordingGrainR[m_recordingGrainPosition] = p(p_inputR)[n] * m_envelope[m_recordingGrainPosition] * *p(p_inputGain) ;
++            (*m_recordingGrainL)[m_recordingGrainPosition] = p(p_inputL)[n] * m_envelope[m_recordingGrainPosition] * *p(p_inputGain) ;
++            (*m_recordingGrainR)[m_recordingGrainPosition] = p(p_inputR)[n] * m_envelope[m_recordingGrainPosition] * *p(p_inputGain) ;
+         }
+         else
+         {
+             m_grainsL.insert(m_grainsL.begin(), m_recordingGrainL);
+             m_grainsR.insert(m_grainsR.begin(), m_recordingGrainR);
+-            m_sizeGrains.insert(m_sizeGrains.begin(), m_lastGrainSize);
+ 
+             m_recordingGrainPosition = 0;
+             if(m_lastGrainSize > 0)
+             {
+-                m_recordingGrainL = new float[m_lastGrainSize];
+-                m_recordingGrainR = new float[m_lastGrainSize];
++                m_recordingGrainL = newGrain(m_lastGrainSize);
++                m_recordingGrainR = newGrain(m_lastGrainSize);
+             }
+         }
+         m_recordingGrainPosition++;
+@@ -122,7 +118,6 @@
+     {
+         m_grainsL.pop_back();
+         m_grainsR.pop_back();
+-        m_sizeGrains.pop_back();
+     }
+ 
+     //printf("Grain Avl: %lu Index: %i\n", m_grains.size(), m_grainIndex);
+@@ -131,18 +126,18 @@
+     {
+         if(m_playingGrainMode)
+         {
+-            if(m_grainPosition >= m_sizeGrains[m_grainIndex])
++            if(m_grainPosition >= int(m_playingGrainL->size()))
+             {
+                 m_grainPosition = 0;
+-                m_grainIndex = rand() % m_grainsL.size();
+-                m_playingGrainL = m_grainsL[m_grainIndex];
+-                m_playingGrainR = m_grainsR[m_grainIndex];
++                int grainIndex = rand() % m_grainsL.size();
++                m_playingGrainL = m_grainsL[grainIndex];
++                m_playingGrainR = m_grainsR[grainIndex];
+                 m_playingGrainMode = false;
+             }
+             if(*p(p_bypass) < 0.5)
+             {
+-                p(p_outputL)[n] = m_playingGrainL[m_grainPosition] * *p(p_outputGain);
+-                p(p_outputR)[n] = m_playingGrainR[m_grainPosition] * *p(p_outputGain);
++                p(p_outputL)[n] = (*m_playingGrainL)[m_grainPosition] * *p(p_outputGain);
++                p(p_outputR)[n] = (*m_playingGrainR)[m_grainPosition] * *p(p_outputGain);
+             }
+             else
+             {
+diff -ruN a/det/src/granulator_stereo.hpp b/det/src/granulator_stereo.hpp
+--- a/src/granulator_stereo.hpp	2026-12-30 08:15:13.288663557 -0800
++++ b/src/granulator_stereo.hpp	2026-12-30 08:16:01.192028358 -0800
+@@ -1,6 +1,9 @@
+ #ifndef GRANULATOR_STEREO_H
+ #define GRANULATOR_STEREO_H
+ 
++#include <memory>
++#include <vector>
++
+ #include <lvtk-1/lvtk/plugin.hpp>
+ 
+ #include "granulator_stereo_ttl.hpp"
+@@ -14,25 +17,28 @@
+ 		void run(uint32_t nframes);
+ 
+ 	private:
++		// a grain knows its own length and is freed when nothing plays or keeps it
++		typedef std::shared_ptr<std::vector<float> > Grain;
++		static Grain newGrain(int size) { return std::make_shared<std::vector<float> >(size, 0.0f); }
++
+ 		double m_rate;
+ 
+ 		int m_lastGrainSize;
+ 
+ 		int m_lastAttack, m_lastRelease;
+-		float* m_envelope;
++		std::unique_ptr<float[]> m_envelope;
+ 
+ 		int m_recordingGrainPosition;
+-		float *m_recordingGrainL, *m_recordingGrainR;
++		Grain m_recordingGrainL, m_recordingGrainR;
+ 
+ 		bool m_playingGrainMode;
+ 
+-		int m_grainIndex, m_grainPosition;
+-		float *m_playingGrainL, *m_playingGrainR;
++		int m_grainPosition;
++		Grain m_playingGrainL, m_playingGrainR;
+ 
+ 		int m_silencePosition;
+ 
+-		std::vector<float*> m_grainsL, m_grainsR;
+-		std::vector<int> m_sizeGrains;
++		std::vector<Grain> m_grainsL, m_grainsR;
+ };
+ 
+ #endif

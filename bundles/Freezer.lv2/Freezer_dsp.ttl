@@ -1,0 +1,156 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsz: <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:hvcc:Freezer> a lv2:Plugin,
+        lv2:UtilityPlugin,
+        doap:Project ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    lv2:extensionData opts:interface ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 9 ;
+            lv2:maximum 6 ;
+            lv2:minimum 1 ;
+            lv2:name "layers number" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "layers_number" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.8 ;
+            lv2:index 10 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "layers volume" ;
+            lv2:symbol "layers_volume" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 11 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "mode" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "MOMENT" ;
+                    rdf:value 1 ],
+                [ rdfs:label "LATCH" ;
+                    rdf:value 0 ] ;
+            lv2:symbol "mode" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 12 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.2 ;
+            lv2:name "sample length" ;
+            lv2:symbol "sample_length" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 13 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "speed" ;
+            lv2:symbol "speed" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 14 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "wet" ;
+            lv2:symbol "wet" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports <http://lv2plug.in/ns/ext/time#Position> ;
+            rsz:minimumSize 2048 ;
+            lv2:index 2 ;
+            lv2:name "Events Input" ;
+            lv2:symbol "lv2_events_in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 100 ;
+            lv2:index 3 ;
+            lv2:maximum 2000 ;
+            lv2:minimum 0 ;
+            lv2:name "attack" ;
+            lv2:symbol "attack" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 4 ;
+            lv2:maximum 6 ;
+            lv2:minimum 1 ;
+            lv2:name "current step" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "current_step" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 100 ;
+            lv2:index 5 ;
+            lv2:maximum 2000 ;
+            lv2:minimum 0 ;
+            lv2:name "decay" ;
+            lv2:symbol "decay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 6 ;
+            lv2:maximum 10 ;
+            lv2:minimum 1 ;
+            lv2:name "decay x10" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "decay_x10" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 7 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "dry" ;
+            lv2:symbol "dry" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 8 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "freeze" ;
+            lv2:portProperty lv2:toggled,
+                mod:preferMomentaryOnByDefault ;
+            lv2:symbol "freeze" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "Jacube" ;
+    mod:label "Freezer" ;
+    doap:license <http://spdx.org/licenses/ISC> ;
+    doap:maintainer [ foaf:name "Jacube" ] ;
+    doap:name "Freezer" ;
+    rdfs:comment "Freezer sample and hold notes or chords with infinite sustain" .
+

@@ -1,0 +1,141 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://moddevices.com/plugins/tap/doubler> a lv2:Plugin,
+        lv2:SpectralPlugin ;
+    lv2:microVersion 4 ;
+    lv2:minorVersion 7 ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://moddevices.com/plugins/tap/doubler#group_wet> ;
+            lv2:default 1.0 ;
+            lv2:index 7 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Wet Right Position" ;
+            lv2:symbol "WetRightPosition" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 8 ;
+            lv2:name "Input_L" ;
+            lv2:symbol "Input_L" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 9 ;
+            lv2:name "Input_R" ;
+            lv2:symbol "Input_R" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 10 ;
+            lv2:name "Output_L" ;
+            lv2:symbol "Output_L" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 11 ;
+            lv2:name "Output_R" ;
+            lv2:symbol "Output_R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://moddevices.com/plugins/tap/doubler#group_tracking> ;
+            lv2:default 0.50 ;
+            lv2:index 0 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Time Tracking" ;
+            lv2:symbol "TimeTracking" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://moddevices.com/plugins/tap/doubler#group_tracking> ;
+            lv2:default 0.50 ;
+            lv2:index 1 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Pitch Tracking" ;
+            lv2:symbol "PitchTracking" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://moddevices.com/plugins/tap/doubler#group_dry> ;
+            units:unit units:db ;
+            lv2:default 0.0 ;
+            lv2:index 2 ;
+            lv2:maximum 20.0 ;
+            lv2:minimum -90.0 ;
+            lv2:name "Dry Level" ;
+            lv2:symbol "DryLevelDb" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://moddevices.com/plugins/tap/doubler#group_dry> ;
+            lv2:default 0.0 ;
+            lv2:index 3 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Dry Left Position" ;
+            lv2:symbol "DryLeftPosition" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://moddevices.com/plugins/tap/doubler#group_dry> ;
+            lv2:default 1.0 ;
+            lv2:index 4 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Dry Right Position" ;
+            lv2:symbol "DryRightPosition" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://moddevices.com/plugins/tap/doubler#group_wet> ;
+            units:unit units:db ;
+            lv2:default 0.0 ;
+            lv2:index 5 ;
+            lv2:maximum 20.0 ;
+            lv2:minimum -90.0 ;
+            lv2:name "Wet Level" ;
+            lv2:symbol "WetLevelDb" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://moddevices.com/plugins/tap/doubler#group_wet> ;
+            lv2:default 0.0 ;
+            lv2:index 6 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Wet Left Position" ;
+            lv2:symbol "WetLeftPosition" ] ;
+    mod:brand "TAP" ;
+    mod:label "Fractal Doubler" ;
+    doap:developer [ foaf:homepage <http://tap-plugins.sourceforge.net/> ;
+            foaf:mbox <mailto:tsziagyi@users.sourceforge.net> ;
+            foaf:name "Tom Szilagyi" ] ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-or-later> ;
+    doap:maintainer [ foaf:homepage <http://moddevices.com> ;
+            foaf:mbox <mailto:devel@moddevices.com> ;
+            foaf:name "MOD Team" ] ;
+    doap:name "TAP Fractal Doubler" ;
+    rdfs:comment """
+Fractal Doubler is a vocal doubler which gives you full control over your doubling.
+Choose your presets for great results or tweak the controls to find your sound signature.
+It also produces interesting results with acoustic/electric guitars, bass and just about any other instrument.
+
+Features:
+Modeled by TAP
+""" .
+
+<http://moddevices.com/plugins/tap/doubler#group_tracking> a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Tracking" ;
+    lv2:symbol "tracking" .
+
+<http://moddevices.com/plugins/tap/doubler#group_dry> a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "Dry" ;
+    lv2:symbol "dry" .
+
+<http://moddevices.com/plugins/tap/doubler#group_wet> a pg:InputGroup ;
+    lv2:index 2 ;
+    lv2:name "Wet" ;
+    lv2:symbol "wet" .
+

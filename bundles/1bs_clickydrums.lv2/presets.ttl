@@ -1,0 +1,911 @@
+@prefix lv2:   <http://lv2plug.in/ns/lv2core#> .
+@prefix pset:  <http://lv2plug.in/ns/ext/presets#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+
+<https://github.com/linuxmao-org/shiru-plugins/1bs_clickydrums#preset001>
+    state:state [
+        <urn:distrho:ProgramName> "Kit 1" ;
+    ] ;
+
+    lv2:port [
+        lv2:symbol "n1DURA" ;
+        pset:value 3.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PMAX" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1SEED" ;
+        pset:value 0.146000 ;
+    ] ,
+    [
+        lv2:symbol "n1TYPE" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n1VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DURA" ;
+        pset:value 6.250000 ;
+    ] ,
+    [
+        lv2:symbol "n2PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PMAX" ;
+        pset:value 0.014000 ;
+    ] ,
+    [
+        lv2:symbol "n2SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n2VOLU" ;
+        pset:value 0.688000 ;
+    ] ,
+    [
+        lv2:symbol "n3DURA" ;
+        pset:value 3.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PMIN" ;
+        pset:value 0.019000 ;
+    ] ,
+    [
+        lv2:symbol "n3PMAX" ;
+        pset:value 0.057000 ;
+    ] ,
+    [
+        lv2:symbol "n3SEED" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TYPE" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n3VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4DURA" ;
+        pset:value 4.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PMAX" ;
+        pset:value 0.015000 ;
+    ] ,
+    [
+        lv2:symbol "n4SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TYPE" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n4VOLU" ;
+        pset:value 0.648000 ;
+    ] ,
+    [
+        lv2:symbol "n5DURA" ;
+        pset:value 5.250000 ;
+    ] ,
+    [
+        lv2:symbol "n5PMIN" ;
+        pset:value 0.677000 ;
+    ] ,
+    [
+        lv2:symbol "n5PMAX" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5SEED" ;
+        pset:value 0.783000 ;
+    ] ,
+    [
+        lv2:symbol "n5TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n5VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6DURA" ;
+        pset:value 4.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PMAX" ;
+        pset:value 0.012000 ;
+    ] ,
+    [
+        lv2:symbol "n6SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TYPE" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n6VOLU" ;
+        pset:value 0.829000 ;
+    ] ,
+    [
+        lv2:symbol "n7DURA" ;
+        pset:value 1.250000 ;
+    ] ,
+    [
+        lv2:symbol "n7PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PMAX" ;
+        pset:value 0.009000 ;
+    ] ,
+    [
+        lv2:symbol "n7SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n7VOLU" ;
+        pset:value 0.721000 ;
+    ] ,
+    [
+        lv2:symbol "n8DURA" ;
+        pset:value 16.750000 ;
+    ] ,
+    [
+        lv2:symbol "n8PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PMAX" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n8VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9DURA" ;
+        pset:value 3.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9PMAX" ;
+        pset:value 0.010000 ;
+    ] ,
+    [
+        lv2:symbol "n9SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n9VOLU" ;
+        pset:value 0.739000 ;
+    ] ,
+    [
+        lv2:symbol "n10DURA" ;
+        pset:value 19.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10PMAX" ;
+        pset:value 0.792000 ;
+    ] ,
+    [
+        lv2:symbol "n10SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n10VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11DURA" ;
+        pset:value 4.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11PMAX" ;
+        pset:value 0.006000 ;
+    ] ,
+    [
+        lv2:symbol "n11SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n11VOLU" ;
+        pset:value 0.779000 ;
+    ] ,
+    [
+        lv2:symbol "n12DURA" ;
+        pset:value 16.750000 ;
+    ] ,
+    [
+        lv2:symbol "n12PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12PMAX" ;
+        pset:value 0.620000 ;
+    ] ,
+    [
+        lv2:symbol "n12SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n12VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "pPOLY" ;
+        pset:value 250 ;
+    ] ,
+    [
+        lv2:symbol "pGAIN" ;
+        pset:value 1.000000 ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/1bs_clickydrums#preset002>
+    state:state [
+        <urn:distrho:ProgramName> "Kit 2" ;
+    ] ;
+
+    lv2:port [
+        lv2:symbol "n1DURA" ;
+        pset:value 12.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PMIN" ;
+        pset:value 0.428000 ;
+    ] ,
+    [
+        lv2:symbol "n1PMAX" ;
+        pset:value 0.855000 ;
+    ] ,
+    [
+        lv2:symbol "n1SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TYPE" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n1VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DURA" ;
+        pset:value 250.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PMAX" ;
+        pset:value 0.014000 ;
+    ] ,
+    [
+        lv2:symbol "n2SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n2VOLU" ;
+        pset:value 0.688000 ;
+    ] ,
+    [
+        lv2:symbol "n3DURA" ;
+        pset:value 20.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PMIN" ;
+        pset:value 0.096000 ;
+    ] ,
+    [
+        lv2:symbol "n3PMAX" ;
+        pset:value 0.171000 ;
+    ] ,
+    [
+        lv2:symbol "n3SEED" ;
+        pset:value 0.459000 ;
+    ] ,
+    [
+        lv2:symbol "n3TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n3VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4DURA" ;
+        pset:value 62.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PMAX" ;
+        pset:value 0.015000 ;
+    ] ,
+    [
+        lv2:symbol "n4SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TYPE" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n4VOLU" ;
+        pset:value 0.648000 ;
+    ] ,
+    [
+        lv2:symbol "n5DURA" ;
+        pset:value 19.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PMIN" ;
+        pset:value 0.130000 ;
+    ] ,
+    [
+        lv2:symbol "n5PMAX" ;
+        pset:value 0.182000 ;
+    ] ,
+    [
+        lv2:symbol "n5SEED" ;
+        pset:value 0.127000 ;
+    ] ,
+    [
+        lv2:symbol "n5TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n5VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6DURA" ;
+        pset:value 20.750000 ;
+    ] ,
+    [
+        lv2:symbol "n6PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PMAX" ;
+        pset:value 0.012000 ;
+    ] ,
+    [
+        lv2:symbol "n6SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TYPE" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n6VOLU" ;
+        pset:value 0.829000 ;
+    ] ,
+    [
+        lv2:symbol "n7DURA" ;
+        pset:value 6.250000 ;
+    ] ,
+    [
+        lv2:symbol "n7PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PMAX" ;
+        pset:value 0.009000 ;
+    ] ,
+    [
+        lv2:symbol "n7SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n7VOLU" ;
+        pset:value 0.721000 ;
+    ] ,
+    [
+        lv2:symbol "n8DURA" ;
+        pset:value 75.250000 ;
+    ] ,
+    [
+        lv2:symbol "n8PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PMAX" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n8VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9DURA" ;
+        pset:value 11.250000 ;
+    ] ,
+    [
+        lv2:symbol "n9PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9PMAX" ;
+        pset:value 0.010000 ;
+    ] ,
+    [
+        lv2:symbol "n9SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n9VOLU" ;
+        pset:value 0.739000 ;
+    ] ,
+    [
+        lv2:symbol "n10DURA" ;
+        pset:value 77.750000 ;
+    ] ,
+    [
+        lv2:symbol "n10PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10PMAX" ;
+        pset:value 0.792000 ;
+    ] ,
+    [
+        lv2:symbol "n10SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n10VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11DURA" ;
+        pset:value 19.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11PMAX" ;
+        pset:value 0.006000 ;
+    ] ,
+    [
+        lv2:symbol "n11SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n11VOLU" ;
+        pset:value 0.779000 ;
+    ] ,
+    [
+        lv2:symbol "n12DURA" ;
+        pset:value 76.750000 ;
+    ] ,
+    [
+        lv2:symbol "n12PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12PMAX" ;
+        pset:value 0.620000 ;
+    ] ,
+    [
+        lv2:symbol "n12SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n12VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "pPOLY" ;
+        pset:value 250 ;
+    ] ,
+    [
+        lv2:symbol "pGAIN" ;
+        pset:value 1.000000 ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/1bs_clickydrums#preset003>
+    state:state [
+        <urn:distrho:ProgramName> "Kit 3" ;
+    ] ;
+
+    lv2:port [
+        lv2:symbol "n1DURA" ;
+        pset:value 20.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PMAX" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TYPE" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n1VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DURA" ;
+        pset:value 162.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PMAX" ;
+        pset:value 0.001000 ;
+    ] ,
+    [
+        lv2:symbol "n2SEED" ;
+        pset:value 0.035000 ;
+    ] ,
+    [
+        lv2:symbol "n2TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n2VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3DURA" ;
+        pset:value 52.250000 ;
+    ] ,
+    [
+        lv2:symbol "n3PMIN" ;
+        pset:value 0.094000 ;
+    ] ,
+    [
+        lv2:symbol "n3PMAX" ;
+        pset:value 0.202000 ;
+    ] ,
+    [
+        lv2:symbol "n3SEED" ;
+        pset:value 0.145000 ;
+    ] ,
+    [
+        lv2:symbol "n3TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n3VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4DURA" ;
+        pset:value 54.750000 ;
+    ] ,
+    [
+        lv2:symbol "n4PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PMAX" ;
+        pset:value 0.027000 ;
+    ] ,
+    [
+        lv2:symbol "n4SEED" ;
+        pset:value 0.614000 ;
+    ] ,
+    [
+        lv2:symbol "n4TYPE" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n4VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5DURA" ;
+        pset:value 36.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5PMIN" ;
+        pset:value 0.031000 ;
+    ] ,
+    [
+        lv2:symbol "n5PMAX" ;
+        pset:value 0.129000 ;
+    ] ,
+    [
+        lv2:symbol "n5SEED" ;
+        pset:value 0.126000 ;
+    ] ,
+    [
+        lv2:symbol "n5TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n5VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6DURA" ;
+        pset:value 11.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PMAX" ;
+        pset:value 0.012000 ;
+    ] ,
+    [
+        lv2:symbol "n6SEED" ;
+        pset:value 0.806000 ;
+    ] ,
+    [
+        lv2:symbol "n6TYPE" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "n6VOLU" ;
+        pset:value 0.811000 ;
+    ] ,
+    [
+        lv2:symbol "n7DURA" ;
+        pset:value 10.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PMAX" ;
+        pset:value 0.017000 ;
+    ] ,
+    [
+        lv2:symbol "n7SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n7VOLU" ;
+        pset:value 0.504000 ;
+    ] ,
+    [
+        lv2:symbol "n8DURA" ;
+        pset:value 47.250000 ;
+    ] ,
+    [
+        lv2:symbol "n8PMIN" ;
+        pset:value 0.348000 ;
+    ] ,
+    [
+        lv2:symbol "n8PMAX" ;
+        pset:value 0.507000 ;
+    ] ,
+    [
+        lv2:symbol "n8SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n8VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9DURA" ;
+        pset:value 19.500000 ;
+    ] ,
+    [
+        lv2:symbol "n9PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9PMAX" ;
+        pset:value 0.016000 ;
+    ] ,
+    [
+        lv2:symbol "n9SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n9TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n9VOLU" ;
+        pset:value 0.504000 ;
+    ] ,
+    [
+        lv2:symbol "n10DURA" ;
+        pset:value 57.500000 ;
+    ] ,
+    [
+        lv2:symbol "n10PMIN" ;
+        pset:value 0.297000 ;
+    ] ,
+    [
+        lv2:symbol "n10PMAX" ;
+        pset:value 0.393000 ;
+    ] ,
+    [
+        lv2:symbol "n10SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n10TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n10VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11DURA" ;
+        pset:value 40.250000 ;
+    ] ,
+    [
+        lv2:symbol "n11PMIN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11PMAX" ;
+        pset:value 0.018000 ;
+    ] ,
+    [
+        lv2:symbol "n11SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n11TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n11VOLU" ;
+        pset:value 0.509000 ;
+    ] ,
+    [
+        lv2:symbol "n12DURA" ;
+        pset:value 55.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12PMIN" ;
+        pset:value 0.242000 ;
+    ] ,
+    [
+        lv2:symbol "n12PMAX" ;
+        pset:value 0.340000 ;
+    ] ,
+    [
+        lv2:symbol "n12SEED" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12TYPE" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "n12VOLU" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "pPOLY" ;
+        pset:value 250 ;
+    ] ,
+    [
+        lv2:symbol "pGAIN" ;
+        pset:value 1.000000 ;
+    ] .
+
+

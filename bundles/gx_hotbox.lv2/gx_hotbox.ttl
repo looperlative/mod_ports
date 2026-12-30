@@ -1,0 +1,83 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_hotbox_#_hotbox_> a lv2:DistortionPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 34 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 0 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 2 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "BYPASS" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "BYPASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 3 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "BASS" ;
+            lv2:symbol "BASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.25 ;
+            lv2:index 4 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "GAIN" ;
+            lv2:symbol "GAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 5 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "TREBLE" ;
+            lv2:symbol "TREBLE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 6 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "VOLUME" ;
+            lv2:symbol "VOLUME" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_hotbox_> ;
+    mod:brand "Guitarix" ;
+    mod:label "GxHotBox" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "GxHotBox" ;
+    rdfs:comment """
+Analouge simulation of a tube preamp with overdrive and interactive tone control
+""" .
+
+<http://guitarix.sourceforge.net/plugins/gx_hotbox_> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gx_hotbox_" .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:mbox <mailto:guitarix-developer@lists.sourceforge.net> ;
+    foaf:name "Guitarix team" .
+

@@ -1,0 +1,202 @@
+diff -ru a/beatslash-lv2-labs/src/beatslicer_mono.cpp b/beatslash-lv2-labs/src/beatslicer_mono.cpp
+--- a/src/beatslicer_mono.cpp
++++ b/src/beatslicer_mono.cpp
+@@ -2,6 +2,7 @@
+ #include <stdlib.h>
+ #include <unistd.h>
+ #include <math.h>
++#include <algorithm>
+ 
+ #include <lvtk-1/lvtk/plugin.hpp>
+ 
+@@ -27,6 +28,9 @@
+     m_sampleSize = -1;
+     m_sampleFull = false;
+     m_slicing = false;
++    m_reverse = false;
++    m_readingPosition = m_fadePosition = m_positionStart = 0;
++    m_envelope = m_fadeIn = m_fadeOut = NULL;
+     m_sample.clear();
+ }
+ 
+@@ -68,8 +72,14 @@
+         m_sampleFullSize = int(60 * m_rate * m_sampleSize / m_tempo + 0.5);
+         m_sample.clear();
+         m_sampleFull = false;
++        m_slicing = false;
++        m_gate = false;
++        m_readingPosition = 0;
++        m_fadePosition = 0;
+         m_readingSampleSize = int(m_sampleFullSize * m_sliceSize + 0.5);
+ 
++        delete[] m_envelope;
++        delete[] m_fadeIn;
+         m_envelope = gen_full_envelope(m_readingSampleSize, m_attack, m_release);
+         m_fadeIn = gen_attack(m_attack);
+     }
+@@ -87,6 +97,7 @@
+                 giveMeReverse(int(*p(p_reverseMode)));
+                 m_readingPosition = 0;
+                 m_fadePosition = 0;
++                delete[] m_fadeOut;
+                 m_fadeOut = gen_release(m_attack);
+                 m_slicing = true;
+             }
+@@ -94,6 +105,7 @@
+             {
+                 m_gate = false;
+                 m_fadePosition = 0;
++                delete[] m_fadeOut;
+                 m_fadeOut = gen_release(m_envelope[m_readingPosition], m_attack);
+             }
+         }
+@@ -101,7 +113,6 @@
+         {
+             m_gate = false;
+             m_fadePosition = 0;
+-            m_fadeOut = gen_release(m_envelope[m_readingPosition], m_attack);
+         }
+ 
+         m_sample.push_back(float(p(p_input)[n]));
+@@ -116,7 +127,9 @@
+             if(!m_reverse)
+                 m_calculatedReadingPosition = m_positionStart + m_readingPosition;
+             else
+-                m_calculatedReadingPosition = m_positionStart - m_readingPosition + 1;
++                m_calculatedReadingPosition = m_positionStart - m_readingPosition;
++            // rounding can run past the end of the recording
++            m_calculatedReadingPosition = std::max(0, std::min(m_calculatedReadingPosition, int(m_readingSample.size()) - 1));
+ 
+             if(m_fadePosition < m_attack)
+             {
+@@ -129,7 +142,7 @@
+             }
+ 
+             m_readingPosition++;
+-            if(m_readingPosition > m_readingSampleSize)
++            if(m_readingPosition >= m_readingSampleSize)
+             {
+                 m_readingPosition = 0;
+                 giveMeReverse(int(*p(p_reverseMode)));
+@@ -140,7 +153,9 @@
+             if(!m_reverse)
+                 m_calculatedReadingPosition = m_positionStart + m_readingPosition;
+             else
+-                m_calculatedReadingPosition = m_positionStart - m_readingPosition + 1;
++                m_calculatedReadingPosition = m_positionStart - m_readingPosition;
++            // rounding can run past the end of the recording
++            m_calculatedReadingPosition = std::max(0, std::min(m_calculatedReadingPosition, int(m_readingSample.size()) - 1));
+ 
+             p(p_output)[n] = m_readingSample[m_calculatedReadingPosition] * m_fadeOut[m_fadePosition] +  p(p_input)[n] * m_fadeIn[m_fadePosition];
+ 
+@@ -149,7 +164,7 @@
+                 m_slicing = false;
+ 
+             m_readingPosition++;
+-            if(m_readingPosition > m_readingSampleSize)
++            if(m_readingPosition >= m_readingSampleSize)
+             {
+                 m_readingPosition = 0;
+                 giveMeReverse(int(*p(p_reverseMode)));
+diff -ru a/beatslash-lv2-labs/src/beatslicer_stereo.cpp b/beatslash-lv2-labs/src/beatslicer_stereo.cpp
+--- a/src/beatslicer_stereo.cpp
++++ b/src/beatslicer_stereo.cpp
+@@ -2,6 +2,7 @@
+ #include <stdlib.h>
+ #include <unistd.h>
+ #include <math.h>
++#include <algorithm>
+ 
+ #include <lvtk-1/lvtk/plugin.hpp>
+ 
+@@ -27,6 +28,9 @@
+     m_sampleSize = -1;
+     m_sampleFull = false;
+     m_slicing = false;
++    m_reverse = false;
++    m_readingPosition = m_fadePosition = m_positionStart = 0;
++    m_envelope = m_fadeIn = m_fadeOut = NULL;
+ 
+     m_sampleL.clear();
+     m_sampleR.clear();
+@@ -71,8 +75,14 @@
+         m_sampleL.clear();
+         m_sampleR.clear();
+         m_sampleFull = false;
++        m_slicing = false;
++        m_gate = false;
++        m_readingPosition = 0;
++        m_fadePosition = 0;
+         m_readingSampleSize = int(m_sampleFullSize * m_sliceSize + 0.5);
+ 
++        delete[] m_envelope;
++        delete[] m_fadeIn;
+         m_envelope = gen_full_envelope(m_readingSampleSize, m_attack, m_release);
+         m_fadeIn = gen_attack(m_attack);
+     }
+@@ -91,6 +101,7 @@
+                 giveMeReverse(int(*p(p_reverseMode)));
+                 m_readingPosition = 0;
+                 m_fadePosition = 0;
++                delete[] m_fadeOut;
+                 m_fadeOut = gen_release(m_attack);
+                 m_slicing = true;
+             }
+@@ -98,6 +109,7 @@
+             {
+                 m_gate = false;
+                 m_fadePosition = 0;
++                delete[] m_fadeOut;
+                 m_fadeOut = gen_release(m_envelope[m_readingPosition], m_attack);
+             }
+         }
+@@ -105,7 +117,6 @@
+         {
+             m_gate = false;
+             m_fadePosition = 0;
+-            m_fadeOut = gen_release(m_envelope[m_readingPosition], m_attack);
+         }
+ 
+         m_sampleL.push_back(float(p(p_inputL)[n]));
+@@ -122,9 +133,9 @@
+             if(!m_reverse)
+                 m_calculatedReadingPosition = m_positionStart + m_readingPosition;
+             else
+-                m_calculatedReadingPosition = m_positionStart - m_readingPosition + 1;
+-
+-            std::cout << m_calculatedReadingPosition << std::endl;
++                m_calculatedReadingPosition = m_positionStart - m_readingPosition;
++            // rounding can run past the end of the recording
++            m_calculatedReadingPosition = std::max(0, std::min(m_calculatedReadingPosition, int(m_readingSampleL.size()) - 1));
+ 
+             if(m_fadePosition < m_attack)
+             {
+@@ -139,7 +150,7 @@
+             }
+ 
+             m_readingPosition++;
+-            if(m_readingPosition > m_readingSampleSize)
++            if(m_readingPosition >= m_readingSampleSize)
+             {
+                 m_readingPosition = 0;
+                 giveMeReverse(int(*p(p_reverseMode)));
+@@ -150,7 +161,9 @@
+             if(!m_reverse)
+                 m_calculatedReadingPosition = m_positionStart + m_readingPosition;
+             else
+-                m_calculatedReadingPosition = m_positionStart - m_readingPosition + 1;
++                m_calculatedReadingPosition = m_positionStart - m_readingPosition;
++            // rounding can run past the end of the recording
++            m_calculatedReadingPosition = std::max(0, std::min(m_calculatedReadingPosition, int(m_readingSampleL.size()) - 1));
+ 
+             p(p_outputL)[n] = m_readingSampleL[m_calculatedReadingPosition] * m_fadeOut[m_fadePosition] +  p(p_inputL)[n] * m_fadeIn[m_fadePosition];
+             p(p_outputR)[n] = m_readingSampleR[m_calculatedReadingPosition] * m_fadeOut[m_fadePosition] +  p(p_inputR)[n] * m_fadeIn[m_fadePosition];
+@@ -160,7 +173,7 @@
+                 m_slicing = false;
+ 
+             m_readingPosition++;
+-            if(m_readingPosition > m_readingSampleSize)
++            if(m_readingPosition >= m_readingSampleSize)
+             {
+                 m_readingPosition = 0;
+                 giveMeReverse(int(*p(p_reverseMode)));

@@ -1,0 +1,170 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/Kiwooky/NHE-Taj-Mahal> a lv2:Plugin,
+        lv2:ReverbPlugin ;
+    lv2:extensionData <http://lv2plug.in/ns/ext/options#interface> ;
+    lv2:microVersion 6 ;
+    lv2:minorVersion 2 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_chorus> ;
+            units:unit units:pc ;
+            lv2:default 20 ;
+            lv2:index 8 ;
+            lv2:maximum 99 ;
+            lv2:minimum 0 ;
+            lv2:name "Chorus Feedback" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "chorus_feedback" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_output> ;
+            lv2:default 0 ;
+            lv2:index 9 ;
+            lv2:maximum 99 ;
+            lv2:minimum 0 ;
+            lv2:name "Dry Level" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "direct" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_output> ;
+            lv2:default 99 ;
+            lv2:index 10 ;
+            lv2:maximum 99 ;
+            lv2:minimum 0 ;
+            lv2:name "Reverb Level" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "reverb_level" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_output> ;
+            lv2:default 1 ;
+            lv2:index 11 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Vintage" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "vintage" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_output> ;
+            lv2:default 1 ;
+            lv2:index 12 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Tails" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "tails" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 13 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Enabled" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "lv2_enabled" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio In" ;
+            lv2:symbol "in" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Out L" ;
+            lv2:symbol "out_l" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Out R" ;
+            lv2:symbol "out_r" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_reverb> ;
+            units:unit units:ms ;
+            lv2:default 81 ;
+            lv2:index 3 ;
+            lv2:maximum 140 ;
+            lv2:minimum 0 ;
+            lv2:name "Pre-delay" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "predelay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_reverb> ;
+            lv2:default 72 ;
+            lv2:index 4 ;
+            lv2:maximum 99 ;
+            lv2:minimum 1 ;
+            lv2:name "Decay" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "decay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_reverb> ;
+            lv2:default 9 ;
+            lv2:index 5 ;
+            lv2:maximum 9 ;
+            lv2:minimum 0 ;
+            lv2:name "Diffusion" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "diffusion" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_chorus> ;
+            lv2:default 61 ;
+            lv2:index 6 ;
+            lv2:maximum 99 ;
+            lv2:minimum 0 ;
+            lv2:name "Chorus Speed" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "chorus_speed" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_chorus> ;
+            lv2:default 31 ;
+            lv2:index 7 ;
+            lv2:maximum 99 ;
+            lv2:minimum 0 ;
+            lv2:name "Chorus Depth" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "chorus_depth" ] ;
+    lv2:requiredFeature <http://lv2plug.in/ns/ext/options#options>,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "NHE" ;
+    mod:label "Taj Mahal" ;
+    doap:license <http://spdx.org/licenses/MIT> ;
+    doap:maintainer [ foaf:homepage <https://github.com/Kiwooky/NHE-Taj-Mahal> ;
+            foaf:name "New Horizon Electronics" ] ;
+    doap:name "Taj Mahal" ;
+    rdfs:comment "Huge chorused hall reverb modelled on the Taj Mahal preset of a classic 1988 rack reverb." .
+
+<https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_chorus> a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "Chorus" ;
+    lv2:symbol "chorus" .
+
+<https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_reverb> a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Reverb" ;
+    lv2:symbol "reverb" .
+
+<https://github.com/Kiwooky/NHE-Taj-Mahal#portGroup_output> a pg:InputGroup ;
+    lv2:index 2 ;
+    lv2:name "Output" ;
+    lv2:symbol "output" .
+

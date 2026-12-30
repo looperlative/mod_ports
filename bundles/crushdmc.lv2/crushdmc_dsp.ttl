@@ -1,0 +1,141 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/linuxmao-org/shiru-plugins/crushdmc> a lv2:DistortionPlugin,
+        lv2:Plugin ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    lv2:extensionData <http://lv2plug.in/ns/ext/state#interface> ;
+    lv2:microVersion 11 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 2 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Enabled" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "lv2_enabled" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 5 ;
+            lv2:maximum 2.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Output Gain" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "GOUT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 3 ;
+            lv2:maximum 2.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Input Gain" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "GAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 31 ;
+            lv2:index 4 ;
+            lv2:maximum 31 ;
+            lv2:minimum 0 ;
+            lv2:name "Sample Rate" ;
+            lv2:portProperty lv2:integer ;
+            lv2:scalePoint [ rdfs:label "PAL $4 - 6023.94" ;
+                    rdf:value 4.000000 ],
+                [ rdfs:label "PAL $5 - 7044.94" ;
+                    rdf:value 5.000000 ],
+                [ rdfs:label "PAL $6 - 7917.18" ;
+                    rdf:value 6.000000 ],
+                [ rdfs:label "PAL $7 - 8397.01" ;
+                    rdf:value 7.000000 ],
+                [ rdfs:label "PAL $8 - 9446.63" ;
+                    rdf:value 8.000000 ],
+                [ rdfs:label "PAL $9 - 11233.80" ;
+                    rdf:value 9.000000 ],
+                [ rdfs:label "PAL $A - 12595.50" ;
+                    rdf:value 10.000000 ],
+                [ rdfs:label "PAL $B - 14089.90" ;
+                    rdf:value 11.000000 ],
+                [ rdfs:label "PAL $C - 16965.40" ;
+                    rdf:value 12.000000 ],
+                [ rdfs:label "PAL $D - 21315.50" ;
+                    rdf:value 13.000000 ],
+                [ rdfs:label "PAL $E - 25191.00" ;
+                    rdf:value 14.000000 ],
+                [ rdfs:label "PAL $F - 33252.10" ;
+                    rdf:value 15.000000 ],
+                [ rdfs:label "NTSC $0 - 4181.71" ;
+                    rdf:value 16.000000 ],
+                [ rdfs:label "NTSC $1 - 4709.93" ;
+                    rdf:value 17.000000 ],
+                [ rdfs:label "NTSC $2 - 5264.04" ;
+                    rdf:value 18.000000 ],
+                [ rdfs:label "NTSC $3 - 5593.04" ;
+                    rdf:value 19.000000 ],
+                [ rdfs:label "NTSC $4 - 6257.95" ;
+                    rdf:value 20.000000 ],
+                [ rdfs:label "NTSC $5 - 7046.35" ;
+                    rdf:value 21.000000 ],
+                [ rdfs:label "NTSC $6 - 7919.35" ;
+                    rdf:value 22.000000 ],
+                [ rdfs:label "NTSC $7 - 8363.42" ;
+                    rdf:value 23.000000 ],
+                [ rdfs:label "NTSC $8 - 9419.86" ;
+                    rdf:value 24.000000 ],
+                [ rdfs:label "NTSC $9 - 11186.10" ;
+                    rdf:value 25.000000 ],
+                [ rdfs:label "NTSC $A - 12604.00" ;
+                    rdf:value 26.000000 ],
+                [ rdfs:label "NTSC $B - 13982.60" ;
+                    rdf:value 27.000000 ],
+                [ rdfs:label "NTSC $C - 16884.60" ;
+                    rdf:value 28.000000 ],
+                [ rdfs:label "NTSC $D - 21306.80" ;
+                    rdf:value 29.000000 ],
+                [ rdfs:label "NTSC $E - 24858.00" ;
+                    rdf:value 30.000000 ],
+                [ rdfs:label "NTSC $F - 33143.90" ;
+                    rdf:value 31.000000 ],
+                [ rdfs:label "PAL $0 - 4177.40" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "PAL $1 - 4696.63" ;
+                    rdf:value 1.000000 ],
+                [ rdfs:label "PAL $2 - 5261.41" ;
+                    rdf:value 2.000000 ],
+                [ rdfs:label "PAL $3 - 5579.22" ;
+                    rdf:value 3.000000 ] ;
+            lv2:symbol "SPFR" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "Shiru" ;
+    mod:label "CrushDMC" ;
+    doap:license <http://spdx.org/licenses/WTFPL> ;
+    doap:maintainer [ foaf:homepage <https://github.com/linuxmao-org/shiru-plugins/crushdmc> ;
+            foaf:name "Shiru" ] ;
+    doap:name "CrushDMC" ;
+    rdfs:comment "Crushes the sound like the sample channel of the NES game console." .
+

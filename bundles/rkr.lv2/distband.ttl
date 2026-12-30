@@ -1,0 +1,408 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://rakarrack.sourceforge.net/effects.html#DistBand:preset:crunch> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#DistBand> ;
+    rdfs:seeAlso <distband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#DistBand:preset:distorsion_1> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#DistBand> ;
+    rdfs:seeAlso <distband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#DistBand:preset:distortion_2> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#DistBand> ;
+    rdfs:seeAlso <distband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#DistBand:preset:distortion_3> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#DistBand> ;
+    rdfs:seeAlso <distband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#DistBand:preset:distortion_4> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#DistBand> ;
+    rdfs:seeAlso <distband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#DistBand:preset:modulated> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#DistBand> ;
+    rdfs:seeAlso <distband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#DistBand:preset:saturation> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#DistBand> ;
+    rdfs:seeAlso <distband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#DistBand:preset:soft> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#DistBand> ;
+    rdfs:seeAlso <distband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#DistBand> a lv2:DistortionPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        <http://lv2plug.in/ns/ext/urid#map>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio In L" ;
+            lv2:symbol "INPUT_L" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 40 ;
+            lv2:index 9 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Level" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "LEVEL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 50 ;
+            lv2:index 13 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Low Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "LVOL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 14 ;
+            lv2:index 14 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Mid Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "MVOL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 35 ;
+            lv2:index 15 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "High Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "HVOL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 16 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Negate (Polarity Switch)" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "NEG" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 150 ;
+            lv2:index 17 ;
+            lv2:maximum 1000 ;
+            lv2:minimum 20 ;
+            lv2:name "Low/Mid Crossover" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "LMCR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 1200 ;
+            lv2:index 18 ;
+            lv2:maximum 12000 ;
+            lv2:minimum 800 ;
+            lv2:name "Mid/High Crossover" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "MHCR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 29 ;
+            lv2:minimum 0 ;
+            lv2:name "Low Band Type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Arctangent" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Asymmetric 1" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Power" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Sine" ;
+                    rdf:value 3 ],
+                [ rdfs:label "Quantize" ;
+                    rdf:value 4 ],
+                [ rdfs:label "Zigzag" ;
+                    rdf:value 5 ],
+                [ rdfs:label "Limiter" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Upper Limiter" ;
+                    rdf:value 7 ],
+                [ rdfs:label "Lower Limiter" ;
+                    rdf:value 8 ],
+                [ rdfs:label "Inverse Limiter" ;
+                    rdf:value 9 ],
+                [ rdfs:label "Clip" ;
+                    rdf:value 10 ],
+                [ rdfs:label "Asymmetric 2" ;
+                    rdf:value 11 ],
+                [ rdfs:label "Power 2" ;
+                    rdf:value 12 ],
+                [ rdfs:label "Sigmoid" ;
+                    rdf:value 13 ],
+                [ rdfs:label "Crunch" ;
+                    rdf:value 14 ],
+                [ rdfs:label "Hard Crunch" ;
+                    rdf:value 15 ],
+                [ rdfs:label "Dirty Octave Up" ;
+                    rdf:value 16 ],
+                [ rdfs:label "Modulated Square" ;
+                    rdf:value 17 ],
+                [ rdfs:label "Modulated Saw" ;
+                    rdf:value 18 ],
+                [ rdfs:label "Compression" ;
+                    rdf:value 19 ],
+                [ rdfs:label "Overdrive" ;
+                    rdf:value 20 ],
+                [ rdfs:label "Soft" ;
+                    rdf:value 21 ],
+                [ rdfs:label "Super Soft" ;
+                    rdf:value 22 ],
+                [ rdfs:label "Hard Compression" ;
+                    rdf:value 23 ],
+                [ rdfs:label "Limit, No Gain" ;
+                    rdf:value 24 ],
+                [ rdfs:label "JFET" ;
+                    rdf:value 25 ],
+                [ rdfs:label "Dyno JFET" ;
+                    rdf:value 26 ],
+                [ rdfs:label "Valve 1" ;
+                    rdf:value 27 ],
+                [ rdfs:label "Valve 2" ;
+                    rdf:value 28 ],
+                [ rdfs:label "Diode Clipper" ;
+                    rdf:value 29 ] ;
+            lv2:symbol "TYPEL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 19 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Stereo" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "STEREO" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio In R" ;
+            lv2:symbol "INPUT_R" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Out L" ;
+            lv2:symbol "OUTPUT_L" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Out R" ;
+            lv2:symbol "OUTPUT_R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 11 ;
+            lv2:maximum 29 ;
+            lv2:minimum 0 ;
+            lv2:name "Mid Band Type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Arctangent" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Asymmetric 1" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Power" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Sine" ;
+                    rdf:value 3 ],
+                [ rdfs:label "Quantize" ;
+                    rdf:value 4 ],
+                [ rdfs:label "Zigzag" ;
+                    rdf:value 5 ],
+                [ rdfs:label "Limiter" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Upper Limiter" ;
+                    rdf:value 7 ],
+                [ rdfs:label "Lower Limiter" ;
+                    rdf:value 8 ],
+                [ rdfs:label "Inverse Limiter" ;
+                    rdf:value 9 ],
+                [ rdfs:label "Clip" ;
+                    rdf:value 10 ],
+                [ rdfs:label "Asymmetric 2" ;
+                    rdf:value 11 ],
+                [ rdfs:label "Power 2" ;
+                    rdf:value 12 ],
+                [ rdfs:label "Sigmoid" ;
+                    rdf:value 13 ],
+                [ rdfs:label "Crunch" ;
+                    rdf:value 14 ],
+                [ rdfs:label "Hard Crunch" ;
+                    rdf:value 15 ],
+                [ rdfs:label "Dirty Octave Up" ;
+                    rdf:value 16 ],
+                [ rdfs:label "Modulated Square" ;
+                    rdf:value 17 ],
+                [ rdfs:label "Modulated Saw" ;
+                    rdf:value 18 ],
+                [ rdfs:label "Compression" ;
+                    rdf:value 19 ],
+                [ rdfs:label "Overdrive" ;
+                    rdf:value 20 ],
+                [ rdfs:label "Soft" ;
+                    rdf:value 21 ],
+                [ rdfs:label "Super Soft" ;
+                    rdf:value 22 ],
+                [ rdfs:label "Hard Compression" ;
+                    rdf:value 23 ],
+                [ rdfs:label "Limit, No Gain" ;
+                    rdf:value 24 ],
+                [ rdfs:label "JFET" ;
+                    rdf:value 25 ],
+                [ rdfs:label "Dyno JFET" ;
+                    rdf:value 26 ],
+                [ rdfs:label "Valve 1" ;
+                    rdf:value 27 ],
+                [ rdfs:label "Valve 2" ;
+                    rdf:value 28 ],
+                [ rdfs:label "Diode Clipper" ;
+                    rdf:value 29 ] ;
+            lv2:symbol "TYPEM" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "BYPASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 84 ;
+            lv2:index 5 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Wet/Dry" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "WETDRY" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 6 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "Panning" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "PAN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 12 ;
+            lv2:maximum 29 ;
+            lv2:minimum 0 ;
+            lv2:name "High Band Type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Dyno JFET" ;
+                    rdf:value 26 ],
+                [ rdfs:label "Valve 1" ;
+                    rdf:value 27 ],
+                [ rdfs:label "Valve 2" ;
+                    rdf:value 28 ],
+                [ rdfs:label "Diode Clipper" ;
+                    rdf:value 29 ],
+                [ rdfs:label "Arctangent" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Asymmetric 1" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Power" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Sine" ;
+                    rdf:value 3 ],
+                [ rdfs:label "Quantize" ;
+                    rdf:value 4 ],
+                [ rdfs:label "Zigzag" ;
+                    rdf:value 5 ],
+                [ rdfs:label "Limiter" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Upper Limiter" ;
+                    rdf:value 7 ],
+                [ rdfs:label "Lower Limiter" ;
+                    rdf:value 8 ],
+                [ rdfs:label "Inverse Limiter" ;
+                    rdf:value 9 ],
+                [ rdfs:label "Clip" ;
+                    rdf:value 10 ],
+                [ rdfs:label "Asymmetric 2" ;
+                    rdf:value 11 ],
+                [ rdfs:label "Power 2" ;
+                    rdf:value 12 ],
+                [ rdfs:label "Sigmoid" ;
+                    rdf:value 13 ],
+                [ rdfs:label "Crunch" ;
+                    rdf:value 14 ],
+                [ rdfs:label "Hard Crunch" ;
+                    rdf:value 15 ],
+                [ rdfs:label "Dirty Octave Up" ;
+                    rdf:value 16 ],
+                [ rdfs:label "Modulated Square" ;
+                    rdf:value 17 ],
+                [ rdfs:label "Modulated Saw" ;
+                    rdf:value 18 ],
+                [ rdfs:label "Compression" ;
+                    rdf:value 19 ],
+                [ rdfs:label "Overdrive" ;
+                    rdf:value 20 ],
+                [ rdfs:label "Soft" ;
+                    rdf:value 21 ],
+                [ rdfs:label "Super Soft" ;
+                    rdf:value 22 ],
+                [ rdfs:label "Hard Compression" ;
+                    rdf:value 23 ],
+                [ rdfs:label "Limit, No Gain" ;
+                    rdf:value 24 ],
+                [ rdfs:label "JFET" ;
+                    rdf:value 25 ] ;
+            lv2:symbol "TYPEH" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 87 ;
+            lv2:index 7 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Left/Right Crossover" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "LRCr" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 56 ;
+            lv2:index 8 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Drive" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "DRIVE" ] ;
+    lv2:project <http://rakarrack.sourceforge.net/effects.html> ;
+    mod:brand "Rakarrack" ;
+    mod:label "rkr DistBand" ;
+    doap:description "Multi-Band Distortion" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "rkr DistBand" ;
+    rdfs:comment "A multi-band distortion allowing different character distortion of different frequencies. It is a waveshaping distortion with a different waveshaper selectable for each band." .
+

@@ -1,0 +1,260 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix bufsz: <http://lv2plug.in/ns/ext/buf-size#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix ns1: <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix patch: <http://lv2plug.in/ns/ext/patch#> .
+@prefix pprop: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rata: <urn:brummer:ratatouille#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix work: <http://lv2plug.in/ns/ext/worker#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<rata:me> a foaf:Person ;
+    foaf:name "brummer" .
+
+<urn:brummer:ratatouille> a lv2:Plugin,
+        lv2:SimulatorPlugin ;
+    patch:writable rata:Neural_Model,
+        rata:Neural_Model1,
+        rata:irfile,
+        rata:irfile1 ;
+    lv2:extensionData state:interface,
+        work:interface ;
+    lv2:microVersion 5 ;
+    lv2:minorVersion 9 ;
+    lv2:optionalFeature opts:options,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In0" ;
+            lv2:symbol "in0" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 9 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Normalize A" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "NormalizeA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 10 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Normalize B" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "NormalizeB" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 11 ;
+            lv2:maximum 20.000000 ;
+            lv2:minimum -20.000000 ;
+            lv2:name "input1" ;
+            lv2:symbol "Knob5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 12 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Normalize Slot A" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "NormalizeSlotA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 13 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Normalize Slot B" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "NormalizeSlotB" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 14 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "enable" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "ENABLE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 15 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "erase Slot A" ;
+            lv2:portProperty pprop:trigger ;
+            lv2:symbol "eraseSlotA" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 16 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "erase Slot B" ;
+            lv2:portProperty pprop:trigger ;
+            lv2:symbol "eraseSlotB" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 17 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "erase Ir" ;
+            lv2:portProperty pprop:trigger ;
+            lv2:symbol "eraseIr" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 18 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "erase Ir1" ;
+            lv2:portProperty pprop:trigger ;
+            lv2:symbol "eraseIr1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Out0" ;
+            lv2:symbol "out0" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            units:unit units:frame ;
+            lv2:index 19 ;
+            lv2:maximum 192000 ;
+            lv2:minimum 0 ;
+            lv2:name "Latency" ;
+            lv2:portProperty lv2:integer,
+                lv2:reportsLatency ;
+            lv2:symbol "latency" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 20 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Buffered" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "buffered" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 21 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Phase Correction" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "phase" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 2 ;
+            lv2:maximum 20.000000 ;
+            lv2:minimum -20.000000 ;
+            lv2:name "input" ;
+            lv2:symbol "Knob0" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 3 ;
+            lv2:maximum 20.000000 ;
+            lv2:minimum -20.000000 ;
+            lv2:name "output" ;
+            lv2:symbol "Knob1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 4 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "blend" ;
+            lv2:symbol "Knob2" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports patch:Message ;
+            ns1:minimumSize 8192 ;
+            lv2:designation lv2:control ;
+            lv2:index 5 ;
+            lv2:name "CONTROL" ;
+            lv2:symbol "CONTROL" ],
+        [ a atom:AtomPort,
+                lv2:OutputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports patch:Message ;
+            ns1:minimumSize 8192 ;
+            lv2:designation lv2:control ;
+            lv2:index 6 ;
+            lv2:name "NOTIFY" ;
+            lv2:symbol "NOTIFY" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 7 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "mix" ;
+            lv2:symbol "Knob3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 8 ;
+            lv2:maximum 4096.000000 ;
+            lv2:minimum -4096.000000 ;
+            lv2:name "Delay" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "Knob4" ] ;
+    lv2:project <urn:brummer:ratatouille> ;
+    lv2:requiredFeature bufsz:boundedBlockLength,
+        urid:map,
+        work:schedule ;
+    mod:brand "brummer" ;
+    mod:label "Ratatouille" ;
+    doap:license <http://spdx.org/licenses/BSD-3-Clause> ;
+    doap:maintainer <rata:me> ;
+    doap:name "Ratatouille" ;
+    rdfs:comment """
+A Neural Model loader and mixer. Supports *.nam, *.aidax and *.json based model files.
+Ratatouille allow to load up to two model files and mix there output to archive the wanted sound.
+The input could be controlled separate for each model.
+It provide a delta delay control to overcome possible phasing issues between the models in use. 
+Additional it allow to load up to two Impulse Response files and mix them as well.
+Ratatouille using parallel processing to process the second slot, that reduce the CPU load.
+It provide a additional buffered Mode which introduce a one frame latency 
+and moves the complete processing into a background thread, that reduce the CPU load even more. 
+""" .
+
+rata:Neural_Model a lv2:Parameter ;
+    rdfs:label "Neural Model A" ;
+    mod:fileTypes "nammodel,aidadspmodel,nam,aidiax,json" ;
+    rdfs:range atom:Path .
+
+rata:Neural_Model1 a lv2:Parameter ;
+    rdfs:label "Neural Model B" ;
+    mod:fileTypes "nammodel,aidadspmodel,nam,aidiax,json" ;
+    rdfs:range atom:Path .
+
+rata:irfile a lv2:Parameter ;
+    rdfs:label "IR File" ;
+    mod:fileTypes "cabsim,ir,wav,audio" ;
+    rdfs:range atom:Path .
+
+rata:irfile1 a lv2:Parameter ;
+    rdfs:label "IR File 1" ;
+    mod:fileTypes "cabsim,ir,wav,audio" ;
+    rdfs:range atom:Path .
+

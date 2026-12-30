@@ -1,0 +1,77 @@
+diff -ruN a/libs/juce-current/source/modules/juce_audio_plugin_client/LV2/juce_LV2_Wrapper.cpp b/libs/juce-current/source/modules/juce_audio_plugin_client/LV2/juce_LV2_Wrapper.cpp
+--- a/libs/juce-current/source/modules/juce_audio_plugin_client/LV2/juce_LV2_Wrapper.cpp	2026-12-30 08:28:36.788641915 -0800
++++ b/libs/juce-current/source/modules/juce_audio_plugin_client/LV2/juce_LV2_Wrapper.cpp	2026-12-30 08:28:36.789304425 -0800
+@@ -145,6 +145,8 @@
+     ~SharedMessageThread()
+     {
+         MessageManager::getInstance()->stopDispatchLoop();
++        // run() deletes the MessageManager, so it must not go on until the call above is over
++        quitPosted.signal();
+         waitForThreadToExit (5000);
+     }
+ 
+@@ -160,10 +162,12 @@
+         initialised = true;
+ 
+         MessageManager::getInstance()->runDispatchLoop();
++        quitPosted.wait (5000);
+     }
+ 
+ private:
+     volatile bool initialised;
++    WaitableEvent quitPosted;
+ };
+ #endif
+ 
+diff -ruN a/libs/juce-legacy/source/modules/juce_audio_plugin_client/LV2/juce_LV2_Wrapper.cpp b/libs/juce-legacy/source/modules/juce_audio_plugin_client/LV2/juce_LV2_Wrapper.cpp
+--- a/libs/juce-legacy/source/modules/juce_audio_plugin_client/LV2/juce_LV2_Wrapper.cpp	2026-12-30 08:28:36.786532223 -0800
++++ b/libs/juce-legacy/source/modules/juce_audio_plugin_client/LV2/juce_LV2_Wrapper.cpp	2026-12-30 08:28:36.787467147 -0800
+@@ -148,6 +148,8 @@
+     ~SharedMessageThread()
+     {
+         MessageManager::getInstance()->stopDispatchLoop();
++        // run() deletes the MessageManager, so it must not go on until the call above is over
++        quitPosted.signal();
+         waitForThreadToExit (5000);
+     }
+ 
+@@ -159,10 +161,12 @@
+         initialised = true;
+ 
+         MessageManager::getInstance()->runDispatchLoop();
++        quitPosted.wait (5000);
+     }
+ 
+ private:
+     volatile bool initialised;
++    WaitableEvent quitPosted;
+ };
+ #endif
+ 
+diff -ruN a/libs/juce-legacy/source/modules/juce_core/threads/juce_Thread.cpp b/libs/juce-legacy/source/modules/juce_core/threads/juce_Thread.cpp
+--- a/libs/juce-legacy/source/modules/juce_core/threads/juce_Thread.cpp	2026-12-30 08:28:36.787812328 -0800
++++ b/libs/juce-legacy/source/modules/juce_core/threads/juce_Thread.cpp	2026-12-30 08:28:36.788240582 -0800
+@@ -102,9 +102,11 @@
+     }
+ 
+     currentThreadHolder->value.releaseCurrentThreadStorage();
++    // another thread may delete this object as soon as the handle is closed
++    const bool shouldDeleteThis = deleteOnThreadEnd;
+     closeThreadHandle();
+ 
+-    if (deleteOnThreadEnd)
++    if (shouldDeleteThis)
+         delete this;
+ }
+ 
+diff -ruN a/meson.build b/meson.build
+--- a/meson.build	2026-12-30 08:28:36.790252836 -0800
++++ b/meson.build	2026-12-30 08:28:36.790538747 -0800
+@@ -224,6 +224,7 @@
+ else
+     link_flags += [
+         '-Wl,--no-undefined',
++        '-Wl,-z,nodelete', # a finished JUCE thread may still be returning through this code
+     ]
+     link_flags_release += [
+         '-Wl,-O1',

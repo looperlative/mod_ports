@@ -1,0 +1,256 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://rakarrack.sourceforge.net/effects.html#Infinity:preset:basic> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Infinity> ;
+    rdfs:seeAlso <inf_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Infinity:preset:corkscrew> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Infinity> ;
+    rdfs:seeAlso <inf_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Infinity:preset:detune> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Infinity> ;
+    rdfs:seeAlso <inf_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Infinity:preset:dizzy_sailor> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Infinity> ;
+    rdfs:seeAlso <inf_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Infinity:preset:doppler> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Infinity> ;
+    rdfs:seeAlso <inf_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Infinity:preset:falling_comb> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Infinity> ;
+    rdfs:seeAlso <inf_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Infinity:preset:freeqeevox> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Infinity> ;
+    rdfs:seeAlso <inf_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Infinity:preset:laser> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Infinity> ;
+    rdfs:seeAlso <inf_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Infinity:preset:rising_comb> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Infinity> ;
+    rdfs:seeAlso <inf_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Infinity:preset:stereo_phaser> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#Infinity> ;
+    rdfs:seeAlso <inf_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#Infinity> a lv2:ModulatorPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio In L" ;
+            lv2:symbol "INPUT_L" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default -64 ;
+            lv2:index 9 ;
+            lv2:maximum 64 ;
+            lv2:minimum -64 ;
+            lv2:name "Band 4 Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "B4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 64 ;
+            lv2:index 10 ;
+            lv2:maximum 64 ;
+            lv2:minimum -64 ;
+            lv2:name "Band 5 Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "B5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default -64 ;
+            lv2:index 11 ;
+            lv2:maximum 64 ;
+            lv2:minimum -64 ;
+            lv2:name "Band 6 Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "B6" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 64 ;
+            lv2:index 12 ;
+            lv2:maximum 64 ;
+            lv2:minimum -64 ;
+            lv2:name "Band 7 Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "B7" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default -64 ;
+            lv2:index 13 ;
+            lv2:maximum 64 ;
+            lv2:minimum -64 ;
+            lv2:name "Band 8 Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "B8" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 14 ;
+            lv2:maximum 1000 ;
+            lv2:minimum -1000 ;
+            lv2:name "Resonance" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "RES" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 15 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Sweep Start" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "START" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 16 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Sweep End" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "END" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:bpm ;
+            lv2:default 14 ;
+            lv2:index 17 ;
+            lv2:maximum 600 ;
+            lv2:minimum 1 ;
+            lv2:name "Tempo" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "TEMPO" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 18 ;
+            lv2:maximum 64 ;
+            lv2:minimum -64 ;
+            lv2:name "Sweep L/R Delay" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "STDF" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio In R" ;
+            lv2:symbol "INPUT_R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 19 ;
+            lv2:maximum 16 ;
+            lv2:minimum -16 ;
+            lv2:name "Sweep Tempo Subdivision" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "SUBD" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 20 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "AutoPan Amount" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "AUTOPAN" ;
+            rdfs:comment "If stages is larger than 8 then this controls a doppler effect." ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 21 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Reverse Left Channel Sweep" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "REV" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 4 ;
+            lv2:index 22 ;
+            lv2:maximum 12 ;
+            lv2:minimum 1 ;
+            lv2:name "Stages" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "STAGE" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Out L" ;
+            lv2:symbol "OUTPUT_L" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Out R" ;
+            lv2:symbol "OUTPUT_R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "BYPASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 64 ;
+            lv2:index 5 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Wet/Dry" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "WETDRY" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 64 ;
+            lv2:index 6 ;
+            lv2:maximum 64 ;
+            lv2:minimum -64 ;
+            lv2:name "Band 1 Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "B1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default -64 ;
+            lv2:index 7 ;
+            lv2:maximum 64 ;
+            lv2:minimum -64 ;
+            lv2:name "Band 2 Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "B2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 64 ;
+            lv2:index 8 ;
+            lv2:maximum 64 ;
+            lv2:minimum -64 ;
+            lv2:name "Band 3 Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "B3" ] ;
+    lv2:project <http://rakarrack.sourceforge.net/effects.html> ;
+    mod:brand "Rakarrack" ;
+    mod:label "rkr Infinity" ;
+    doap:description "Infinite Ascending/Descending Phaser" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "rkr Infinity" ;
+    rdfs:comment "This is the audio equivalent of a barber pole effect, with 8 filter bands continuously sweeping up or down. This has enough flexibility to create effects anywhere from subtle to insane." .
+

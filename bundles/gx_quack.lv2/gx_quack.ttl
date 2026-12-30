@@ -1,0 +1,136 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_quack_#_quack_> a lv2:FilterPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 34 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 0 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5.0 ;
+            lv2:index 7 ;
+            lv2:maximum 20.0 ;
+            lv2:minimum -6.0 ;
+            lv2:name "PEAK" ;
+            lv2:symbol "PEAK" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:index 8 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "RANGE" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Low" ;
+                    rdf:value 0 ],
+                [ rdfs:label "High" ;
+                    rdf:value 1 ] ;
+            lv2:symbol "RANGE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 9 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "TONE" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Off" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Low" ;
+                    rdf:value 1 ],
+                [ rdfs:label "High" ;
+                    rdf:value 2 ] ;
+            lv2:symbol "TONE" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 2 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "BYPASS" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "BYPASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:index 3 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "DEPTH" ;
+            lv2:symbol "DEPTH" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 4 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "DRIVE" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Off" ;
+                    rdf:value 0 ],
+                [ rdfs:label "On" ;
+                    rdf:value 1 ] ;
+            lv2:symbol "DRIVE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 5 ;
+            lv2:maximum 6.0 ;
+            lv2:minimum -12.0 ;
+            lv2:name "GAIN" ;
+            lv2:symbol "GAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 2.0 ;
+            lv2:index 6 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "MODE" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Low" ;
+                    rdf:value 0 ],
+                [ rdfs:label "High" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Orig" ;
+                    rdf:value 2 ] ;
+            lv2:symbol "MODE" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_quack_> ;
+    mod:brand "Guitarix" ;
+    mod:label "GxQuack" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "GxQuack" ;
+    rdfs:comment """
+Envelope controlled wah pedal with some extra features
+""" .
+
+<http://guitarix.sourceforge.net/plugins/gx_quack_> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gx_quack_" .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:mbox <mailto:guitarix-developer@lists.sourceforge.net> ;
+    foaf:name "Guitarix team" .
+

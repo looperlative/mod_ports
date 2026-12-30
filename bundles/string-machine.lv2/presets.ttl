@@ -1,0 +1,1276 @@
+@prefix lv2:   <http://lv2plug.in/ns/lv2core#> .
+@prefix pset:  <http://lv2plug.in/ns/ext/presets#> .
+
+<http://jpcima.sdf1.org/lv2/string-machine#preset001>
+    lv2:port [
+        lv2:symbol "osc_detune" ;
+        pset:value 0.001600 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_upper" ;
+        pset:value 8.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_lower" ;
+        pset:value 8.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_depth" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_frequency" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_upper" ;
+        pset:value 5.200000 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_upper" ;
+        pset:value 12.200000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_lower" ;
+        pset:value 16.400000 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_lower" ;
+        pset:value -0.400000 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_cutoff_eq" ;
+        pset:value 24.799999 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_boost_eq" ;
+        pset:value 6.000000 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_upper" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_lower" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_attack" ;
+        pset:value 0.193900 ;
+    ] ,
+    [
+        lv2:symbol "env_hold" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_decay" ;
+        pset:value 10.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_sustain" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_release" ;
+        pset:value 3.000000 ;
+    ] ,
+    [
+        lv2:symbol "cho_enabled" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth" ;
+        pset:value 100.000000 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate1" ;
+        pset:value 5.834600 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth1" ;
+        pset:value 30.709999 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate2" ;
+        pset:value 0.583500 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth2" ;
+        pset:value 90.550003 ;
+    ] ,
+    [
+        lv2:symbol "cho_model" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "master_gain" ;
+        pset:value 3.000000 ;
+    ] .
+
+<http://jpcima.sdf1.org/lv2/string-machine#preset002>
+    lv2:port [
+        lv2:symbol "osc_detune" ;
+        pset:value 0.027129 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_upper" ;
+        pset:value 13.751900 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_lower" ;
+        pset:value 3.550330 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_depth" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_frequency" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_upper" ;
+        pset:value 111.941002 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_upper" ;
+        pset:value 113.697998 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_lower" ;
+        pset:value 3.230060 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_lower" ;
+        pset:value 82.139801 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_cutoff_eq" ;
+        pset:value 52.353298 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_boost_eq" ;
+        pset:value -5.268260 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_upper" ;
+        pset:value -2.033020 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_lower" ;
+        pset:value -3.028450 ;
+    ] ,
+    [
+        lv2:symbol "env_attack" ;
+        pset:value 4.115990 ;
+    ] ,
+    [
+        lv2:symbol "env_hold" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_decay" ;
+        pset:value 7.773350 ;
+    ] ,
+    [
+        lv2:symbol "env_sustain" ;
+        pset:value -29.139200 ;
+    ] ,
+    [
+        lv2:symbol "env_release" ;
+        pset:value 2.758550 ;
+    ] ,
+    [
+        lv2:symbol "cho_enabled" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth" ;
+        pset:value 78.077797 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate1" ;
+        pset:value 6.670490 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth1" ;
+        pset:value 13.952700 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate2" ;
+        pset:value 0.740738 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth2" ;
+        pset:value 61.865002 ;
+    ] ,
+    [
+        lv2:symbol "cho_model" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "master_gain" ;
+        pset:value 12.600000 ;
+    ] .
+
+<http://jpcima.sdf1.org/lv2/string-machine#preset003>
+    lv2:port [
+        lv2:symbol "osc_detune" ;
+        pset:value 0.043244 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_upper" ;
+        pset:value 4.417530 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_lower" ;
+        pset:value 13.443800 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_depth" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_frequency" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_upper" ;
+        pset:value 92.953796 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_upper" ;
+        pset:value 35.042301 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_lower" ;
+        pset:value 67.681702 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_lower" ;
+        pset:value 69.532303 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_cutoff_eq" ;
+        pset:value 4.708630 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_boost_eq" ;
+        pset:value 5.136640 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_upper" ;
+        pset:value -6.126670 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_lower" ;
+        pset:value -6.568070 ;
+    ] ,
+    [
+        lv2:symbol "env_attack" ;
+        pset:value 0.030132 ;
+    ] ,
+    [
+        lv2:symbol "env_hold" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_decay" ;
+        pset:value 2.951330 ;
+    ] ,
+    [
+        lv2:symbol "env_sustain" ;
+        pset:value -31.476900 ;
+    ] ,
+    [
+        lv2:symbol "env_release" ;
+        pset:value 1.425960 ;
+    ] ,
+    [
+        lv2:symbol "cho_enabled" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth" ;
+        pset:value 47.817101 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate1" ;
+        pset:value 4.960170 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth1" ;
+        pset:value 37.365101 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate2" ;
+        pset:value 0.565295 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth2" ;
+        pset:value 36.290798 ;
+    ] ,
+    [
+        lv2:symbol "cho_model" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "master_gain" ;
+        pset:value 9.400000 ;
+    ] .
+
+<http://jpcima.sdf1.org/lv2/string-machine#preset004>
+    lv2:port [
+        lv2:symbol "osc_detune" ;
+        pset:value 0.061616 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_upper" ;
+        pset:value 6.338300 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_lower" ;
+        pset:value 0.259514 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_depth" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_frequency" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_upper" ;
+        pset:value 116.375999 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_upper" ;
+        pset:value 87.940002 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_lower" ;
+        pset:value 22.876699 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_lower" ;
+        pset:value 51.090599 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_cutoff_eq" ;
+        pset:value 115.210999 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_boost_eq" ;
+        pset:value 11.893600 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_upper" ;
+        pset:value -2.143300 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_lower" ;
+        pset:value -17.412300 ;
+    ] ,
+    [
+        lv2:symbol "env_attack" ;
+        pset:value 3.619870 ;
+    ] ,
+    [
+        lv2:symbol "env_hold" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_decay" ;
+        pset:value 7.896940 ;
+    ] ,
+    [
+        lv2:symbol "env_sustain" ;
+        pset:value -27.755301 ;
+    ] ,
+    [
+        lv2:symbol "env_release" ;
+        pset:value 6.130510 ;
+    ] ,
+    [
+        lv2:symbol "cho_enabled" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth" ;
+        pset:value 87.191299 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate1" ;
+        pset:value 5.747420 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth1" ;
+        pset:value 86.862297 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate2" ;
+        pset:value 0.310636 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth2" ;
+        pset:value 80.779800 ;
+    ] ,
+    [
+        lv2:symbol "cho_model" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "master_gain" ;
+        pset:value 4.600000 ;
+    ] .
+
+<http://jpcima.sdf1.org/lv2/string-machine#preset005>
+    lv2:port [
+        lv2:symbol "osc_detune" ;
+        pset:value 0.042498 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_upper" ;
+        pset:value 16.680201 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_lower" ;
+        pset:value 15.141700 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_depth" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_frequency" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_upper" ;
+        pset:value 74.672997 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_upper" ;
+        pset:value 22.302299 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_lower" ;
+        pset:value 13.043900 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_lower" ;
+        pset:value 18.159300 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_cutoff_eq" ;
+        pset:value 16.108000 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_boost_eq" ;
+        pset:value 6.970050 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_upper" ;
+        pset:value -12.131900 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_lower" ;
+        pset:value -4.881590 ;
+    ] ,
+    [
+        lv2:symbol "env_attack" ;
+        pset:value 1.052700 ;
+    ] ,
+    [
+        lv2:symbol "env_hold" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_decay" ;
+        pset:value 5.903790 ;
+    ] ,
+    [
+        lv2:symbol "env_sustain" ;
+        pset:value -1.617220 ;
+    ] ,
+    [
+        lv2:symbol "env_release" ;
+        pset:value 2.134180 ;
+    ] ,
+    [
+        lv2:symbol "cho_enabled" ;
+        pset:value 0 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth" ;
+        pset:value 15.588400 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate1" ;
+        pset:value 3.132590 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth1" ;
+        pset:value 83.843498 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate2" ;
+        pset:value 0.587004 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth2" ;
+        pset:value 81.379303 ;
+    ] ,
+    [
+        lv2:symbol "cho_model" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "master_gain" ;
+        pset:value 11.000000 ;
+    ] .
+
+<http://jpcima.sdf1.org/lv2/string-machine#preset006>
+    lv2:port [
+        lv2:symbol "osc_detune" ;
+        pset:value 0.015428 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_upper" ;
+        pset:value 0.469910 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_lower" ;
+        pset:value 18.814699 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_depth" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_frequency" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_upper" ;
+        pset:value -12.824000 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_upper" ;
+        pset:value 61.583199 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_lower" ;
+        pset:value -17.186199 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_lower" ;
+        pset:value 106.693001 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_cutoff_eq" ;
+        pset:value 89.783501 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_boost_eq" ;
+        pset:value -2.160400 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_upper" ;
+        pset:value -0.042468 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_lower" ;
+        pset:value -1.470320 ;
+    ] ,
+    [
+        lv2:symbol "env_attack" ;
+        pset:value 9.855900 ;
+    ] ,
+    [
+        lv2:symbol "env_hold" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_decay" ;
+        pset:value 1.745050 ;
+    ] ,
+    [
+        lv2:symbol "env_sustain" ;
+        pset:value -16.969601 ;
+    ] ,
+    [
+        lv2:symbol "env_release" ;
+        pset:value 5.553650 ;
+    ] ,
+    [
+        lv2:symbol "cho_enabled" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth" ;
+        pset:value 53.683701 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate1" ;
+        pset:value 3.643120 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth1" ;
+        pset:value 52.547199 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate2" ;
+        pset:value 0.671323 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth2" ;
+        pset:value 68.761497 ;
+    ] ,
+    [
+        lv2:symbol "cho_model" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "master_gain" ;
+        pset:value 12.600000 ;
+    ] .
+
+<http://jpcima.sdf1.org/lv2/string-machine#preset007>
+    lv2:port [
+        lv2:symbol "osc_detune" ;
+        pset:value 0.028021 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_upper" ;
+        pset:value 9.607650 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_lower" ;
+        pset:value 16.005100 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_depth" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_frequency" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_upper" ;
+        pset:value 50.868599 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_upper" ;
+        pset:value 66.392899 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_lower" ;
+        pset:value 91.836098 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_lower" ;
+        pset:value 86.784698 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_cutoff_eq" ;
+        pset:value 72.863197 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_boost_eq" ;
+        pset:value -16.532801 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_upper" ;
+        pset:value -15.381100 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_lower" ;
+        pset:value -2.654770 ;
+    ] ,
+    [
+        lv2:symbol "env_attack" ;
+        pset:value 0.748022 ;
+    ] ,
+    [
+        lv2:symbol "env_hold" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_decay" ;
+        pset:value 4.693390 ;
+    ] ,
+    [
+        lv2:symbol "env_sustain" ;
+        pset:value -29.766500 ;
+    ] ,
+    [
+        lv2:symbol "env_release" ;
+        pset:value 4.258520 ;
+    ] ,
+    [
+        lv2:symbol "cho_enabled" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth" ;
+        pset:value 66.962402 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate1" ;
+        pset:value 6.418500 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth1" ;
+        pset:value 35.734600 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate2" ;
+        pset:value 0.346988 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth2" ;
+        pset:value 35.740501 ;
+    ] ,
+    [
+        lv2:symbol "cho_model" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "master_gain" ;
+        pset:value 12.600000 ;
+    ] .
+
+<http://jpcima.sdf1.org/lv2/string-machine#preset008>
+    lv2:port [
+        lv2:symbol "osc_detune" ;
+        pset:value 0.015421 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_upper" ;
+        pset:value 10.124400 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_lower" ;
+        pset:value 4.642850 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_depth" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_frequency" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_upper" ;
+        pset:value 31.348801 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_upper" ;
+        pset:value 93.655602 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_lower" ;
+        pset:value 103.735001 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_lower" ;
+        pset:value 35.569199 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_cutoff_eq" ;
+        pset:value 104.339996 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_boost_eq" ;
+        pset:value 16.077900 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_upper" ;
+        pset:value -9.120690 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_lower" ;
+        pset:value -0.399578 ;
+    ] ,
+    [
+        lv2:symbol "env_attack" ;
+        pset:value 2.514340 ;
+    ] ,
+    [
+        lv2:symbol "env_hold" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_decay" ;
+        pset:value 8.863070 ;
+    ] ,
+    [
+        lv2:symbol "env_sustain" ;
+        pset:value -17.196800 ;
+    ] ,
+    [
+        lv2:symbol "env_release" ;
+        pset:value 1.585150 ;
+    ] ,
+    [
+        lv2:symbol "cho_enabled" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth" ;
+        pset:value 94.923599 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate1" ;
+        pset:value 3.057500 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth1" ;
+        pset:value 84.185204 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate2" ;
+        pset:value 0.389675 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth2" ;
+        pset:value 90.070297 ;
+    ] ,
+    [
+        lv2:symbol "cho_model" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "master_gain" ;
+        pset:value 4.600000 ;
+    ] .
+
+<http://jpcima.sdf1.org/lv2/string-machine#preset009>
+    lv2:port [
+        lv2:symbol "osc_detune" ;
+        pset:value 0.025778 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_upper" ;
+        pset:value 6.603480 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_lower" ;
+        pset:value 9.939930 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_depth" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_frequency" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_upper" ;
+        pset:value 40.520599 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_upper" ;
+        pset:value 72.934196 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_lower" ;
+        pset:value -16.914700 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_lower" ;
+        pset:value 33.332199 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_cutoff_eq" ;
+        pset:value 9.397520 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_boost_eq" ;
+        pset:value -7.853270 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_upper" ;
+        pset:value -12.375700 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_lower" ;
+        pset:value -15.463700 ;
+    ] ,
+    [
+        lv2:symbol "env_attack" ;
+        pset:value 1.411660 ;
+    ] ,
+    [
+        lv2:symbol "env_hold" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_decay" ;
+        pset:value 7.472600 ;
+    ] ,
+    [
+        lv2:symbol "env_sustain" ;
+        pset:value -20.249500 ;
+    ] ,
+    [
+        lv2:symbol "env_release" ;
+        pset:value 8.633200 ;
+    ] ,
+    [
+        lv2:symbol "cho_enabled" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth" ;
+        pset:value 55.331600 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate1" ;
+        pset:value 3.856230 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth1" ;
+        pset:value 92.100601 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate2" ;
+        pset:value 0.369750 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth2" ;
+        pset:value 93.904602 ;
+    ] ,
+    [
+        lv2:symbol "cho_model" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "master_gain" ;
+        pset:value 17.400000 ;
+    ] .
+
+<http://jpcima.sdf1.org/lv2/string-machine#preset010>
+    lv2:port [
+        lv2:symbol "osc_detune" ;
+        pset:value 0.041039 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_upper" ;
+        pset:value 1.782130 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_lower" ;
+        pset:value 3.749010 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_depth" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_frequency" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_upper" ;
+        pset:value 76.500198 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_upper" ;
+        pset:value 112.431000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_lower" ;
+        pset:value 84.163101 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_lower" ;
+        pset:value -7.156110 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_cutoff_eq" ;
+        pset:value 20.835100 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_boost_eq" ;
+        pset:value 3.226210 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_upper" ;
+        pset:value -16.107700 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_lower" ;
+        pset:value -6.126070 ;
+    ] ,
+    [
+        lv2:symbol "env_attack" ;
+        pset:value 1.521950 ;
+    ] ,
+    [
+        lv2:symbol "env_hold" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_decay" ;
+        pset:value 1.508980 ;
+    ] ,
+    [
+        lv2:symbol "env_sustain" ;
+        pset:value -13.988500 ;
+    ] ,
+    [
+        lv2:symbol "env_release" ;
+        pset:value 9.927960 ;
+    ] ,
+    [
+        lv2:symbol "cho_enabled" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth" ;
+        pset:value 32.977798 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate1" ;
+        pset:value 3.613220 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth1" ;
+        pset:value 23.506399 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate2" ;
+        pset:value 0.857304 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth2" ;
+        pset:value 17.059099 ;
+    ] ,
+    [
+        lv2:symbol "cho_model" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "master_gain" ;
+        pset:value 11.800000 ;
+    ] .
+
+<http://jpcima.sdf1.org/lv2/string-machine#preset011>
+    lv2:port [
+        lv2:symbol "osc_detune" ;
+        pset:value 0.011156 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_upper" ;
+        pset:value 1.333260 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_lower" ;
+        pset:value 14.318500 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_depth" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_frequency" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_upper" ;
+        pset:value 8.265410 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_upper" ;
+        pset:value 99.357101 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_lower" ;
+        pset:value 4.534880 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_lower" ;
+        pset:value 14.566800 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_cutoff_eq" ;
+        pset:value 94.055496 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_boost_eq" ;
+        pset:value 14.924500 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_upper" ;
+        pset:value -1.453580 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_lower" ;
+        pset:value -9.598720 ;
+    ] ,
+    [
+        lv2:symbol "env_attack" ;
+        pset:value 5.995290 ;
+    ] ,
+    [
+        lv2:symbol "env_hold" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_decay" ;
+        pset:value 6.723670 ;
+    ] ,
+    [
+        lv2:symbol "env_sustain" ;
+        pset:value -32.201000 ;
+    ] ,
+    [
+        lv2:symbol "env_release" ;
+        pset:value 8.461780 ;
+    ] ,
+    [
+        lv2:symbol "cho_enabled" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth" ;
+        pset:value 27.105801 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate1" ;
+        pset:value 5.494830 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth1" ;
+        pset:value 1.232500 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate2" ;
+        pset:value 0.460241 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth2" ;
+        pset:value 41.121799 ;
+    ] ,
+    [
+        lv2:symbol "cho_model" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "master_gain" ;
+        pset:value 4.600000 ;
+    ] .
+
+<http://jpcima.sdf1.org/lv2/string-machine#preset012>
+    lv2:port [
+        lv2:symbol "osc_detune" ;
+        pset:value 0.050069 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_upper" ;
+        pset:value 19.217699 ;
+    ] ,
+    [
+        lv2:symbol "osc_hp_cutoff_lower" ;
+        pset:value 4.409960 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_depth" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "osc_pwm_frequency" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_upper" ;
+        pset:value 105.867996 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_upper" ;
+        pset:value 117.830002 ;
+    ] ,
+    [
+        lv2:symbol "flt_lp_cutoff_lower" ;
+        pset:value -0.604630 ;
+    ] ,
+    [
+        lv2:symbol "flt_hp_cutoff_lower" ;
+        pset:value 54.132401 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_cutoff_eq" ;
+        pset:value 11.490700 ;
+    ] ,
+    [
+        lv2:symbol "flt_hs_boost_eq" ;
+        pset:value 7.113010 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_upper" ;
+        pset:value -7.439810 ;
+    ] ,
+    [
+        lv2:symbol "mix_gain_lower" ;
+        pset:value -7.781140 ;
+    ] ,
+    [
+        lv2:symbol "env_attack" ;
+        pset:value 0.158582 ;
+    ] ,
+    [
+        lv2:symbol "env_hold" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "env_decay" ;
+        pset:value 6.742130 ;
+    ] ,
+    [
+        lv2:symbol "env_sustain" ;
+        pset:value -31.624001 ;
+    ] ,
+    [
+        lv2:symbol "env_release" ;
+        pset:value 6.370220 ;
+    ] ,
+    [
+        lv2:symbol "cho_enabled" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth" ;
+        pset:value 10.000000 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate1" ;
+        pset:value 9.000000 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth1" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "cho_rate2" ;
+        pset:value 0.359709 ;
+    ] ,
+    [
+        lv2:symbol "cho_depth2" ;
+        pset:value 7.791700 ;
+    ] ,
+    [
+        lv2:symbol "cho_model" ;
+        pset:value 1 ;
+    ] ,
+    [
+        lv2:symbol "master_gain" ;
+        pset:value 12.600000 ;
+    ] .
+
+

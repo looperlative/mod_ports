@@ -1,0 +1,73 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix guiext: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_rangem_#_rangem_> a lv2:DistortionPlugin,
+        lv2:Plugin ;
+    guiext:ui <http://guitarix.sourceforge.net/plugins/gx_rangem_gui#_rangem_> ;
+    lv2:microVersion 3 ;
+    lv2:minorVersion 28 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 0 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 2 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "BOOST" ;
+            lv2:symbol "BOOST" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1e+02 ;
+            lv2:index 3 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "WET_DRY" ;
+            lv2:shortName "MIX" ;
+            lv2:symbol "WET_DRY" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_rangem_> ;
+    mod:brand "Guitarix" ;
+    mod:label "GxRangemaster" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "GxRangemaster" ;
+    rdfs:comment """
+The RangeMaster is modeled after the The Dallas RangeMaster Treble Booster© (*).
+
+The Dallas RangeMaster Treble Booster© (*) was an effect unit made for guitarists in the 1960’s. It was originally made for two things: to increase the signal strength of the guitar going into the amplifier, and to boost the higher notes.
+
+With the original pedal only having one knob to set the amount of boost, this pedal also has a mix knob to set the dry/wet mix.
+
+Features:
+Modeled by Guitarix
+(*) “Other product names modeled in this software are trademarks of their respective companies that do not endorse and are not associated or affiliated with MOD.
+The Dallas RangeMaster Treble Booster©  is a trademark or trade name of another manufacturer and was used merely to identify the product whose sound was reviewed in the creation of this product. All other trademarks are the property of their respective holders.”
+""" .
+
+<http://guitarix.sourceforge.net/plugins/gx_rangem_> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gx_rangem_" .
+
+<http://guitarix.sourceforge.net/plugins/gx_rangem_gui#_rangem_> a guiext:GtkUI ;
+    guiext:binary <gx_rangem_gui.so> .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:homepage <http://www.guitarix.org/> ;
+    foaf:mbox <mailto:guitarix-developer@lists.sourceforge.net> ;
+    foaf:name "Guitarix" .
+

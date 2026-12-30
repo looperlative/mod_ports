@@ -1,0 +1,297 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix guiext: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay_> a lv2:DelayPlugin,
+        lv2:Plugin ;
+    guiext:ui <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#gui> ;
+    lv2:microVersion 5 ;
+    lv2:minorVersion 28 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band1> ;
+            lv2:default 3e+01 ;
+            lv2:index 0 ;
+            lv2:maximum 3.6e+02 ;
+            lv2:minimum 24.0 ;
+            lv2:name "DELAY1" ;
+            lv2:symbol "DELAY1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band5> ;
+            lv2:default 5e+01 ;
+            lv2:index 9 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 1.0 ;
+            lv2:name "FEEDBACK5" ;
+            lv2:symbol "FEEDBACK5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band1> ;
+            lv2:default -1e+01 ;
+            lv2:index 10 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum -4e+01 ;
+            lv2:name "GAIN1" ;
+            lv2:symbol "GAIN1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band2> ;
+            lv2:default -5.0 ;
+            lv2:index 11 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum -4e+01 ;
+            lv2:name "GAIN2" ;
+            lv2:symbol "GAIN2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band3> ;
+            lv2:default -2.0 ;
+            lv2:index 12 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum -4e+01 ;
+            lv2:name "GAIN3" ;
+            lv2:symbol "GAIN3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band4> ;
+            lv2:default 0.0 ;
+            lv2:index 13 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum -4e+01 ;
+            lv2:name "GAIN4" ;
+            lv2:symbol "GAIN4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band5> ;
+            lv2:default -1e+01 ;
+            lv2:index 14 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum -4e+01 ;
+            lv2:name "GAIN5" ;
+            lv2:symbol "GAIN5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_crossover> ;
+            lv2:default 8e+01 ;
+            lv2:index 15 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "LOW SHELF" ;
+            lv2:portProperty pprops:logarithmic ;
+            lv2:symbol "CROSSOVER_B1_B2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_crossover> ;
+            lv2:default 2.1e+02 ;
+            lv2:index 16 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "CROSSOVER_B2_B3" ;
+            lv2:portProperty pprops:logarithmic ;
+            lv2:symbol "CROSSOVER_B2_B3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_crossover> ;
+            lv2:default 1.7e+03 ;
+            lv2:index 17 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "CROSSOVER_B3_B4" ;
+            lv2:portProperty pprops:logarithmic ;
+            lv2:symbol "CROSSOVER_B3_B4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_crossover> ;
+            lv2:default 5e+03 ;
+            lv2:index 18 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "CROSSOVER_B4_B5" ;
+            lv2:portProperty pprops:logarithmic ;
+            lv2:symbol "CROSSOVER_B4_B5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band2> ;
+            lv2:default 6e+01 ;
+            lv2:index 1 ;
+            lv2:maximum 3.6e+02 ;
+            lv2:minimum 24.0 ;
+            lv2:name "DELAY2" ;
+            lv2:symbol "DELAY2" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 19 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V1" ;
+            lv2:symbol "V1" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 20 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V2" ;
+            lv2:symbol "V2" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 21 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V3" ;
+            lv2:symbol "V3" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 22 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V4" ;
+            lv2:symbol "V4" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 23 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V5" ;
+            lv2:symbol "V5" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 24 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 25 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band3> ;
+            lv2:default 9e+01 ;
+            lv2:index 2 ;
+            lv2:maximum 3.6e+02 ;
+            lv2:minimum 24.0 ;
+            lv2:name "DELAY3" ;
+            lv2:symbol "DELAY3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band4> ;
+            lv2:default 1.2e+02 ;
+            lv2:index 3 ;
+            lv2:maximum 3.6e+02 ;
+            lv2:minimum 24.0 ;
+            lv2:name "DELAY4" ;
+            lv2:symbol "DELAY4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band5> ;
+            lv2:default 1.5e+02 ;
+            lv2:index 4 ;
+            lv2:maximum 3.6e+02 ;
+            lv2:minimum 24.0 ;
+            lv2:name "DELAY5" ;
+            lv2:symbol "DELAY5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band1> ;
+            lv2:default 5e+01 ;
+            lv2:index 5 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 1.0 ;
+            lv2:name "FEEDBACK1" ;
+            lv2:symbol "FEEDBACK1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band2> ;
+            lv2:default 5e+01 ;
+            lv2:index 6 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 1.0 ;
+            lv2:name "FEEDBACK2" ;
+            lv2:symbol "FEEDBACK2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band3> ;
+            lv2:default 5e+01 ;
+            lv2:index 7 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 1.0 ;
+            lv2:name "FEEDBACK3" ;
+            lv2:symbol "FEEDBACK3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band4> ;
+            lv2:default 5e+01 ;
+            lv2:index 8 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 1.0 ;
+            lv2:name "FEEDBACK4" ;
+            lv2:symbol "FEEDBACK4" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_mbdelay_> ;
+    mod:brand "Guitarix" ;
+    mod:label "GxMultiBandDelay" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "GxMultiBandDelay" ;
+    rdfs:comment """
+A delay that makes it possible to delay every frequency band individually, with crossovers
+
+*Unofficial documentation
+
+""" .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbdelay_> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gx_mbdelay_" .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbdelay_#gui> a guiext:GtkUI ;
+    guiext:binary <gx_mbdelay_gui.so> .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:homepage <http://guitarix.sourceforge.net> ;
+    foaf:mbox <mailto:brummer@web.de> ;
+    foaf:name "Guitarix" .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band1> a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "Band 1" ;
+    lv2:symbol "band1" .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band2> a pg:InputGroup ;
+    lv2:index 2 ;
+    lv2:name "Band 2" ;
+    lv2:symbol "band2" .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band3> a pg:InputGroup ;
+    lv2:index 3 ;
+    lv2:name "Band 3" ;
+    lv2:symbol "band3" .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band4> a pg:InputGroup ;
+    lv2:index 4 ;
+    lv2:name "Band 4" ;
+    lv2:symbol "band4" .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_band5> a pg:InputGroup ;
+    lv2:index 5 ;
+    lv2:name "Band 5" ;
+    lv2:symbol "band5" .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbdelay_#_mbdelay__group_crossover> a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Crossover" ;
+    lv2:symbol "crossover" .
+

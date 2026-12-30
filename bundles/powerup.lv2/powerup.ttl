@@ -1,0 +1,81 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ui: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://ssj71.github.io/infamousPlugins/plugs.html#powerup> a lv2:ModulatorPlugin,
+        lv2:Plugin ;
+    ui:ui <http://ssj71.github.io/infamousPlugins/plugs.html#powerup_ui> ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:index 5 ;
+            lv2:maximum 2000000 ;
+            lv2:minimum 0 ;
+            lv2:name "Latency" ;
+            lv2:portProperty pprops:notOnGUI,
+                lv2:integer,
+                lv2:reportsLatency ;
+            lv2:symbol "LATENCY" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio In" ;
+            lv2:symbol "INPUT" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Out" ;
+            lv2:symbol "OUTPUT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 2 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Fire it Up!" ;
+            lv2:portProperty lv2:enabled,
+                lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "FIRE_IT_UP" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:s ;
+            lv2:default 0.50 ;
+            lv2:index 3 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.01 ;
+            lv2:name "Startup Time" ;
+            lv2:symbol "TIME" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 4 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum -10.0 ;
+            lv2:name "Startup Curve" ;
+            lv2:scalePoint [ rdfs:label "Concave" ;
+                    rdf:value -10.0 ],
+                [ rdfs:label "Linear" ;
+                    rdf:value 0.0 ],
+                [ rdfs:label "Convex" ;
+                    rdf:value 10.0 ] ;
+            lv2:symbol "CURVE" ] ;
+    mod:brand "Spencer Jackson" ;
+    mod:label "The infamous power up" ;
+    doap:description "A tape start effect" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-or-later> ;
+    doap:maintainer [ foaf:homepage <http://ssj71.github.io/infamousPlugins> ;
+            foaf:mbox <mailto:ssjackson71@gmail.com> ;
+            foaf:name "Spencer Jackson" ] ;
+    doap:name "the infamous power up" ;
+    rdfs:comment "This effect outputs silence until triggered then slowly starts playing back the input audio, speeding up until playback is full speed. It adds a large amount of latency to accomplish this, so may not be useful live." .
+

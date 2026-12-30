@@ -1,0 +1,412 @@
+diff --git a/lv2/rkrlv2.C b/lv2/rkrlv2.C
+index 80d72b6..e7c990e 100644
+--- a/lv2/rkrlv2.C
++++ b/lv2/rkrlv2.C
+@@ -16,6 +16,7 @@
+ #include<string.h>
+ #include<unistd.h>
+ #include<samplerate.h>
++#include<samplerate.h>
+ #include"rkrlv2.h"
+ 
+ #include"EQ.h"
+@@ -525,8 +526,8 @@ LV2_Handle init_distlv2(const LV2_Descriptor *descriptor,double sample_freq, con
+ 
+     getFeatures(plug,host_features);
+ 
+-    plug->dist = new Distorsion(0,0, sample_freq, plug->period_max, /*oversampling*/2,
+-                                /*up interpolation method*/4, /*down interpolation method*/2);
++    plug->dist = new Distorsion(0,0, sample_freq, plug->period_max, /*oversampling*/1,
++                                /*up interpolation method*/SRC_LINEAR, /*down interpolation method*/SRC_LINEAR);
+ 
+     return plug;
+ }
+@@ -1627,8 +1628,8 @@ LV2_Handle init_derelv2(const LV2_Descriptor *descriptor,double sample_freq, con
+ 
+     getFeatures(plug,host_features);
+ 
+-    plug->dere = new NewDist(0,0, sample_freq, plug->period_max, /*oversampling*/2,
+-                             /*up interpolation method*/4, /*down interpolation method*/2);
++    plug->dere = new NewDist(0,0, sample_freq, plug->period_max, /*oversampling*/1,
++                             /*up interpolation method*/SRC_LINEAR, /*down interpolation method*/SRC_LINEAR);
+ 
+     return plug;
+ }
+@@ -1936,8 +1937,8 @@ LV2_Handle init_mbdistlv2(const LV2_Descriptor *descriptor,double sample_freq, c
+ 
+     getFeatures(plug,host_features);
+ 
+-    plug->mbdist = new MBDist(0,0, sample_freq, plug->period_max, /*oversampling*/2,
+-                              /*up interpolation method*/4, /*down interpolation method*/2);
++    plug->mbdist = new MBDist(0,0, sample_freq, plug->period_max, /*oversampling*/1,
++                              /*up interpolation method*/SRC_LINEAR, /*down interpolation method*/SRC_LINEAR);
+ 
+     return plug;
+ }
+@@ -2928,8 +2929,8 @@ LV2_Handle init_stomplv2(const LV2_Descriptor *descriptor,double sample_freq, co
+ 
+     getFeatures(plug,host_features);
+ 
+-    plug->stomp = new StompBox(0,0, sample_freq, plug->period_max, /*oversampling*/2,
+-                               /*up interpolation method*/SRC_LINEAR, /*down interpolation method*/SRC_SINC_FASTEST);
++    plug->stomp = new StompBox(0,0, sample_freq, plug->period_max, /*oversampling*/1,
++                               /*up interpolation method*/SRC_LINEAR, /*down interpolation method*/SRC_LINEAR);
+ 
+     return plug;
+ }
+diff --git a/lv2/ttl/harm.ttl b/lv2/ttl/harm.ttl
+index 2211871..f8341cd 100644
+--- a/lv2/ttl/harm.ttl
++++ b/lv2/ttl/harm.ttl
+@@ -1,3 +1,6 @@
++@prefix patch: <http://lv2plug.in/ns/ext/patch#> .
++@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
++@prefix midi: <http://lv2plug.in/ns/ext/midi#> .
+ @prefix doap:  <http://usefulinc.com/ns/doap#> .
+ @prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+ @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@@ -58,7 +61,7 @@
+                 lv2:symbol "MIDI_IN" ;
+                 lv2:name "MIDI In" ;
+                 atom:bufferType atom:Sequence ;
+-                atom:supports lv2midi:MidiEvent ;
++                atom:supports midi:MidiEvent ;
+         ] ;
+         lv2:port [
+                 a lv2:OutputPort, atom:AtomPort ;
+diff --git a/lv2/ttl/shelfboost.ttl b/lv2/ttl/shelfboost.ttl
+index 57f95a0..638a152 100644
+--- a/lv2/ttl/shelfboost.ttl
++++ b/lv2/ttl/shelfboost.ttl
+@@ -66,7 +66,7 @@
+                 lv2:index 5 ;
+                 lv2:symbol "GAIN" ;
+                 lv2:name "Gain" ;
+-                lv2:default 0 ;
++                lv2:default 32 ;
+                 lv2:minimum 0 ;
+                 lv2:maximum 127 ;
+                 lv2:portProperty lv2:integer ;
+diff --git a/lv2/ttl/stomp.ttl b/lv2/ttl/stomp.ttl
+index 8f40750..84cb1ac 100644
+--- a/lv2/ttl/stomp.ttl
++++ b/lv2/ttl/stomp.ttl
+@@ -67,7 +67,7 @@
+                 lv2:index 5 ;
+                 lv2:symbol "LEVEL" ;
+                 lv2:name "Level" ;
+-                lv2:default 0 ;
++                lv2:default 64 ;
+                 lv2:minimum 0 ;
+                 lv2:maximum 127 ;
+                 lv2:portProperty lv2:integer ;
+diff --git a/lv2/ttl/stompfuzz.ttl b/lv2/ttl/stompfuzz.ttl
+index b5b0b5b..8b916a0 100644
+--- a/lv2/ttl/stompfuzz.ttl
++++ b/lv2/ttl/stompfuzz.ttl
+@@ -77,7 +77,7 @@
+                 lv2:index 6 ;
+                 lv2:symbol "HI" ;
+                 lv2:name "Tone" ;
+-                lv2:default 0 ;
++                lv2:default 64 ;
+                 lv2:minimum -64 ;
+                 lv2:maximum 64 ;
+                 lv2:portProperty lv2:integer ;
+diff --git a/lv2/ttl/vocoder.ttl b/lv2/ttl/vocoder.ttl
+index b4cd7d9..89311b1 100644
+--- a/lv2/ttl/vocoder.ttl
++++ b/lv2/ttl/vocoder.ttl
+@@ -103,16 +103,16 @@
+                 lv2:index 9 ;
+                 lv2:symbol "LEVEL" ;
+                 lv2:name "Level" ;
+-                lv2:default 0 ;
++                lv2:default 40 ;
+                 lv2:minimum 0 ;
+-                lv2:maximum 11 ;
++                lv2:maximum 127 ;
+                 lv2:portProperty lv2:integer ;
+         ], [
+                 a lv2:InputPort, lv2:ControlPort ;
+                 lv2:index 10 ;
+                 lv2:symbol "INGAIN" ;
+                 lv2:name "Input Gain" ;
+-                lv2:default 10 ;
++                lv2:default 70 ;
+                 lv2:minimum 0 ;
+                 lv2:maximum 127 ;
+                 lv2:portProperty lv2:integer ;
+diff --git a/src/Dual_Flange.C b/src/Dual_Flange.C
+index 35653d3..2330359 100644
+--- a/src/Dual_Flange.C
++++ b/src/Dual_Flange.C
+@@ -358,9 +358,9 @@ Dflange::out (float * smpsl, float * smpsr, uint32_t period)
+ 
+ 
+             if (--kl < 0)   //Cycle delay buffer in reverse so delay time can be indexed directly with addition
+-                kl =  maxx_delay;
++                kl =  maxx_delay - 1;
+             if (--kr < 0)
+-                kr =  maxx_delay;
++                kr =  maxx_delay - 1;
+ 
+ 
+ 
+diff --git a/src/RecognizeNote.C b/src/RecognizeNote.C
+index bae7715..d466c9d 100644
+--- a/src/RecognizeNote.C
++++ b/src/RecognizeNote.C
+@@ -86,7 +86,7 @@ Recognize::schmittInit (int size, double SAMPLE_RATE)
+ {
+     blockSize = SAMPLE_RATE / size;
+     schmittBuffer =
+-    (signed short int *) malloc (blockSize * sizeof (signed short int));
++    (signed short int *) malloc ((blockSize + 2) * sizeof (signed short int));
+     schmittPointer = schmittBuffer;
+ };
+ 
+diff --git a/src/Reverbtron.C b/src/Reverbtron.C
+index 28a8616..35559c2 100644
+--- a/src/Reverbtron.C
++++ b/src/Reverbtron.C
+@@ -215,6 +215,9 @@ Reverbtron::out (float * smpsl, float * smpsr, uint32_t period)
+         hoffset--;
+         if (hoffset<0) hoffset = hrtf_size;
+ 
++        //diffusion can push the loop gain above 1: keep it from running away
++        if (!(feedback < 4.0f)) feedback = 4.0f;
++        if (feedback < -4.0f) feedback = -4.0f;
+         lxn[doffset] += feedback;
+ 
+         xindex = offset + roomsize;
+@@ -495,6 +498,12 @@ void Reverbtron::convert_time()
+         Llength = i;
+     }
+ 
++    //stretch can push reflections past the end of the delay buffer
++    for(i=0; i<Llength; i++) {
++        if(time[i] < 0) time[i] = 0;
++        if(time[i] >= maxx_size) time[i] = maxx_size - 1;
++    }
++
+ //generate an approximated randomized hrtf for diffusing reflections:
+     int tmptime = 0;
+     int hrtf_tmp = Pdiff;
+@@ -503,7 +512,7 @@ void Reverbtron::convert_time()
+     for (i =0; i<hrtf_tmp; i++) {
+         tmptime = (int) (RND * hrtf_size);
+         rndtime[i] = tmptime;  //randomly jumble the head of the transfer function
+-        rnddata[i] = 3.0f*(0.5f - RND)*data[tmptime];
++        rnddata[i] = 3.0f*(0.5f - RND)*data[tmptime % (Llength > 0 ? Llength : 1)];
+     }
+ 
+     if(Pfade > 0) {
+@@ -519,7 +528,7 @@ void Reverbtron::convert_time()
+ 
+ //guess at room size
+     roomsize = time[0] + (time[1] - time[0])/2;  //to help stagger left/right reflection times
+-    if(roomsize>imax) roomsize = imax;
++    if(roomsize>imax-1) roomsize = imax-1;
+     setfb(Pfb);
+ 
+ 
+diff --git a/src/Ring.C b/src/Ring.C
+index 5f3256c..f1008b2 100644
+--- a/src/Ring.C
++++ b/src/Ring.C
+@@ -152,7 +152,7 @@ Ring::out (float * smpsl, float * smpsr, uint32_t period)
+             efxoutr[i] *= tmpfactor;
+         }
+         offset += Pfreq;
+-        if (offset > SAMPLE_RATE) offset -=SAMPLE_RATE;
++        if (offset >= SAMPLE_RATE) offset -=SAMPLE_RATE;
+     }
+ 
+ 
+diff --git a/src/Sequence.C b/src/Sequence.C
+index c167b79..01b2780 100644
+--- a/src/Sequence.C
++++ b/src/Sequence.C
+@@ -36,7 +36,7 @@ Sequence::Sequence (float * efxoutl_, float * efxoutr_, long int Quality, int DS
+     adjust(DS, sample_rate);
+ 
+     //temp value till period actually known
+-    nPERIOD = intermediate_bufsize*nRATIO;
++    nPERIOD = lrintf((float)intermediate_bufsize*nRATIO) + 1;	//out() rounds, so must this
+ 
+     templ = (float *) malloc (sizeof (float) * intermediate_bufsize);
+     tempr = (float *) malloc (sizeof (float) * intermediate_bufsize);
+@@ -161,6 +161,10 @@ Sequence::out (float * smpsl, float * smpsr, uint32_t period)
+ 
+     float ltarget,rtarget;
+ 
++    //the filter modes work on the output buffers, so they must start as the input
++    if (efxoutl != smpsl) memcpy(efxoutl, smpsl, sizeof(float)*period);
++    if (efxoutr != smpsr) memcpy(efxoutr, smpsr, sizeof(float)*period);
++
+     if (avflag) {
+         ldelay->set_averaging(avtime);
+         rdelay->set_averaging(avtime);
+diff --git a/src/Shifter.C b/src/Shifter.C
+index 97401df..04e80a8 100644
+--- a/src/Shifter.C
++++ b/src/Shifter.C
+@@ -40,7 +40,7 @@ Shifter::Shifter (float *efxoutl_, float *efxoutr_, long int Quality, int DS, in
+     adjust(DS,sample_rate);
+ 
+     //temp value till period actually known
+-    nPERIOD = intermediate_bufsize*nRATIO;
++    nPERIOD = lrintf((float)intermediate_bufsize*nRATIO) + 1;	//out() rounds, so must this
+ 
+     templ = (float *) malloc (sizeof (float) * intermediate_bufsize);
+     tempr = (float *) malloc (sizeof (float) * intermediate_bufsize);
+diff --git a/src/Sustainer.C b/src/Sustainer.C
+index 98fd5cc..8b96ee6 100644
+--- a/src/Sustainer.C
++++ b/src/Sustainer.C
+@@ -47,6 +47,8 @@ Sustainer::Sustainer (float * efxoutl_, float * efxoutr_, double sample_rate)
+ 
+     timer = 0;
+     hold = (int) (sample_rate*0.0125);  //12.5ms
++    changepar (0, Pvolume);
++    changepar (1, Psustain);
+     cleanup ();
+ };
+ 
+diff --git a/src/Valve.C b/src/Valve.C
+index 62191f5..afa3f46 100644
+--- a/src/Valve.C
++++ b/src/Valve.C
+@@ -184,7 +184,7 @@ Valve::out (float * smpsl, float * smpsr, uint32_t period)
+ 
+     if (q == 0.0f) {
+         for (i =0; i<period; i++) {
+-            if (efxoutl[i] == q) fx = fdist;
++            if (fabsf(efxoutl[i] - q) < 1e-5f) fx = fdist * 1.442695f;
+             else fx =efxoutl[i] / (1.0f - powf(2.0f,-dist * efxoutl[i] ));
+             otml = atk * otml + fx - itml;
+             itml = fx;
+@@ -192,7 +192,7 @@ Valve::out (float * smpsl, float * smpsr, uint32_t period)
+         }
+     } else {
+         for (i = 0; i < period; i++) {
+-            if (efxoutl[i] == q) fx = fdist + qcoef;
++            if (fabsf(efxoutl[i] - q) < 1e-5f) fx = fdist * 1.442695f + qcoef;
+             else fx =(efxoutl[i] - q) / (1.0f - powf(2.0f,-dist * (efxoutl[i] - q))) + qcoef;
+             otml = atk * otml + fx - itml;
+             itml = fx;
+@@ -206,7 +206,7 @@ Valve::out (float * smpsl, float * smpsr, uint32_t period)
+ 
+         if (q == 0.0f) {
+             for (i =0; i<period; i++) {
+-                if (efxoutr[i] == q) fx = fdist;
++                if (fabsf(efxoutr[i] - q) < 1e-5f) fx = fdist * 1.442695f;
+                 else fx = efxoutr[i] / (1.0f - powf(2.0f,-dist * efxoutr[i] ));
+                 otmr = atk * otmr + fx - itmr;
+                 itmr = fx;
+@@ -215,7 +215,7 @@ Valve::out (float * smpsl, float * smpsr, uint32_t period)
+             }
+         } else {
+             for (i = 0; i < period; i++) {
+-                if (efxoutr[i] == q) fx = fdist + qcoef;
++                if (fabsf(efxoutr[i] - q) < 1e-5f) fx = fdist * 1.442695f + qcoef;
+                 else fx = (efxoutr[i] - q) / (1.0f - powf(2.0f,-dist * (efxoutr[i] - q))) + qcoef;
+                 otmr = atk * otmr + fx - itmr;
+                 itmr = fx;
+diff --git a/src/Vocoder.C b/src/Vocoder.C
+index 20ba0cd..c7a8231 100644
+--- a/src/Vocoder.C
++++ b/src/Vocoder.C
+@@ -45,7 +45,7 @@ Vocoder::Vocoder (float * efxoutl_, float * efxoutr_, float *auxresampled_,int b
+     Plrcross = 100;
+ 
+     //temp value till period actually known
+-    nPERIOD = intermediate_bufsize*nRATIO;
++    nPERIOD = lrintf((float)intermediate_bufsize*nRATIO) + 1;	//out() rounds, so must this
+ 
+     filterbank = (fbank *) malloc(sizeof(fbank) * VOC_BANDS);
+     tmpl = (float *) malloc (sizeof (float) * nPERIOD);
+@@ -106,7 +106,6 @@ Vocoder::Vocoder (float * efxoutl_, float * efxoutr_, float *auxresampled_,int b
+ 
+ Vocoder::~Vocoder ()
+ {
+-    free(filterbank);
+     free(tmpl);
+     free(tmpr);
+     free(tsmpsl);
+@@ -121,6 +120,7 @@ Vocoder::~Vocoder ()
+     	delete filterbank[i].r;
+     	delete filterbank[i].aux;
+     }
++    free(filterbank);
+     delete vlp;
+     delete vhp;
+ };
+diff --git a/src/delayline.C b/src/delayline.C
+index ef224ec..da4c9d0 100644
+--- a/src/delayline.C
++++ b/src/delayline.C
+@@ -160,7 +160,7 @@ delayline::delay_simple(float smps, float time_, int tap_, int touch,
+         bufptr = (dlytime + zero_index);	//this points to the sample we want to get
+         if (bufptr >= maxdelaysmps)
+             bufptr -= maxdelaysmps;
+-        if (++rvptr > maxdelaysmps)
++        if (++rvptr >= maxdelaysmps)
+             rvptr = 0;
+ 
+         if (bufptr > zero_index) {
+@@ -194,7 +194,7 @@ delayline::delay_simple(float smps, float time_, int tap_, int touch,
+         tmpptr = bufptr + oldnewdiff;
+         if (tmpptr >= maxdelaysmps)
+             tmpptr -= maxdelaysmps;
+-        else if (tmpptr <= 0)
++        else if (tmpptr < 0)
+             tmpptr += maxdelaysmps;
+         return (xfade[tap] * ringbuffer[bufptr] + (1.0f - xfade[tap]) * ringbuffer[tmpptr]);	//fade nicely to new tap
+     } else
+@@ -243,7 +243,7 @@ delayline::delay(float smps, float time_, int tap_, int touch,
+         bufptr = (dlytime + zero_index);	//this points to the sample we want to get
+         if (bufptr >= maxdelaysmps)
+             bufptr -= maxdelaysmps;
+-        if (++rvptr > maxdelaysmps)
++        if (++rvptr >= maxdelaysmps)
+             rvptr = 0;
+ 
+         if (bufptr > zero_index) {
+diff --git a/src/smbPitchShift.C b/src/smbPitchShift.C
+index b842261..a7598ff 100644
+--- a/src/smbPitchShift.C
++++ b/src/smbPitchShift.C
+@@ -193,7 +193,7 @@ PitchShifter::smbPitchShift (float pitchShift, long numSampsToProcess,
+             memset (gSynFreq, 0, fftFrameSize * sizeof (float));
+             for (k = 0; k <= fftFrameSize2; k++) {
+                 index = long (k * pitchShift);
+-                if (index <= fftFrameSize2) {
++                if (index >= 0 && index <= fftFrameSize2) {
+                     gSynMagn[index] += gAnaMagn[k];
+                     gSynFreq[index] = gAnaFreq[k] * pitchShift;
+                 }
+diff --git a/src/zeroalloc.h b/src/zeroalloc.h
+new file mode 100644
+index 0000000..8368f40
+--- /dev/null
++++ b/src/zeroalloc.h
+@@ -0,0 +1,17 @@
++/* Many effects read members and buffers before setting them. Hand out zeroed
++ * memory to everything in this plugin. Force-included into every source file. */
++#pragma once
++#include <cstdlib>
++#include <cstdio>
++#include <cstring>
++#include <cmath>
++#include <new>
++static inline void *rkr_zalloc (size_t n) { return calloc (1, n ? n : 1); }
++#define malloc(n) rkr_zalloc (n)
++#define RKR_LOCAL __attribute__((weak, visibility("hidden")))
++RKR_LOCAL void *operator new (size_t n) { void *p = calloc (1, n ? n : 1); if (!p) abort (); return p; }
++RKR_LOCAL void *operator new[] (size_t n) { void *p = calloc (1, n ? n : 1); if (!p) abort (); return p; }
++RKR_LOCAL void operator delete (void *p) noexcept { free (p); }
++RKR_LOCAL void operator delete[] (void *p) noexcept { free (p); }
++RKR_LOCAL void operator delete (void *p, size_t) noexcept { free (p); }
++RKR_LOCAL void operator delete[] (void *p, size_t) noexcept { free (p); }

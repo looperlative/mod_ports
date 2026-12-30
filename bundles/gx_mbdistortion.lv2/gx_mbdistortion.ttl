@@ -1,0 +1,210 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix guiext: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbdistortion_#_mbdistortion_> a lv2:DistortionPlugin,
+        lv2:Plugin ;
+    guiext:ui <http://guitarix.sourceforge.net/plugins/gx_mbdistortion_#gui> ;
+    lv2:microVersion 3 ;
+    lv2:minorVersion 28 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 0 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "DRIVE1" ;
+            lv2:symbol "DRIVE1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.2 ;
+            lv2:index 9 ;
+            lv2:maximum 0.5 ;
+            lv2:minimum 0.0 ;
+            lv2:name "OFFSET4" ;
+            lv2:symbol "OFFSET4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.17 ;
+            lv2:index 10 ;
+            lv2:maximum 0.5 ;
+            lv2:minimum 0.0 ;
+            lv2:name "OFFSET5" ;
+            lv2:symbol "OFFSET5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 8e+01 ;
+            lv2:index 11 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "LOW SHELF" ;
+            lv2:symbol "CROSSOVER_B1_B2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 2.1e+02 ;
+            lv2:index 12 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "CROSSOVER_B2_B3" ;
+            lv2:symbol "CROSSOVER_B2_B3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.7e+03 ;
+            lv2:index 13 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "CROSSOVER_B3_B4" ;
+            lv2:symbol "CROSSOVER_B3_B4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5e+03 ;
+            lv2:index 14 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "CROSSOVER_B4_B5" ;
+            lv2:symbol "CROSSOVER_B4_B5" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 15 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V1" ;
+            lv2:symbol "V1" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 16 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V2" ;
+            lv2:symbol "V2" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 17 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V3" ;
+            lv2:symbol "V3" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 18 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V4" ;
+            lv2:symbol "V4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.25 ;
+            lv2:index 1 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "DRIVE2" ;
+            lv2:symbol "DRIVE2" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 19 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V5" ;
+            lv2:symbol "V5" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 20 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 21 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.65 ;
+            lv2:index 2 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "DRIVE3" ;
+            lv2:symbol "DRIVE3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.25 ;
+            lv2:index 3 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "DRIVE4" ;
+            lv2:symbol "DRIVE4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 4 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "DRIVE5" ;
+            lv2:symbol "DRIVE5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 5 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -4e+01 ;
+            lv2:name "GAIN" ;
+            lv2:symbol "GAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.17 ;
+            lv2:index 6 ;
+            lv2:maximum 0.5 ;
+            lv2:minimum 0.0 ;
+            lv2:name "OFFSET1" ;
+            lv2:symbol "OFFSET1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.2 ;
+            lv2:index 7 ;
+            lv2:maximum 0.5 ;
+            lv2:minimum 0.0 ;
+            lv2:name "OFFSET2" ;
+            lv2:symbol "OFFSET2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.2 ;
+            lv2:index 8 ;
+            lv2:maximum 0.5 ;
+            lv2:minimum 0.0 ;
+            lv2:name "OFFSET3" ;
+            lv2:symbol "OFFSET3" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_mbdistortion_> ;
+    mod:brand "Guitarix" ;
+    mod:label "GxMultiBandDisto" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "GxMultiBandDistortion" ;
+    rdfs:comment """
+A distortion that makes it possible to distort every frequency band individually, with crossovers
+
+*Unofficial documentation
+
+""" .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbdistortion_> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gx_mbdistortion_" .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbdistortion_#gui> a guiext:GtkUI ;
+    guiext:binary <gx_mbdistortion_gui.so> ;
+    guiext:requiredFeature guiext:makeResident .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:mbox <mailto:brummer@web.de> ;
+    foaf:name "Guitarix" .
+

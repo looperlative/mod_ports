@@ -1,0 +1,267 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsz: <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix time1: <http://lv2plug.in/ns/ext/time#> .
+@prefix unit: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:hvcc:Arcade> a lv2:DistortionPlugin,
+        lv2:Plugin,
+        doap:Project ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    lv2:extensionData opts:interface ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_rate> ;
+            lv2:default 0 ;
+            lv2:index 9 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "serial / parallel" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "serial_paralel" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_stutter> ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "stutter" ;
+            lv2:portProperty lv2:toggled,
+                mod:preferMomentaryOnByDefault ;
+            lv2:symbol "stutter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_stutter> ;
+            lv2:default 2 ;
+            lv2:index 11 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "stutter mode" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "tempo" ;
+                    rdf:value 2 ],
+                [ rdfs:label "attack" ;
+                    rdf:value 1 ],
+                [ rdfs:label "manual" ;
+                    rdf:value 0 ] ;
+            lv2:symbol "stutter_mode" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_stutter> ;
+            lv2:default 1 ;
+            lv2:index 12 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "stutter mute in" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "stutter_mute_in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_stutter> ;
+            lv2:default 2 ;
+            lv2:index 13 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "stutter order" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "after input" ;
+                    rdf:value 2 ],
+                [ rdfs:label "after pitch" ;
+                    rdf:value 1 ],
+                [ rdfs:label "after crusher" ;
+                    rdf:value 0 ] ;
+            lv2:symbol "stutter_order" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_stutter> ;
+            lv2:default 4 ;
+            lv2:index 14 ;
+            lv2:maximum 8 ;
+            lv2:minimum 0 ;
+            lv2:name "stutter repeats" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "off" ;
+                    rdf:value 0 ],
+                [ rdfs:label "1" ;
+                    rdf:value 1 ],
+                [ rdfs:label "2" ;
+                    rdf:value 2 ],
+                [ rdfs:label "3" ;
+                    rdf:value 3 ],
+                [ rdfs:label "4" ;
+                    rdf:value 4 ],
+                [ rdfs:label "6" ;
+                    rdf:value 5 ],
+                [ rdfs:label "8" ;
+                    rdf:value 6 ],
+                [ rdfs:label "16" ;
+                    rdf:value 7 ],
+                [ rdfs:label "random" ;
+                    rdf:value 8 ] ;
+            lv2:symbol "stutter_repeats" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports time1:Position ;
+            rsz:minimumSize 2048 ;
+            lv2:index 2 ;
+            lv2:name "Events Input" ;
+            lv2:symbol "lv2_events_in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_stutter> ;
+            lv2:default 0 ;
+            lv2:index 15 ;
+            lv2:maximum 4 ;
+            lv2:minimum 0 ;
+            lv2:name "stutter speed" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "normal" ;
+                    rdf:value 0 ],
+                [ rdfs:label "double" ;
+                    rdf:value 1 ],
+                [ rdfs:label "quadruple" ;
+                    rdf:value 2 ],
+                [ rdfs:label "half" ;
+                    rdf:value 3 ],
+                [ rdfs:label "random" ;
+                    rdf:value 4 ] ;
+            lv2:symbol "stutter_speed" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_stutter> ;
+            unit:unit unit:ms ;
+            lv2:default 1000 ;
+            lv2:index 16 ;
+            lv2:maximum 3000 ;
+            lv2:minimum 0 ;
+            lv2:name "tempo" ;
+            lv2:portProperty mod:tapTempo,
+                mod:tempoRelatedDynamicScalePoints ;
+            lv2:symbol "tempo" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_signal> ;
+            lv2:default 1 ;
+            lv2:index 17 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "wet" ;
+            lv2:symbol "wet" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_rate> ;
+            lv2:default 1 ;
+            lv2:index 3 ;
+            lv2:maximum 500 ;
+            lv2:minimum 1 ;
+            lv2:name "bit rate" ;
+            lv2:portProperty pprops:logarithmic,
+                lv2:integer ;
+            lv2:symbol "bit_rate" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_signal> ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "dry" ;
+            lv2:symbol "dry" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_signal> ;
+            lv2:default 10000 ;
+            lv2:index 5 ;
+            lv2:maximum 10000 ;
+            lv2:minimum 0 ;
+            lv2:name "filter" ;
+            lv2:symbol "filter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_pitch> ;
+            lv2:default 0 ;
+            lv2:index 6 ;
+            lv2:maximum 24 ;
+            lv2:minimum -24 ;
+            lv2:name "pitch" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "pitch" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_pitch> ;
+            lv2:default 0 ;
+            lv2:index 7 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "pitch off when 0" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "pitch_off_when_0" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:Arcade#group_rate> ;
+            lv2:default 50 ;
+            lv2:index 8 ;
+            lv2:maximum 10000 ;
+            lv2:minimum 50 ;
+            lv2:name "sample rate" ;
+            lv2:symbol "sapmle_rate" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "Jacube" ;
+    mod:label "Arcade" ;
+    doap:license <http://spdx.org/licenses/ISC> ;
+    doap:maintainer [ foaf:name "Jacube" ] ;
+    doap:name "Arcade" ;
+    rdfs:comment "Arcade bitcrusher will takes you back to the year where video games grew up." .
+
+<urn:hvcc:Arcade#group_pitch> a pg:InputGroup ;
+    lv2:index 3 ;
+    lv2:name "Pitch" ;
+    lv2:symbol "pitch" .
+
+<urn:hvcc:Arcade#group_rate> a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Rate" ;
+    lv2:symbol "rate" .
+
+<urn:hvcc:Arcade#group_signal> a pg:InputGroup ;
+    lv2:index 2 ;
+    lv2:name "Signal" ;
+    lv2:symbol "signal" .
+
+<urn:hvcc:Arcade#group_stutter> a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "Stutter" ;
+    lv2:symbol "stutter" .
+

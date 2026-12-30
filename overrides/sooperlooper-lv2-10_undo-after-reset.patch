@@ -1,0 +1,22 @@
+diff -ru a/sooperlooper/src/sooperlooper.cpp b/sooperlooper/src/sooperlooper.cpp
+--- a/sooperlooper/src/sooperlooper.cpp	2026-12-30 07:37:49.869233075 -0800
++++ b/sooperlooper/src/sooperlooper.cpp	2026-12-30 07:37:49.882044899 -0800
+@@ -396,6 +396,7 @@
+    LoopChunk *loop = pLS->headLoopChunk;
+    LoopChunk *prevloop;
+    
++   if (!loop) return 1; // Reset in the same block already freed it
+    prevloop = loop->prev;
+    if (prevloop && prevloop == loop->srcloop) {
+       // if the previous was the source of the one we're undoing
+diff -ru a/sooperlooper-2x2/src/sooperlooper.cpp b/sooperlooper-2x2/src/sooperlooper.cpp
+--- a/sooperlooper-2x2/src/sooperlooper.cpp	2026-12-30 07:37:49.890166430 -0800
++++ b/sooperlooper-2x2/src/sooperlooper.cpp	2026-12-30 07:37:49.903045024 -0800
+@@ -406,6 +406,7 @@
+     LoopChunk *loop = pLS->headLoopChunk;
+     LoopChunk *prevloop;
+ 
++    if (!loop) return 1; // Reset in the same block already freed it
+     prevloop = loop->prev;
+     if (prevloop && prevloop == loop->srcloop) {
+         // if the previous was the source of the one we're undoing

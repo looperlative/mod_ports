@@ -1,0 +1,43 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ui: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://ssj71.github.io/infamousPlugins/plugs.html#cheapdist> a lv2:DistortionPlugin,
+        lv2:Plugin ;
+    ui:ui <http://ssj71.github.io/infamousPlugins/plugs.html#cheapdist_ui> ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio In" ;
+            lv2:symbol "INPUT" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Out" ;
+            lv2:symbol "OUTPUT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 2 ;
+            lv2:maximum 3 ;
+            lv2:minimum 1 ;
+            lv2:name "aggression" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "AGGRESSION" ] ;
+    mod:brand "Spencer Jackson" ;
+    mod:label "The infamous cheap distortion" ;
+    doap:description "a simple waveshaping distortion" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-or-later> ;
+    doap:maintainer [ foaf:homepage <http://ssj71.github.io/infamousPlugins> ;
+            foaf:mbox <mailto:ssjackson71@gmail.com> ;
+            foaf:name "Spencer Jackson" ] ;
+    doap:name "the infamous cheap distortion" ;
+    rdfs:comment "This experimental distortion is a simple waveshaper approximating a reflected square, fourth, or eighth root. It does this through bit twiddling, and therefore uses no floating point operations. Its useful to have a simple amplifier to adjust input and output levels." .
+

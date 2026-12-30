@@ -1,0 +1,326 @@
+@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave>
+    a lv2:Plugin ;
+    lv2:binary <chipwave_dsp.so> ;
+    rdfs:seeAlso <chipwave_dsp.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset001>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Chip square 50%" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset002>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Chip square 25%" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset003>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Chip square 12.5%" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset004>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Chip triangle" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset005>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Chip saw" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset006>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "AY envelope E 1:1" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset007>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "AY envelope E 1:2" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset008>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "AY envelope C 1:1" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset009>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "AY envelope C 1:2" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset010>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Square kick" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset011>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Square/noise snare" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset012>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Square/noise snare 2" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset013>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Theremin like solo" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset014>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Square to sine" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset015>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Key 1" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset016>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Filtered saw bass" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset017>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Weird pad" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset018>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Filtered pad" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset019>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Synth solo" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset020>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Another pad" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset021>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Key 2" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset022>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Pad" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset023>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Key slide down" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset024>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Bass" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset025>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Glitch" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset026>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Key" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset027>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Pad" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset028>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Some sound" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset029>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Harsh" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset030>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Nasal solo" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset031>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Dubstep bass" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset032>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Dynamic pad" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset033>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Key" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset034>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Wah bass" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset035>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Vanilla synth bass" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset036>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Drone bass" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset037>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Wide triangle" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset038>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Vanilla bass 2" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset039>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Sparkly piano" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset040>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Pulsating drone" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset041>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Simmonds tom" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset042>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Piano" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset043>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Synth" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset044>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Modulated pad" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset045>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Metallic hit" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset046>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Modulated saw bass" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset047>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Periodic glitch" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset048>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Laser" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset049>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "AY env like" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset050>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Vibrating saw bass" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset051>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Periodic noise tone" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipwave#preset052>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/linuxmao-org/shiru-plugins/chipwave> ;
+    rdfs:label "Synth keyboard" ;
+    rdfs:seeAlso <presets.ttl> .
+
+
+
+# Generated by mod_ports/tools/basic_gui.py
+<https://github.com/linuxmao-org/shiru-plugins/chipwave>
+    <http://www.w3.org/2000/01/rdf-schema#seeAlso> <modgui-basic.ttl> .

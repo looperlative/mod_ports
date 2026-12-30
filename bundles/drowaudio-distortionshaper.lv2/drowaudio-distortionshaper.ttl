@@ -1,0 +1,117 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.drowaudio.co.uk/audio/audio_plugins/distortion_shaper> a lv2:DistortionPlugin,
+        lv2:Plugin ;
+    lv2:extensionData <http://kxstudio.sf.net/ns/lv2ext/programs#Interface>,
+        <http://lv2plug.in/ns/ext/options#interface> ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:designation lv2:freeWheeling ;
+            lv2:index 0 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Freewheel" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#notOnGUI>,
+                lv2:toggled ;
+            lv2:symbol "lv2_freewheel" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.250000 ;
+            lv2:index 9 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "x1" ;
+            lv2:symbol "x1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.250000 ;
+            lv2:index 10 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "y1" ;
+            lv2:symbol "y1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.750000 ;
+            lv2:index 11 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "x2" ;
+            lv2:symbol "x2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.750000 ;
+            lv2:index 12 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "y2" ;
+            lv2:symbol "y2" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Input 2" ;
+            lv2:symbol "lv2_audio_in_2" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 4 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 5 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Input Gain" ;
+            lv2:symbol "input_gain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 6 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Output" ;
+            lv2:symbol "output" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.090909 ;
+            lv2:index 7 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Pre Filter" ;
+            lv2:symbol "pre_filter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.090909 ;
+            lv2:index 8 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Post Filter" ;
+            lv2:symbol "post_filter" ] ;
+    lv2:requiredFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "DRowAudio" ;
+    mod:label "DRowAudio: Distortion Shaper" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-or-later> ;
+    doap:maintainer [ foaf:name "dRowAudio" ] ;
+    doap:name "dRowAudio: Distortion Shaper" ;
+    rdfs:comment "A distortion with an adjustable curve." .
+

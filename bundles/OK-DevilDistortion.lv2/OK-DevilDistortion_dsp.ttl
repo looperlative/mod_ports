@@ -1,0 +1,121 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsz: <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix unit: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://distrho.kx.studio/plugins/oneknob#DevilDistortion> a lv2:DistortionPlugin,
+        lv2:Plugin,
+        doap:Project ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    lv2:extensionData <http://kxstudio.sf.net/ns/lv2ext/programs#Interface>,
+        opts:interface,
+        <http://lv2plug.in/ns/ext/state#interface>,
+        <http://lv2plug.in/ns/ext/worker#interface> ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 2 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        <http://lv2plug.in/ns/ext/state#freePath>,
+        <http://lv2plug.in/ns/ext/state#mapPath>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 8 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Enabled" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "lv2_enabled" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Input 2" ;
+            lv2:symbol "lv2_audio_in_2" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            rsz:minimumSize 2048 ;
+            lv2:index 4 ;
+            lv2:name "Events Input" ;
+            lv2:symbol "lv2_events_in" ],
+        [ a atom:AtomPort,
+                lv2:OutputPort ;
+            atom:bufferType atom:Sequence ;
+            rsz:minimumSize 2048 ;
+            lv2:index 5 ;
+            lv2:name "Events Output" ;
+            lv2:symbol "lv2_events_out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 0 ;
+            lv2:index 6 ;
+            lv2:maximum 0 ;
+            lv2:minimum -90 ;
+            lv2:name "Knee Point" ;
+            lv2:symbol "knee_point" ;
+            rdfs:comment """Controls the knee roll-off point, ie. the point above which the compression kicks in.
+0 will have no effect, -90 will remove virtually all dynamic range.""" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit [ a unit:Unit ;
+                    rdfs:label "samples" ;
+                    unit:render "%d samples" ;
+                    unit:symbol "samples" ] ;
+            lv2:default 23 ;
+            lv2:index 7 ;
+            lv2:maximum 30 ;
+            lv2:minimum 2 ;
+            lv2:name "Decay Time" ;
+            lv2:portProperty lv2:integer ;
+            lv2:scalePoint [ rdfs:label "9 samples" ;
+                    rdf:value 9 ],
+                [ rdfs:label "16 samples" ;
+                    rdf:value 16 ],
+                [ rdfs:label "23 samples" ;
+                    rdf:value 23 ],
+                [ rdfs:label "30 samples" ;
+                    rdf:value 30 ],
+                [ rdfs:label "2 samples" ;
+                    rdf:value 2 ] ;
+            lv2:symbol "decay_time" ;
+            rdfs:comment "Controls the envelope decay time in samples" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map>,
+        <http://lv2plug.in/ns/ext/worker#schedule> ;
+    mod:brand "DISTRHO" ;
+    mod:label "OneKnob Devil's Distortion" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-or-later> ;
+    doap:maintainer [ foaf:homepage <https://distrho.kx.studio/plugins/oneknob#DevilDistortion> ;
+            foaf:name "DISTRHO" ] ;
+    doap:name "OneKnob Devil's Distortion" ;
+    rdfs:comment """A port of Steve Harris' Barry's Satan Maximizer, formely known as Stupid Compressor.
+Compresses signals with a stupidly short attack and decay, infinite ratio and hard knee.
+It is not really a compressor, but more of a good harsh (non-musical) distortion.""" .
+

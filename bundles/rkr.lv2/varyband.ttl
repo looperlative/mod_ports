@@ -1,0 +1,299 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix param: <http://lv2plug.in/ns/ext/parameters#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://rakarrack.sourceforge.net/effects.html#VaryBand:preset:vary1> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#VaryBand> ;
+    rdfs:seeAlso <varyband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#VaryBand:preset:vary2> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#VaryBand> ;
+    rdfs:seeAlso <varyband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#VaryBand:preset:vary3> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#VaryBand> ;
+    rdfs:seeAlso <varyband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#VaryBand> a lv2:ModulatorPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio In L" ;
+            lv2:symbol "INPUT_L" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio In R" ;
+            lv2:symbol "INPUT_R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#VaryBand:group:lfo1> ;
+            lv2:default -2 ;
+            lv2:index 8 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "LFO L/R Delay" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "STDL1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#VaryBand:group:lfo2> ;
+            units:unit units:bpm ;
+            lv2:default 120 ;
+            lv2:index 9 ;
+            lv2:maximum 600 ;
+            lv2:minimum 1 ;
+            lv2:name "Tempo" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "TEMPO2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#VaryBand:group:lfo2> ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 11 ;
+            lv2:minimum 0 ;
+            lv2:name "LFO Type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Sine" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Triangle" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Ramp Up" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Ramp Down" ;
+                    rdf:value 3 ],
+                [ rdfs:label "ZigZag" ;
+                    rdf:value 4 ],
+                [ rdfs:label "Modulated Square" ;
+                    rdf:value 5 ],
+                [ rdfs:label "Modulated Saw" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Lorenz Fractal" ;
+                    rdf:value 7 ],
+                [ rdfs:label "Lorenz Fractal XY" ;
+                    rdf:value 8 ],
+                [ rdfs:label "Random Sample and Hold" ;
+                    rdf:value 9 ],
+                [ rdfs:label "Triangle Topped Sine" ;
+                    rdf:value 10 ],
+                [ rdfs:label "Triangle Bottomed Sine" ;
+                    rdf:value 11 ] ;
+            lv2:symbol "TYPE2" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Out L" ;
+            lv2:symbol "OUTPUT_L" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#VaryBand:group:lfo2> ;
+            lv2:default -2 ;
+            lv2:index 11 ;
+            lv2:maximum 63 ;
+            lv2:minimum -64 ;
+            lv2:name "LFO L/R Delay" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "STDL2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 150 ;
+            lv2:index 12 ;
+            lv2:maximum 1000 ;
+            lv2:minimum 20 ;
+            lv2:name "Low/Mid1 Crossover" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "LMCR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 1200 ;
+            lv2:index 13 ;
+            lv2:maximum 8000 ;
+            lv2:minimum 1000 ;
+            lv2:name "Mid1/Mid2 Crossover" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "MMCR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 12000 ;
+            lv2:index 14 ;
+            lv2:maximum 26000 ;
+            lv2:minimum 2000 ;
+            lv2:name "Mid2/High Crossover" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "MHCR" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Out R" ;
+            lv2:symbol "OUTPUT_R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 15 ;
+            lv2:maximum 3 ;
+            lv2:minimum 0 ;
+            lv2:name "Low Band Volume" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "LF0 1" ;
+                    rdf:value 0 ],
+                [ rdfs:label "LF0 2" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Constant" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Muted" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "LB" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 16 ;
+            lv2:maximum 3 ;
+            lv2:minimum 0 ;
+            lv2:name "Mid Band 1 Volume" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "LF0 1" ;
+                    rdf:value 0 ],
+                [ rdfs:label "LF0 2" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Constant" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Muted" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "M1B" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "BYPASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 17 ;
+            lv2:maximum 3 ;
+            lv2:minimum 0 ;
+            lv2:name "Mid Band 2 Volume" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "LF0 1" ;
+                    rdf:value 0 ],
+                [ rdfs:label "LF0 2" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Constant" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Muted" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "M2B" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 18 ;
+            lv2:maximum 3 ;
+            lv2:minimum 0 ;
+            lv2:name "High Band Volume" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "LF0 1" ;
+                    rdf:value 0 ],
+                [ rdfs:label "LF0 2" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Constant" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Muted" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "HB" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 5 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Wet/Dry" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "WETDRY" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#VaryBand:group:lfo1> ;
+            units:unit units:bpm ;
+            lv2:default 64 ;
+            lv2:index 6 ;
+            lv2:maximum 600 ;
+            lv2:minimum 1 ;
+            lv2:name "Tempo" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "TEMPO1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://rakarrack.sourceforge.net/effects.html#VaryBand:group:lfo1> ;
+            lv2:default 0 ;
+            lv2:index 7 ;
+            lv2:maximum 11 ;
+            lv2:minimum 0 ;
+            lv2:name "LFO Type" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Triangle" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Ramp Up" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Ramp Down" ;
+                    rdf:value 3 ],
+                [ rdfs:label "ZigZag" ;
+                    rdf:value 4 ],
+                [ rdfs:label "Modulated Square" ;
+                    rdf:value 5 ],
+                [ rdfs:label "Modulated Saw" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Lorenz Fractal" ;
+                    rdf:value 7 ],
+                [ rdfs:label "Lorenz Fractal XY" ;
+                    rdf:value 8 ],
+                [ rdfs:label "Random Sample and Hold" ;
+                    rdf:value 9 ],
+                [ rdfs:label "Triangle Topped Sine" ;
+                    rdf:value 10 ],
+                [ rdfs:label "Triangle Bottomed Sine" ;
+                    rdf:value 11 ],
+                [ rdfs:label "Sine" ;
+                    rdf:value 0 ] ;
+            lv2:symbol "TYPE1" ] ;
+    lv2:project <http://rakarrack.sourceforge.net/effects.html> ;
+    mod:brand "Rakarrack" ;
+    mod:label "rkr VaryBand" ;
+    doap:description "Multi-Band Volume Modulator" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "rkr VaryBand" ;
+    rdfs:comment "Multi-band tremolo effect allowing 2 LFOs to modulate volume of any combination of 4 frequency bands." .
+
+<http://rakarrack.sourceforge.net/effects.html#VaryBand:group:lfo1> a param:ControlGroup ;
+    lv2:index 0 ;
+    lv2:name "LFO 1" ;
+    lv2:symbol "lfo1" .
+
+<http://rakarrack.sourceforge.net/effects.html#VaryBand:group:lfo2> a param:ControlGroup ;
+    lv2:index 0 ;
+    lv2:name "LFO 2" ;
+    lv2:symbol "lfo2" .
+

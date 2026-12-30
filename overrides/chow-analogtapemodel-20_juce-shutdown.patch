@@ -1,0 +1,25 @@
+diff -ruN a/Plugin/modules/JUCE/modules/juce_audio_plugin_client/LV2/juce_LV2_Wrapper.cpp b/Plugin/modules/JUCE/modules/juce_audio_plugin_client/LV2/juce_LV2_Wrapper.cpp
+--- a/Plugin/modules/JUCE/modules/juce_audio_plugin_client/LV2/juce_LV2_Wrapper.cpp	2026-12-30 08:28:36.796551915 -0800
++++ b/Plugin/modules/JUCE/modules/juce_audio_plugin_client/LV2/juce_LV2_Wrapper.cpp	2026-12-30 08:28:36.797330946 -0800
+@@ -145,6 +145,8 @@
+     ~SharedMessageThread()
+     {
+         MessageManager::getInstance()->stopDispatchLoop();
++        // run() deletes the MessageManager, so it must not go on until the call above is over
++        quitPosted.signal();
+         waitForThreadToExit (5000);
+     }
+ 
+@@ -158,10 +160,12 @@
+         initialised = true;
+ 
+         MessageManager::getInstance()->runDispatchLoop();
++        quitPosted.wait (5000);
+     }
+ 
+ private:
+     volatile bool initialised;
++    WaitableEvent quitPosted;
+ };
+ #endif
+ 

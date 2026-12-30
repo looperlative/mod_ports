@@ -1,0 +1,446 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix guiext: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbcompressor_#_mbcompressor_> a lv2:CompressorPlugin,
+        lv2:Plugin ;
+    guiext:ui <http://guitarix.sourceforge.net/plugins/gx_mbcompressor_#gui> ;
+    lv2:microVersion 3 ;
+    lv2:minorVersion 28 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 0 ;
+            lv2:maximum 3 ;
+            lv2:minimum 1 ;
+            lv2:name "MODE1" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Compress" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Bypass" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Mute" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "MODE1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 3 ;
+            lv2:maximum 3 ;
+            lv2:minimum 1 ;
+            lv2:name "MODE4" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Compress" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Bypass" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Mute" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "MODE4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 4 ;
+            lv2:maximum 3 ;
+            lv2:minimum 1 ;
+            lv2:name "MODE5" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Compress" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Bypass" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Mute" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "MODE5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 13.0 ;
+            lv2:index 5 ;
+            lv2:maximum 5e+01 ;
+            lv2:minimum -5e+01 ;
+            lv2:name "MAKEUP1" ;
+            lv2:symbol "MAKEUP1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 13.0 ;
+            lv2:index 6 ;
+            lv2:maximum 5e+01 ;
+            lv2:minimum -5e+01 ;
+            lv2:name "MAKEUP2" ;
+            lv2:symbol "MAKEUP2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 13.0 ;
+            lv2:index 7 ;
+            lv2:maximum 5e+01 ;
+            lv2:minimum -5e+01 ;
+            lv2:name "MAKEUP3" ;
+            lv2:symbol "MAKEUP3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 13.0 ;
+            lv2:index 8 ;
+            lv2:maximum 5e+01 ;
+            lv2:minimum -5e+01 ;
+            lv2:name "MAKEUP4" ;
+            lv2:symbol "MAKEUP4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 13.0 ;
+            lv2:index 9 ;
+            lv2:maximum 5e+01 ;
+            lv2:minimum -5e+01 ;
+            lv2:name "MAKEUP5" ;
+            lv2:symbol "MAKEUP5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 2.0 ;
+            lv2:index 10 ;
+            lv2:maximum 1e+01 ;
+            lv2:minimum 0.0 ;
+            lv2:name "MAKEUPTHRESHOLD1" ;
+            lv2:symbol "MAKEUPTHRESHOLD1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 2.0 ;
+            lv2:index 11 ;
+            lv2:maximum 1e+01 ;
+            lv2:minimum 0.0 ;
+            lv2:name "MAKEUPTHRESHOLD2" ;
+            lv2:symbol "MAKEUPTHRESHOLD2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 2.0 ;
+            lv2:index 12 ;
+            lv2:maximum 1e+01 ;
+            lv2:minimum 0.0 ;
+            lv2:name "MAKEUPTHRESHOLD3" ;
+            lv2:symbol "MAKEUPTHRESHOLD3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 2.0 ;
+            lv2:index 13 ;
+            lv2:maximum 1e+01 ;
+            lv2:minimum 0.0 ;
+            lv2:name "MAKEUPTHRESHOLD4" ;
+            lv2:symbol "MAKEUPTHRESHOLD4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 2.0 ;
+            lv2:index 14 ;
+            lv2:maximum 1e+01 ;
+            lv2:minimum 0.0 ;
+            lv2:name "MAKEUPTHRESHOLD5" ;
+            lv2:symbol "MAKEUPTHRESHOLD5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 13.0 ;
+            lv2:index 15 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 1.0 ;
+            lv2:name "RATIO1" ;
+            lv2:symbol "RATIO1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 10.0 ;
+            lv2:index 16 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 1.0 ;
+            lv2:name "RATIO2" ;
+            lv2:symbol "RATIO2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 4.0 ;
+            lv2:index 17 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 1.0 ;
+            lv2:name "RATIO3" ;
+            lv2:symbol "RATIO3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 8.0 ;
+            lv2:index 18 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 1.0 ;
+            lv2:name "RATIO4" ;
+            lv2:symbol "RATIO4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 11.0 ;
+            lv2:index 19 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 1.0 ;
+            lv2:name "RATIO5" ;
+            lv2:symbol "RATIO5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.012 ;
+            lv2:index 20 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.001 ;
+            lv2:name "ATTACK1" ;
+            lv2:symbol "ATTACK1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.012 ;
+            lv2:index 21 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.001 ;
+            lv2:name "ATTACK2" ;
+            lv2:symbol "ATTACK2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.012 ;
+            lv2:index 22 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.001 ;
+            lv2:name "ATTACK3" ;
+            lv2:symbol "ATTACK3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.012 ;
+            lv2:index 23 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.001 ;
+            lv2:name "ATTACK4" ;
+            lv2:symbol "ATTACK4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.012 ;
+            lv2:index 24 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.001 ;
+            lv2:name "ATTACK5" ;
+            lv2:symbol "ATTACK5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.25 ;
+            lv2:index 25 ;
+            lv2:maximum 1e+01 ;
+            lv2:minimum 0.01 ;
+            lv2:name "RELEASE1" ;
+            lv2:symbol "RELEASE1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.25 ;
+            lv2:index 26 ;
+            lv2:maximum 1e+01 ;
+            lv2:minimum 0.01 ;
+            lv2:name "RELEASE2" ;
+            lv2:symbol "RELEASE2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.25 ;
+            lv2:index 27 ;
+            lv2:maximum 1e+01 ;
+            lv2:minimum 0.01 ;
+            lv2:name "RELEASE3" ;
+            lv2:symbol "RELEASE3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.25 ;
+            lv2:index 28 ;
+            lv2:maximum 1e+01 ;
+            lv2:minimum 0.01 ;
+            lv2:name "RELEASE4" ;
+            lv2:symbol "RELEASE4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.25 ;
+            lv2:index 29 ;
+            lv2:maximum 1e+01 ;
+            lv2:minimum 0.01 ;
+            lv2:name "RELEASE5" ;
+            lv2:symbol "RELEASE5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 8e+01 ;
+            lv2:index 30 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "LOW SHELF" ;
+            lv2:symbol "CROSSOVER_B1_B2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 2.1e+02 ;
+            lv2:index 31 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "CROSSOVER_B2_B3" ;
+            lv2:symbol "CROSSOVER_B2_B3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.7e+03 ;
+            lv2:index 32 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "CROSSOVER_B3_B4" ;
+            lv2:symbol "CROSSOVER_B3_B4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5e+03 ;
+            lv2:index 33 ;
+            lv2:maximum 2e+04 ;
+            lv2:minimum 2e+01 ;
+            lv2:name "CROSSOVER_B4_B5" ;
+            lv2:symbol "CROSSOVER_B4_B5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 1 ;
+            lv2:maximum 3 ;
+            lv2:minimum 1 ;
+            lv2:name "MODE2" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Compress" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Bypass" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Mute" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "MODE2" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 34 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V1" ;
+            lv2:symbol "V1" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 35 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V2" ;
+            lv2:symbol "V2" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 36 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V3" ;
+            lv2:symbol "V3" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 37 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V4" ;
+            lv2:symbol "V4" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 38 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V5" ;
+            lv2:symbol "V5" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 39 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V6" ;
+            lv2:symbol "V6" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 40 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V7" ;
+            lv2:symbol "V7" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 41 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V8" ;
+            lv2:symbol "V8" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 42 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V9" ;
+            lv2:symbol "V9" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 43 ;
+            lv2:maximum 4.0 ;
+            lv2:minimum -70.0 ;
+            lv2:name "V10" ;
+            lv2:symbol "V10" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 44 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 45 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 2 ;
+            lv2:maximum 3 ;
+            lv2:minimum 1 ;
+            lv2:name "MODE3" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Compress" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Bypass" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Mute" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "MODE3" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_mbcompressor_> ;
+    mod:brand "Guitarix" ;
+    mod:label "GxMultiBandCompr" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "GxMultiBandCompressor" ;
+    rdfs:comment """
+
+"Multiband (also spelled multi-band) compressors can act differently on different frequency bands. The advantage of multiband compression over full-bandwidth (full-band, or single-band) compression is that unneeded audible gain changes or "pumping" in other frequency bands is not caused by changing signal levels in a single frequency band." Wikipedia
+
+*Unofficial documentation
+
+source: http://en.wikipedia.org/wiki/Dynamic_range_compression#Multiband_compression
+
+""" .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbcompressor_> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gx_mbcompressor_" .
+
+<http://guitarix.sourceforge.net/plugins/gx_mbcompressor_#gui> a guiext:GtkUI ;
+    guiext:binary <gx_mbcompressor_gui.so> ;
+    guiext:requiredFeature guiext:makeResident .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:mbox <mailto:brummer@web.de> ;
+    foaf:name "Guitarix" .
+

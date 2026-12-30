@@ -1,0 +1,258 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lsp_dev: <http://lsp-plug.in/developers/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix plug: <https://github.com/sadko4u/tamgamp.lv2/lv2/> .
+@prefix plug_dev: <https://github.com/sadko4u/tamgamp.lv2/developers/> .
+@prefix plug_pg: <https://github.com/sadko4u/tamgamp.lv2/pg/> .
+@prefix pp: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+plug:tamgamp_gx a lv2:AmplifierPlugin,
+        lv2:Plugin,
+        doap:Project ;
+    lv2:binary <tamgamp-lv2.so> ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            pg:group plug_pg:mono_in ;
+            lv2:designation pg:center ;
+            lv2:index 0 ;
+            lv2:name "Input" ;
+            lv2:symbol "in" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            pg:group plug_pg:mono_out ;
+            lv2:designation pg:center ;
+            lv2:index 1 ;
+            lv2:name "Output" ;
+            lv2:symbol "out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 29 ;
+            lv2:minimum 0 ;
+            lv2:name "Tone control chain" ;
+            lv2:portProperty pp:hasStrictBounds,
+                lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "none" ;
+                    rdf:value 0 ],
+                [ rdfs:label "default" ;
+                    rdf:value 1 ],
+                [ rdfs:label "VOX AC-15" ;
+                    rdf:value 2 ],
+                [ rdfs:label "VOX AC-30 59/86" ;
+                    rdf:value 3 ],
+                [ rdfs:label "Ampeg VL 501" ;
+                    rdf:value 4 ],
+                [ rdfs:label "Ampeg Reverbrocket" ;
+                    rdf:value 5 ],
+                [ rdfs:label "Fender 59 Bassman 5F6-A" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Bogner Triple Giant Preamp" ;
+                    rdf:value 7 ],
+                [ rdfs:label "Hughes&Kettner" ;
+                    rdf:value 8 ],
+                [ rdfs:label "Engl" ;
+                    rdf:value 9 ],
+                [ rdfs:label "Fender Blues Junior" ;
+                    rdf:value 10 ],
+                [ rdfs:label "Fender default" ;
+                    rdf:value 11 ],
+                [ rdfs:label "Fender Hot Rod" ;
+                    rdf:value 12 ],
+                [ rdfs:label "Fender 64 Princeton AA1164" ;
+                    rdf:value 13 ],
+                [ rdfs:label "Fender 69 Twin Reverb AA270" ;
+                    rdf:value 14 ],
+                [ rdfs:label "Gibsen GS 12 Reverbrocket" ;
+                    rdf:value 15 ],
+                [ rdfs:label "Trio Preamp" ;
+                    rdf:value 16 ],
+                [ rdfs:label "Ibanez GX 20" ;
+                    rdf:value 17 ],
+                [ rdfs:label "Marshall JCM 2000" ;
+                    rdf:value 18 ],
+                [ rdfs:label "Marshall JCM 800" ;
+                    rdf:value 19 ],
+                [ rdfs:label "Marshall JTM 45" ;
+                    rdf:value 20 ],
+                [ rdfs:label "Marshall 2199 30W" ;
+                    rdf:value 21 ],
+                [ rdfs:label "Marshall 67 Major Lead 200" ;
+                    rdf:value 22 ],
+                [ rdfs:label "Mesa/Boogie Mark" ;
+                    rdf:value 23 ],
+                [ rdfs:label "Peavey C20" ;
+                    rdf:value 24 ],
+                [ rdfs:label "Roland Cube 60" ;
+                    rdf:value 25 ],
+                [ rdfs:label "Soldano SLO 100" ;
+                    rdf:value 26 ],
+                [ rdfs:label "Sovtek MIG 100 H" ;
+                    rdf:value 27 ],
+                [ rdfs:label "Mesa/Boogie Rectifier Solo" ;
+                    rdf:value 28 ],
+                [ rdfs:label "Mesa/Boogie VTwin" ;
+                    rdf:value 29 ] ;
+            lv2:symbol "tonestack" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 2 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Enable" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "enable" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 3 ;
+            lv2:maximum 18 ;
+            lv2:minimum 0 ;
+            lv2:name "Amplifier chain" ;
+            lv2:portProperty pp:hasStrictBounds,
+                lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "12AU7 preamp" ;
+                    rdf:value 5 ],
+                [ rdfs:label "12AU7 feed" ;
+                    rdf:value 6 ],
+                [ rdfs:label "12AU7 + master 6V6" ;
+                    rdf:value 7 ],
+                [ rdfs:label "12AU7 + push/pull 6V6" ;
+                    rdf:value 8 ],
+                [ rdfs:label "12AX7 preamp" ;
+                    rdf:value 9 ],
+                [ rdfs:label "12AX7 feed" ;
+                    rdf:value 10 ],
+                [ rdfs:label "12AX7 + master 6V6" ;
+                    rdf:value 11 ],
+                [ rdfs:label "12AX7 + push/pull 6V6" ;
+                    rdf:value 12 ],
+                [ rdfs:label "6C16 preamp" ;
+                    rdf:value 13 ],
+                [ rdfs:label "6DJ8 preamp" ;
+                    rdf:value 14 ],
+                [ rdfs:label "6DJ8 feed" ;
+                    rdf:value 15 ],
+                [ rdfs:label "6DJ8 + master 6V6" ;
+                    rdf:value 16 ],
+                [ rdfs:label "6DJ8 + push/pull 6V6" ;
+                    rdf:value 17 ],
+                [ rdfs:label "Master 6V6" ;
+                    rdf:value 18 ],
+                [ rdfs:label "none" ;
+                    rdf:value 0 ],
+                [ rdfs:label "12AT7 preamp" ;
+                    rdf:value 1 ],
+                [ rdfs:label "12AT7 feed" ;
+                    rdf:value 2 ],
+                [ rdfs:label "12AT7 + master 6V6" ;
+                    rdf:value 3 ],
+                [ rdfs:label "12AT7 + push/pull 6V6" ;
+                    rdf:value 4 ] ;
+            lv2:symbol "preamp" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0 ;
+            lv2:index 5 ;
+            lv2:maximum 48 ;
+            lv2:minimum -72 ;
+            lv2:name "Input level correction" ;
+            lv2:portProperty pp:hasStrictBounds,
+                pp:logarithmic ;
+            lv2:symbol "pregain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 50 ;
+            lv2:index 6 ;
+            lv2:maximum 100 ;
+            lv2:minimum 1 ;
+            lv2:name "Amplifier gain" ;
+            lv2:portProperty pp:hasStrictBounds ;
+            lv2:symbol "gain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 50 ;
+            lv2:index 7 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Bass" ;
+            lv2:portProperty pp:hasStrictBounds ;
+            lv2:symbol "bass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 50 ;
+            lv2:index 8 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Middle" ;
+            lv2:portProperty pp:hasStrictBounds ;
+            lv2:symbol "middle" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 50 ;
+            lv2:index 9 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Treble" ;
+            lv2:portProperty pp:hasStrictBounds ;
+            lv2:symbol "treble" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 48 ;
+            lv2:minimum -72 ;
+            lv2:name "Output level correction" ;
+            lv2:portProperty pp:hasStrictBounds,
+                pp:logarithmic ;
+            lv2:symbol "out_gain" ] ;
+    lv2:requiredFeature urid:map ;
+    mod:brand "Tamgamp.lv2" ;
+    mod:label "TamgampGX" ;
+    doap:developer lsp_dev:v_sadovnikov ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer plug_dev:tamgamp.lv2 ;
+    doap:name "TamgampGX" ;
+    rdfs:comment "A guitar tube amplifier simulation using the Guitarix amplifier models." .
+
+lsp_dev:v_sadovnikov a foaf:Person ;
+    foaf:homepage <http://lsp-plug.in/#v_sadovnikov> ;
+    foaf:mbox <mailto:lsp.plugin@gmail.com> ;
+    foaf:name "Vladimir Sadovnikov" ;
+    foaf:nick "SadKo" .
+
+plug_dev:tamgamp.lv2 a foaf:Person ;
+    foaf:homepage <https://github.com/sadko4u/tamgamp.lv2/> ;
+    foaf:name "Tamgamp.lv2" .
+
+plug_pg:mono_in a pg:InputGroup,
+        pg:MonoGroup ;
+    rdfs:label "Mono Input" ;
+    lv2:symbol "mono_in" .
+
+plug_pg:mono_out a pg:MonoGroup,
+        pg:OutputGroup ;
+    rdfs:label "Mono Output" ;
+    lv2:symbol "mono_out" .
+

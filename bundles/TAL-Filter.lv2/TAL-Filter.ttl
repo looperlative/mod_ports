@@ -1,0 +1,185 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:juce:TalFilter> a lv2:FilterPlugin,
+        lv2:Plugin ;
+    lv2:extensionData <http://kxstudio.sf.net/ns/lv2ext/programs#Interface>,
+        <http://lv2plug.in/ns/ext/options#interface>,
+        <http://lv2plug.in/ns/ext/state#interface> ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:port [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports <http://lv2plug.in/ns/ext/midi#MidiEvent>,
+                <http://lv2plug.in/ns/ext/time#Position> ;
+            lv2:designation lv2:control ;
+            lv2:index 0 ;
+            lv2:name "Events Input" ;
+            lv2:portProperty lv2:connectionOptional ;
+            lv2:symbol "lv2_events_in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 9 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "filtertype" ;
+            lv2:symbol "filtertype" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.512000 ;
+            lv2:index 10 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "lfointensity" ;
+            lv2:symbol "lfointensity" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.460000 ;
+            lv2:index 11 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "lforate" ;
+            lv2:symbol "lforate" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.157895 ;
+            lv2:index 12 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "lfosync" ;
+            lv2:symbol "lfosync" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 13 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "lfowaveform" ;
+            lv2:symbol "lfowaveform" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.860000 ;
+            lv2:index 14 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "volume" ;
+            lv2:symbol "volume" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.516000 ;
+            lv2:index 15 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "inputdrive" ;
+            lv2:symbol "inputdrive" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.509000 ;
+            lv2:index 16 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "envelopeintensity" ;
+            lv2:symbol "envelopeintensity" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 17 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "envelopespeed" ;
+            lv2:symbol "envelopespeed" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 18 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "lfowidth" ;
+            lv2:symbol "lfowidth" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:designation lv2:freeWheeling ;
+            lv2:index 1 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Freewheel" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#notOnGUI>,
+                lv2:toggled ;
+            lv2:symbol "lv2_freewheel" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 19 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "unused" ;
+            lv2:symbol "unused_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 20 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "miditrigger" ;
+            lv2:symbol "miditrigger" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Input 2" ;
+            lv2:symbol "lv2_audio_in_2" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 4 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 5 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 6 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "unused" ;
+            lv2:symbol "unused" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 7 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "cutoff" ;
+            lv2:symbol "cutoff" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.432000 ;
+            lv2:index 8 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "resonance" ;
+            lv2:symbol "resonance" ] ;
+    lv2:requiredFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "TAL-Togu Audio Line" ;
+    mod:label "Tal-Filter" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:maintainer [ foaf:name "TAL-Togu Audio Line" ] ;
+    doap:name "Tal-Filter" ;
+    rdfs:comment "A resonant filter that an LFO and the input level can move." .
+

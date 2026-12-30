@@ -1,0 +1,197 @@
+@prefix bufsz: <http://lv2plug.in/ns/ext/buf-size#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix guiext: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix work: <http://lv2plug.in/ns/ext/worker#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_detune_#_detune_> a lv2:PitchPlugin,
+        lv2:Plugin ;
+    bufsz:maxBlockLength 8192 ;
+    bufsz:minBlockLength 64 ;
+    guiext:ui <http://guitarix.sourceforge.net/plugins/gx_detune_#gui> ;
+    lv2:extensionData work:interface ;
+    lv2:microVersion 5 ;
+    lv2:minorVersion 28 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 0 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 5 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "LATENCY" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#notOnGUI>,
+                lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "highquality" ;
+                    rdf:value 0 ],
+                [ rdfs:label "lowquality" ;
+                    rdf:value 1 ],
+                [ rdfs:label "realtime" ;
+                    rdf:value 2 ] ;
+            lv2:symbol "LATENCY" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_detune_#_detune__group_mix> ;
+            lv2:default 50.0 ;
+            lv2:index 6 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "WET" ;
+            lv2:symbol "WET" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_detune_#_detune__group_mix> ;
+            lv2:default 50.0 ;
+            lv2:index 7 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "DRY" ;
+            lv2:symbol "DRY" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_detune_#_detune__group_eq> ;
+            lv2:default 1.0 ;
+            lv2:index 8 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "LOW" ;
+            lv2:symbol "LOW" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_detune_#_detune__group_eq> ;
+            lv2:default 1.0 ;
+            lv2:index 9 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "MIDDLELOW" ;
+            lv2:symbol "MIDDLELOW" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_detune_#_detune__group_eq> ;
+            lv2:default 1.0 ;
+            lv2:index 10 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "MIDDLETREBLE" ;
+            lv2:symbol "MIDDLETREBLE" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_detune_#_detune__group_eq> ;
+            lv2:default 1.0 ;
+            lv2:index 11 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "TREBLE" ;
+            lv2:symbol "TREBLE" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:index 12 ;
+            lv2:maximum 4096 ;
+            lv2:minimum 0 ;
+            lv2:name "latency (samples)" ;
+            lv2:portProperty lv2:integer,
+                lv2:reportsLatency ;
+            lv2:symbol "latenc" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_detune_#_detune__group_pitch> ;
+            lv2:default 0.0 ;
+            lv2:index 2 ;
+            lv2:maximum 0.25 ;
+            lv2:minimum -0.25 ;
+            lv2:name "DETUNE" ;
+            lv2:symbol "DETUNE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_detune_#_detune__group_pitch> ;
+            lv2:default 0 ;
+            lv2:index 3 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "OCTAVE" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "normal" ;
+                    rdf:value 0 ],
+                [ rdfs:label "up" ;
+                    rdf:value 1 ],
+                [ rdfs:label "down" ;
+                    rdf:value 2 ] ;
+            lv2:symbol "OCTAVE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_detune_#_detune__group_pitch> ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "COMPENSATE" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "compensate" ;
+                    rdf:value 1 ],
+                [ rdfs:label "latency" ;
+                    rdf:value 0 ] ;
+            lv2:symbol "COMPENSATE" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_detune_> ;
+    lv2:requiredFeature bufsz:boundedBlockLength,
+        urid:map,
+        work:schedule ;
+    mod:brand "Guitarix" ;
+    mod:label "Detune" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gxdetune" ;
+    rdfs:comment """
+A detuner with an octave option
+
+*Unofficial documentation
+
+""" .
+
+<http://guitarix.sourceforge.net/plugins/gx_detune_> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gx_detune_" .
+
+<http://guitarix.sourceforge.net/plugins/gx_detune_#gui> a guiext:GtkUI ;
+    guiext:binary <gx_detune_gui.so> .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:homepage <http://guitarix.sourceforge.net> ;
+    foaf:mbox <mailto:guitarix-developer@lists.sourceforge.net> ;
+    foaf:name "Guitarix" .
+
+<http://guitarix.sourceforge.net/plugins/gx_detune_#_detune__group_mix> a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "Mix" ;
+    lv2:symbol "mix" .
+
+<http://guitarix.sourceforge.net/plugins/gx_detune_#_detune__group_pitch> a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Pitch" ;
+    lv2:symbol "pitch" .
+
+<http://guitarix.sourceforge.net/plugins/gx_detune_#_detune__group_eq> a pg:InputGroup ;
+    lv2:index 2 ;
+    lv2:name "EQ" ;
+    lv2:symbol "eq" .
+

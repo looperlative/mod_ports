@@ -1,0 +1,187 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d_> a lv2:Plugin,
+        lv2:SimulatorPlugin ;
+    lv2:microVersion 2 ;
+    lv2:minorVersion 34 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 0 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_reverb> ;
+            lv2:default 0.5 ;
+            lv2:index 6 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "REVERBLEVEL" ;
+            lv2:symbol "REVERBLEVEL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_reverb> ;
+            lv2:default 0.0 ;
+            lv2:index 7 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "REVERB" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "OFF" ;
+                    rdf:value 0 ],
+                [ rdfs:label "ON" ;
+                    rdf:value 1 ] ;
+            lv2:symbol "REVERB" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_vibrato> ;
+            lv2:default 0.5 ;
+            lv2:index 8 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.01 ;
+            lv2:name "SPEED" ;
+            lv2:symbol "SPEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_amp> ;
+            lv2:default 0.5 ;
+            lv2:index 9 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "TREBLE" ;
+            lv2:symbol "TREBLE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_vibrato> ;
+            lv2:default 0.0 ;
+            lv2:index 10 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "VIBE" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "OFF" ;
+                    rdf:value 0 ],
+                [ rdfs:label "ON" ;
+                    rdf:value 1 ] ;
+            lv2:symbol "VIBE" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_amp> ;
+            lv2:default 0.5 ;
+            lv2:index 11 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "VOLUME" ;
+            lv2:symbol "VOLUME" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_amp> ;
+            lv2:default 0.5 ;
+            lv2:index 2 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "BASS" ;
+            lv2:symbol "BASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_vibrato> ;
+            lv2:default 0.5 ;
+            lv2:index 3 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "DEPTH" ;
+            lv2:symbol "DEPTH" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_mrb> ;
+            lv2:default 0.0 ;
+            lv2:index 4 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "MRBSELECT" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "1" ;
+                    rdf:value 0 ],
+                [ rdfs:label "2" ;
+                    rdf:value 1 ],
+                [ rdfs:label "3" ;
+                    rdf:value 2 ] ;
+            lv2:symbol "MRBSELECT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_mrb> ;
+            lv2:default 0.0 ;
+            lv2:index 5 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "MRB" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "OFF" ;
+                    rdf:value 0 ],
+                [ rdfs:label "ON" ;
+                    rdf:value 1 ] ;
+            lv2:symbol "MRB" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_vmk2d_> ;
+    mod:brand "Guitarix" ;
+    mod:label "GxVMK2" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "GxVMK2" ;
+    rdfs:comment """
+Analogue simulation impressed by the Vox (*) MkII Conqueror Preamp. 
+
+(*) Other product names modeled in this software are trademarks
+of their respective companies that do not endorse and are not associated
+or affiliated with this simulation.
+Vox is trademark or trade name of other manufacturer
+and was used merely to identify the product whose sound was reviewed
+in the creation of this product.
+All other trademarks are the property of their respective holders.
+""" .
+
+<http://guitarix.sourceforge.net/plugins/gx_vmk2d_> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gx_vmk2d_" .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:mbox <mailto:guitarix-developer@lists.sourceforge.net> ;
+    foaf:name "Guitarix team" .
+
+<http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_mrb> a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "MRB" ;
+    lv2:symbol "mrb" .
+
+<http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_reverb> a pg:InputGroup ;
+    lv2:index 3 ;
+    lv2:name "Reverb" ;
+    lv2:symbol "reverb" .
+
+<http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_amp> a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Amp" ;
+    lv2:symbol "amp" .
+
+<http://guitarix.sourceforge.net/plugins/gx_vmk2d_#_vmk2d__group_vibrato> a pg:InputGroup ;
+    lv2:index 2 ;
+    lv2:name "Vibrato" ;
+    lv2:symbol "vibrato" .
+

@@ -1,0 +1,87 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ui: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://chrisarndt.de/plugins/ykchorus> a lv2:ChorusPlugin,
+        lv2:Plugin ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    ui:ui <https://chrisarndt.de/plugins/ykchorus#UI> ;
+    lv2:extensionData <http://kxstudio.sf.net/ns/lv2ext/programs#Interface>,
+        <http://lv2plug.in/ns/ext/state#interface> ;
+    lv2:microVersion 2 ;
+    lv2:minorVersion 2 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Input 2" ;
+            lv2:symbol "lv2_audio_in_2" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 4 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Chorus 1 On/Off" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "chorus_1_enable" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 5 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Chorus 2 On/Off" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "chorus_2_enable" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5.000000 ;
+            lv2:index 6 ;
+            lv2:maximum 10.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Chorus 1 LFO Rate" ;
+            lv2:symbol "chorus_1_lfo_rate" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 8.300000 ;
+            lv2:index 7 ;
+            lv2:maximum 10.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Chorus 2 LFO Rate" ;
+            lv2:symbol "chorus_2_lfo_rate" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "chrisarndt.de" ;
+    mod:label "YK Chorus" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:maintainer [ foaf:homepage <https://chrisarndt.de/plugins/ykchorus> ;
+            foaf:name "chrisarndt.de" ] ;
+    doap:name "YK Chorus" ;
+    rdfs:comment """
+A chorus effect inspired by well-known Japanese analog synthesizers
+""" .
+

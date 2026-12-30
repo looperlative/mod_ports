@@ -1,0 +1,138 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://jpcima.sdf1.org/lv2/string-machine-chorus-stereo> a lv2:ChorusPlugin,
+        lv2:Plugin ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    lv2:extensionData opts:interface ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 90.550003 ;
+            lv2:index 9 ;
+            lv2:maximum 100.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Chorus depth 2" ;
+            lv2:symbol "cho_depth2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 10 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Chorus model" ;
+            lv2:portProperty <http://kxstudio.sf.net/ns/lv2ext/props#NonAutomable>,
+                <http://lv2plug.in/ns/ext/port-props#expensive>,
+                lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Digital delay" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Analog bucket-brigade delay" ;
+                    rdf:value 1.000000 ] ;
+            lv2:symbol "cho_model" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default -6.000000 ;
+            lv2:index 11 ;
+            lv2:maximum 20.000000 ;
+            lv2:minimum -60.000000 ;
+            lv2:name "Wet gain" ;
+            lv2:symbol "wet_gain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default -60.000000 ;
+            lv2:index 12 ;
+            lv2:maximum 20.000000 ;
+            lv2:minimum -60.000000 ;
+            lv2:name "Dry gain" ;
+            lv2:symbol "dry_gain" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Input 2" ;
+            lv2:symbol "lv2_audio_in_2" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 4 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Enabled" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "lv2_enabled" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 100.000000 ;
+            lv2:index 5 ;
+            lv2:maximum 100.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Chorus global depth" ;
+            lv2:symbol "cho_depth" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5.834600 ;
+            lv2:index 6 ;
+            lv2:maximum 9.000000 ;
+            lv2:minimum 3.000000 ;
+            lv2:name "Chorus rate 1" ;
+            lv2:symbol "cho_rate1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 30.709999 ;
+            lv2:index 7 ;
+            lv2:maximum 100.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "Chorus depth 1" ;
+            lv2:symbol "cho_depth1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.583500 ;
+            lv2:index 8 ;
+            lv2:maximum 0.900000 ;
+            lv2:minimum 0.300000 ;
+            lv2:name "Chorus rate 2" ;
+            lv2:symbol "cho_rate2" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "Jean Pierre Cimalando" ;
+    mod:label "String machine stereo chorus" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-or-later> ;
+    doap:maintainer [ foaf:homepage <https://github.com/jpcima/string-machine> ;
+            foaf:name "Jean Pierre Cimalando" ] ;
+    doap:name "String machine stereo chorus" ;
+    rdfs:comment "Emulation of an electronic string ensemble chorus" .
+

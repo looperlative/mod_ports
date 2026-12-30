@@ -1,0 +1,92 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hannesbraun.net/ns/lv2/airwindows/debess> a lv2:DynamicsPlugin,
+        lv2:Plugin,
+        doap:Project ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 2 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 8 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Sense" ;
+            lv2:portProperty lv2:enumeration ;
+            lv2:scalePoint [ rdfs:label "Ess" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Vox" ;
+                    rdf:value 0.5 ] ;
+            lv2:symbol "sense" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In L" ;
+            lv2:symbol "inL" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In R" ;
+            lv2:symbol "inR" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Out L" ;
+            lv2:symbol "outL" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Out R" ;
+            lv2:symbol "outR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 4 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Intense" ;
+            lv2:portProperty pprops:hasStrictBounds ;
+            lv2:symbol "intense" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 5 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Sharp" ;
+            lv2:portProperty pprops:hasStrictBounds ;
+            lv2:symbol "sharp" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 6 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Depth" ;
+            lv2:portProperty pprops:hasStrictBounds ;
+            lv2:symbol "depth" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 7 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Filter" ;
+            lv2:portProperty pprops:hasStrictBounds ;
+            lv2:symbol "filter" ] ;
+    mod:brand "Airwindows" ;
+    mod:label "DeBess" ;
+    doap:license <http://spdx.org/licenses/MIT> ;
+    doap:maintainer [ foaf:homepage <https://hannesbraun.net/> ;
+            foaf:name "Hannes Braun" ] ;
+    doap:name "DeBess" ;
+    rdfs:comment "An improved DeEss, with perfect rejection of non-ess audio." .
+

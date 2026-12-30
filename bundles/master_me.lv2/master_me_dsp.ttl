@@ -1,0 +1,1067 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix bufsize: <http://lv2plug.in/ns/ext/buf-size#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix patch: <http://lv2plug.in/ns/ext/patch#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/trummerschlunk/master_me> a lv2:Plugin,
+        lv2:UtilityPlugin,
+        doap:Project ;
+    opts:supportedOption bufsize:maxBlockLength,
+        bufsize:nominalBlockLength,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    patch:readable <https://github.com/trummerschlunk/master_me#mode> ;
+    lv2:extensionData opts:interface,
+        <http://lv2plug.in/ns/ext/state#interface>,
+        <http://lv2plug.in/ns/ext/worker#interface> ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature bufsize:boundedBlockLength,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/trummerschlunk/master_me#portGroup_dpf_stereo> ;
+            lv2:designation pg:left ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 9 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "phase L" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "phase_l" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 98 ;
+            lv2:maximum 0 ;
+            lv2:minimum -70 ;
+            lv2:name "Histogram Value Out" ;
+            lv2:shortName "HistValOut" ;
+            lv2:symbol "histogram_value_out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "phase R" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "phase_r" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 11 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "mono" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "mono" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 12 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "dc blocker" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "dc_blocker" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 13 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "stereo correct" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "stereo_correct" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 14 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "gate bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "gate_bypass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default -90 ;
+            lv2:index 15 ;
+            lv2:maximum 0 ;
+            lv2:minimum -90 ;
+            lv2:name "gate threshold" ;
+            lv2:symbol "gate_threshold" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 0 ;
+            lv2:index 16 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "gate attack" ;
+            lv2:symbol "gate_attack" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 50 ;
+            lv2:index 17 ;
+            lv2:maximum 500 ;
+            lv2:minimum 0 ;
+            lv2:name "gate hold" ;
+            lv2:symbol "gate_hold" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 500 ;
+            lv2:index 18 ;
+            lv2:maximum 5000 ;
+            lv2:minimum 50 ;
+            lv2:name "gate release" ;
+            lv2:symbol "gate_release" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            pg:group <https://github.com/trummerschlunk/master_me#portGroup_dpf_stereo> ;
+            lv2:designation pg:right ;
+            lv2:index 1 ;
+            lv2:name "Audio Input 2" ;
+            lv2:symbol "lv2_audio_in_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 19 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "eq bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "eq_bypass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 5 ;
+            lv2:index 20 ;
+            lv2:maximum 1000 ;
+            lv2:minimum 5 ;
+            lv2:name "eq highpass freq" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "eq_highpass_freq" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 0 ;
+            lv2:index 21 ;
+            lv2:maximum 6 ;
+            lv2:minimum -6 ;
+            lv2:name "eq tilt gain" ;
+            lv2:symbol "eq_tilt_gain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 0 ;
+            lv2:index 22 ;
+            lv2:maximum 12 ;
+            lv2:minimum 0 ;
+            lv2:name "eq side gain" ;
+            lv2:symbol "eq_side_gain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 600 ;
+            lv2:index 23 ;
+            lv2:maximum 5000 ;
+            lv2:minimum 200 ;
+            lv2:name "eq side freq" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "eq_side_freq" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 24 ;
+            lv2:maximum 4 ;
+            lv2:minimum 0.5 ;
+            lv2:name "eq side bandwidth" ;
+            lv2:symbol "eq_side_bandwidth" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 25 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "leveler bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "leveler_bypass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 20 ;
+            lv2:index 26 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "leveler speed" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "leveler_speed" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default -14 ;
+            lv2:index 27 ;
+            lv2:maximum 0 ;
+            lv2:minimum -90 ;
+            lv2:name "leveler brake threshold" ;
+            lv2:symbol "leveler_brake_threshold" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 20 ;
+            lv2:index 28 ;
+            lv2:maximum 60 ;
+            lv2:minimum 0 ;
+            lv2:name "leveler max +" ;
+            lv2:symbol "leveler_max_plus" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            pg:group <https://github.com/trummerschlunk/master_me#portGroup_dpf_stereo> ;
+            lv2:designation pg:left ;
+            lv2:index 2 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 20 ;
+            lv2:index 29 ;
+            lv2:maximum 60 ;
+            lv2:minimum 0 ;
+            lv2:name "leveler max -" ;
+            lv2:symbol "leveler_max_minus" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 30 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "kneecomp bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "kneecomp_bypass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 20 ;
+            lv2:index 31 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "kneecomp strength" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "kneecomp_strength" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default -6 ;
+            lv2:index 32 ;
+            lv2:maximum 6 ;
+            lv2:minimum -12 ;
+            lv2:name "kneecomp tar-thresh" ;
+            lv2:symbol "kneecomp_threshold" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 20 ;
+            lv2:index 33 ;
+            lv2:maximum 100 ;
+            lv2:minimum 1 ;
+            lv2:name "kneecomp attack" ;
+            lv2:symbol "kneecomp_attack" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 200 ;
+            lv2:index 34 ;
+            lv2:maximum 1000 ;
+            lv2:minimum 1 ;
+            lv2:name "kneecomp release" ;
+            lv2:symbol "kneecomp_release" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 6 ;
+            lv2:index 35 ;
+            lv2:maximum 30 ;
+            lv2:minimum 0 ;
+            lv2:name "kneecomp knee" ;
+            lv2:symbol "kneecomp_knee" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 60 ;
+            lv2:index 36 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "kneecomp link" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "kneecomp_link" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 50 ;
+            lv2:index 37 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "kneecomp ff-fb" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "kneecomp_fffb" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 0 ;
+            lv2:index 38 ;
+            lv2:maximum 10 ;
+            lv2:minimum -10 ;
+            lv2:name "kneecomp makeup" ;
+            lv2:symbol "kneecomp_makeup" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            pg:group <https://github.com/trummerschlunk/master_me#portGroup_dpf_stereo> ;
+            lv2:designation pg:right ;
+            lv2:index 3 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 100 ;
+            lv2:index 39 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "kneecomp dry/wet" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "kneecomp_drywet" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 40 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "mscomp bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "mscomp_bypass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 10 ;
+            lv2:index 41 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "low strength" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "mscomp_low_strength" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default -6 ;
+            lv2:index 42 ;
+            lv2:maximum 12 ;
+            lv2:minimum -12 ;
+            lv2:name "low tar-thresh" ;
+            lv2:symbol "mscomp_low_threshold" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 15 ;
+            lv2:index 43 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "low attack" ;
+            lv2:symbol "mscomp_low_attack" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 150 ;
+            lv2:index 44 ;
+            lv2:maximum 1000 ;
+            lv2:minimum 1 ;
+            lv2:name "low release" ;
+            lv2:symbol "mscomp_low_release" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 12 ;
+            lv2:index 45 ;
+            lv2:maximum 30 ;
+            lv2:minimum 0 ;
+            lv2:name "low knee" ;
+            lv2:symbol "mscomp_low_knee" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 60 ;
+            lv2:index 46 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "low link" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "mscomp_low_link" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 60 ;
+            lv2:index 47 ;
+            lv2:maximum 4000 ;
+            lv2:minimum 20 ;
+            lv2:name "low crossover" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "mscomp_low_crossover" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 10 ;
+            lv2:index 48 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "high strength" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "mscomp_high_strength" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports atom:String,
+                patch:Message ;
+            lv2:designation lv2:control ;
+            lv2:index 4 ;
+            lv2:name "Events Input" ;
+            lv2:symbol "lv2_events_in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default -12 ;
+            lv2:index 49 ;
+            lv2:maximum 12 ;
+            lv2:minimum -12 ;
+            lv2:name "high tar-thresh" ;
+            lv2:symbol "mscomp_high_threshold" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 3 ;
+            lv2:index 50 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "high attack" ;
+            lv2:symbol "mscomp_high_attack" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 30 ;
+            lv2:index 51 ;
+            lv2:maximum 1000 ;
+            lv2:minimum 1 ;
+            lv2:name "high release" ;
+            lv2:symbol "mscomp_high_release" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 12 ;
+            lv2:index 52 ;
+            lv2:maximum 30 ;
+            lv2:minimum 0 ;
+            lv2:name "high knee" ;
+            lv2:symbol "mscomp_high_knee" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 30 ;
+            lv2:index 53 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "high link" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "mscomp_high_link" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 8000 ;
+            lv2:index 54 ;
+            lv2:maximum 20000 ;
+            lv2:minimum 5000 ;
+            lv2:name "high crossover" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "mscomp_high_crossover" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 1 ;
+            lv2:index 55 ;
+            lv2:maximum 6 ;
+            lv2:minimum -6 ;
+            lv2:name "makeup" ;
+            lv2:symbol "mscomp_output_gain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 56 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "limiter bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "limiter_bypass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 80 ;
+            lv2:index 57 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "limiter strength" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "limiter_strength" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 6 ;
+            lv2:index 58 ;
+            lv2:maximum 12 ;
+            lv2:minimum -12 ;
+            lv2:name "limiter tar-thresh" ;
+            lv2:symbol "limiter_threshold" ],
+        [ a atom:AtomPort,
+                lv2:OutputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports atom:String,
+                patch:Message ;
+            lv2:designation lv2:control ;
+            lv2:index 5 ;
+            lv2:name "Events Output" ;
+            lv2:symbol "lv2_events_out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 1 ;
+            lv2:index 59 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "limiter attack" ;
+            lv2:symbol "limiter_attack" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 40 ;
+            lv2:index 60 ;
+            lv2:maximum 400 ;
+            lv2:minimum 1 ;
+            lv2:name "limiter release" ;
+            lv2:symbol "limiter_release" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 8 ;
+            lv2:index 61 ;
+            lv2:maximum 12 ;
+            lv2:minimum 0 ;
+            lv2:name "limiter knee" ;
+            lv2:symbol "limiter_knee" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:pc ;
+            lv2:default 50 ;
+            lv2:index 62 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "limiter ff-fb" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "limiter_fffb" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 0 ;
+            lv2:index 63 ;
+            lv2:maximum 10 ;
+            lv2:minimum -10 ;
+            lv2:name "limiter makeup" ;
+            lv2:symbol "limiter_makeup" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 64 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "brickwall bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "brickwall_bypass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default -1 ;
+            lv2:index 65 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "brickwall ceiling" ;
+            lv2:symbol "brickwall_ceiling" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:ms ;
+            lv2:default 75 ;
+            lv2:index 66 ;
+            lv2:maximum 100 ;
+            lv2:minimum 5 ;
+            lv2:name "brickwall release" ;
+            lv2:symbol "brickwall_release" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 67 ;
+            lv2:maximum 0 ;
+            lv2:minimum -70 ;
+            lv2:name "in L" ;
+            lv2:symbol "peakmeter_in_l" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 68 ;
+            lv2:maximum 0 ;
+            lv2:minimum -70 ;
+            lv2:name "in R" ;
+            lv2:symbol "peakmeter_in_r" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 6 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Enabled" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "lv2_enabled" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 69 ;
+            lv2:maximum 0 ;
+            lv2:minimum -70 ;
+            lv2:name "in lufs-s" ;
+            lv2:symbol "lufs_in" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 70 ;
+            lv2:maximum 50 ;
+            lv2:minimum -50 ;
+            lv2:name "leveler gain" ;
+            lv2:symbol "leveler_gain" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 71 ;
+            lv2:maximum 0 ;
+            lv2:minimum -70 ;
+            lv2:name "out lufs-s" ;
+            lv2:symbol "lufs_out" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 72 ;
+            lv2:maximum 0 ;
+            lv2:minimum -70 ;
+            lv2:name "out L" ;
+            lv2:symbol "peakmeter_out_l" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 73 ;
+            lv2:maximum 0 ;
+            lv2:minimum -70 ;
+            lv2:name "out R" ;
+            lv2:symbol "peakmeter_out_r" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 74 ;
+            lv2:maximum 0 ;
+            lv2:minimum -70 ;
+            lv2:name "gate meter" ;
+            lv2:symbol "gate_meter" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:pc ;
+            lv2:index 75 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "leveler brake" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "leveler_brake" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 76 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "kneecomp meter 0" ;
+            lv2:symbol "kneecomp_meter_0" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 77 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "kneecomp meter 1" ;
+            lv2:symbol "kneecomp_meter_1" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 78 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5cc47db0" ;
+            lv2:symbol "msredux11" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default -18 ;
+            lv2:index 7 ;
+            lv2:maximum -2 ;
+            lv2:minimum -50 ;
+            lv2:name "Target" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "target" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 79 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5cce9770" ;
+            lv2:symbol "msredux12" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 80 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5cc2c910" ;
+            lv2:symbol "msredux21" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 81 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5cce6360" ;
+            lv2:symbol "msredux22" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 82 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5cbfdbb0" ;
+            lv2:symbol "msredux31" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 83 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5cce3040" ;
+            lv2:symbol "msredux32" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 84 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5cbced90" ;
+            lv2:symbol "msredux41" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 85 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5ccdfd20" ;
+            lv2:symbol "msredux42" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 86 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5cb9ff70" ;
+            lv2:symbol "msredux51" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 87 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5ccdca00" ;
+            lv2:symbol "msredux52" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 88 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5cb71150" ;
+            lv2:symbol "msredux61" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:db ;
+            lv2:default 0 ;
+            lv2:index 8 ;
+            lv2:maximum 24 ;
+            lv2:minimum -100 ;
+            lv2:name "input gain" ;
+            lv2:symbol "in_gain" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 89 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5ccd96e0" ;
+            lv2:symbol "msredux62" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 90 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5cb42330" ;
+            lv2:symbol "msredux71" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 91 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5ccd63c0" ;
+            lv2:symbol "msredux72" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 92 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5cb14060" ;
+            lv2:symbol "msredux81" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 93 ;
+            lv2:maximum 0 ;
+            lv2:minimum -6 ;
+            lv2:name "0x564c5ccd3f00" ;
+            lv2:symbol "msredux82" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 94 ;
+            lv2:maximum 0 ;
+            lv2:minimum -12 ;
+            lv2:name "limiter gain reduction" ;
+            lv2:symbol "limiter_gain_reduction" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 95 ;
+            lv2:maximum 0 ;
+            lv2:minimum -20 ;
+            lv2:name "lim" ;
+            lv2:symbol "brickwall_limit" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit [ a unit:Unit ;
+                    rdfs:label "frames" ;
+                    unit:render "%d frames" ;
+                    unit:symbol "frames" ] ;
+            lv2:index 96 ;
+            lv2:maximum 16384 ;
+            lv2:minimum 4096 ;
+            lv2:name "Histogram Buffer Size" ;
+            lv2:portProperty lv2:integer ;
+            lv2:shortName "HistBufSize" ;
+            lv2:symbol "histogram_buffer_size" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            unit:unit unit:db ;
+            lv2:index 97 ;
+            lv2:maximum 0 ;
+            lv2:minimum -70 ;
+            lv2:name "Histogram Value In" ;
+            lv2:shortName "HistValIn" ;
+            lv2:symbol "histogram_value_in" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map>,
+        <http://lv2plug.in/ns/ext/worker#schedule> ;
+    mod:brand "Klaus Scheuermann" ;
+    mod:label "master_me" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer [ foaf:homepage <https://4ohm.de/> ;
+            foaf:name "Klaus Scheuermann" ] ;
+    doap:name "master_me" ;
+    rdfs:comment """
+master_me is an automatic audio mastering plugin for live-streaming, podcasting and internet radio stations.
+Introducing no latency, it takes care of master levels and ‘polishes’ the sound with a chain of effects, closely modeled after the audio chain of Klaus Scheuermann’s mastering studio in Berlin, Germany.
+
+The main concept of master_me is the combination of a leveler and a chain of dynamics processors.
+The leveler can be seen as a big volume knob which you would grab, when the sound is too low or too high for your taste.
+
+Signal Flow:
+
+ - Pre-processing
+ - Gate
+ - EQ
+ - Leveler
+ - Knee Compressor
+ - Multiband Mid-Side Compressor
+ - Limiter
+ - Brickwall
+
+
+Module: pre-processing
+
+The ‘pre-processing’ module contains:
+
+ - a gain-slider to apply gain to the incoming signal before it hits master_me.
+ - a ‘mono’ switch
+ - phase switches for both left and right channels
+ - ‘stereo-correct’ switch (custom designed process, see 'stereo-correct')
+
+Module: gate
+
+A simple noise gate with the following parameters:
+
+ - threshold
+ - attack
+ - release
+
+Module: EQ
+
+The EQ offers some simple tools for frequency spectrum manipulation. The parameters are:
+
+ - highpass frequency: the cutoff frequency of a soft highpass filter
+ - tilt-gain: gain of a 'tilt' equalizer, which will bend the frequency spectrum either to the higher frequencies or the lower frequencies.
+ - side-eq gain: gain parameter of the 'side-eq' which boosts a certain frequency range in the side signal in order to make the sound 'wider'.
+ - side-eq frequency: center frequency of the side-eq
+ - side-eq bandwidth: width of the side-eq
+
+Module: leveler
+
+The leveler is the most critical part of master_me. It will listen to the incoming signal and adjust it's volume to meet the target loudness. In order to make this as smooth and natural as possible, a complex algorithm was designed. The following parameters can be set:
+
+ - target loudness: in lufs, a slider also available in 'easy' mode, next to the input meters on the left). Typical target loudness values are -18lufs for video streaming, -14lufs for podcasting, -23lufs for EBU broadcast standard.
+ - brake threshold: this parameter is used by the leveler to detect silence. When silence is detected, the leveler 'freezes' and waits for incoming audio before it continues to adjust the loudness.
+ - max +: determines the maximum amount of positive gain the leveler can apply to the incoming signal
+ - max -: determines the maximum amount of negative gain the leveler can apply to the incoming signal
+ - the brake-meter shows silence detection.
+
+Module: knee compressor
+
+The knee compressor is a slow and soft mid-side compression module. It functions as a subtile, swinging compressor. Typical equivalents in the analog domain would be a Manley Stereo VARIABLE MU® compressor or a Vertigo VSC-2. The following parameters can be set:
+
+ - strength: correlating to the ratio of compression. 0% equals a ratio of 1:1, 100% equals a ratio of 1:infinity
+ - tar-thresh: offsets the compressors threshold, dependent on the target loudness.
+ - attack: compressor's attack time in milliseconds
+ - release: compressor's release time in milliseconds
+ - knee: compressor's knee in dB
+ - link: amount of gain reduction linking between mid and side channels
+ - ff-fb: feedforward-feedback determines, where the compressor receives it's side-chain signal from. feedforward is the input of the compressor, feedback is the output of the 'brickwall' module.
+ - make-up: simple gain makeup after compression
+ - dry-wet: fades between the input signal and the compressed signal
+ - the meters show the amount of compression on each channels
+
+Module: multiband mid/side compressor
+
+Being perhaps the most complicated module of master_me, this module works like this:
+
+The audio is first converted from stereo to mid-side and then split into 8 frequency bands.
+The parameters apply to the lowest band (low) and the highest band (high).
+For the 6 bands in between, the parameters are interpolated between 'low' and 'high'.
+
+The parameters for the lowest and highest band are:
+
+ - strength: correlating to the ratio of compression. 0% equals a ratio of 1:1, 100% equals a ratio of 1:infinity
+ - tar-thresh: offsets the band's threshold, dependent on the target loudness.
+ - attack: band's attack time in milliseconds
+ - release: band's release time in milliseconds
+ - knee: band's knee in dB
+ - link: amount of gain reduction linking between mid and side channels
+ - crossover: the lowest and highest crossover frequencies can be set here. All crossovers in between will be interpolated.
+ - the upper row of meters shows the gain reduction for all eight mid channels
+ - the lower row of meters shows the gain reduction for all eight side channels
+
+Module: limiter
+
+The 'limiter' it is rather a sound-shaping limiter than a clip-protection limiter.
+It's equivalents in the analog domain would typically be a Chandler TG-1 or a UREI 1178.
+Although the limiter can apply high compression ratios, it will not prevent from digital overshoots higher than threshold (which the brickwall module will take care of).
+The parameters are:
+
+ - strength: correlating to the ratio of compression. 0% equals a ratio of 1:1, 100% equals a ratio of 1:infinity
+ - tar-thresh: offsets the limiter's threshold, dependent on the target loudness.
+ - attack: limiter's attack time in milliseconds
+ - release: limiter's release time in milliseconds
+ - knee: limiter's knee in dB
+ - ff-fb: feedforward-feedback determines, where the limiter receives it's side-chain signal from. feedforward is the input of the limiter, feedback is the output of the limiter.
+ - make-up: simple gain makeup after limiting.
+ - gain reduction meter: shows gain reduction applied to the signal.
+
+Module: brickwall
+
+The 'brickwall' module is the last process in master_me's chain of modules.
+It is a fast brickwall limiter which will not allow any peaks above the desired 'ceiling'.
+The 'brickwall' process is a protection limiter and will not sound nice, if it needs to work a lot.
+
+
+Custom module: stereo correct
+
+This process was custom developed for the Chaos Computer Club's VOC (video operation center).
+It constantly checks the phase of an incoming signal.
+
+If phase == 1, all audio is made mono.
+If phase == -1, one channel is phase switched and the audio is monofied.
+
+This helps detect and fix broken audio signals and unwanted panning
+
+
+Concept and idea: Klaus Scheuermann
+DSP: Klaus Scheuermann (trummerschlunk), Bart Brouns (magnetophon), Robin Gareus (x42), Jakob Dübel (jkbd)
+GUI, Plugin: Filipe Coelho (falkTX)
+Logo, Artwork: Peter Schlossnikel
+
+More contributions from: Julius Smith, Dario Sanfilippo, Stéphane Letz, Romain Michon, Yann Orlarey, the Faust community.
+""" .
+
+<https://github.com/trummerschlunk/master_me#mode> a lv2:Parameter ;
+    rdfs:label "Mode" ;
+    rdfs:comment "Simple vs Advanced mode switch" ;
+    rdfs:range atom:String .
+
+<https://github.com/trummerschlunk/master_me#portGroup_dpf_stereo> a pg:Group,
+        pg:StereoGroup ;
+    lv2:name "Stereo" ;
+    lv2:symbol "dpf_stereo" .
+

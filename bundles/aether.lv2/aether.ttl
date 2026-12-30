@@ -1,0 +1,597 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix param: <http://lv2plug.in/ns/ext/parameters#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix props: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsz: <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix ui: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://dougal-s.github.io#plugins> a doap:Project ;
+    doap:maintainer <http://dougal-s.github.io> ;
+    doap:name "Aether" .
+
+<http://github.com/Dougal-s/Aether> a lv2:Plugin,
+        lv2:ReverbPlugin ;
+    pg:mainInput <http://github.com/Dougal-s/Aether#input> ;
+    pg:mainOutput <http://github.com/Dougal-s/Aether#output> ;
+    ui:ui <http://github.com/Dougal-s/Aether#ui> ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 2 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            lv2:designation lv2:control ;
+            lv2:index 0 ;
+            lv2:name "control" ;
+            lv2:symbol "control" ;
+            rdfs:comment "UI -> DSP communication" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 10.0 ;
+            lv2:index 9 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Early Level" ;
+            lv2:symbol "early_level" ;
+            rdfs:comment "Level of the early reflections signal mixed into the output" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 20.0 ;
+            lv2:index 10 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Late Level" ;
+            lv2:symbol "late_level" ;
+            rdfs:comment "Level of the late reverberations signal mixed into the output" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 11 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Interpolate" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "interpolate" ;
+            rdfs:comment "Enables or disables linear interpolation in the late diffusion block" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 100.0 ;
+            lv2:index 12 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Width" ;
+            lv2:symbol "width" ;
+            rdfs:comment "Stereo width of the input" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:ms ;
+            lv2:default 20.0 ;
+            lv2:index 13 ;
+            lv2:maximum 400.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Predelay" ;
+            lv2:symbol "predelay" ;
+            rdfs:comment "Delay between the input signal and the first reverberations" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 14 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Early Low Cut Enabled" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "early_low_cut_enabled" ;
+            rdfs:comment "Enables/Disables the low cut filter applied before the signal enters the reverberation unit" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 15.0 ;
+            lv2:index 15 ;
+            lv2:maximum 22000 ;
+            lv2:minimum 15.0 ;
+            lv2:name "Early Low Cut Cutoff" ;
+            lv2:portProperty props:logarithmic ;
+            lv2:symbol "early_low_cut_cutoff" ;
+            rdfs:comment "The cutoff frequency of the low cut filter applied before the signal enters the reverberation unit" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 16 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Early High Cut Enabled" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "early_high_cut_enabled" ;
+            rdfs:comment "Enables/Disables the high cut filter applied before the signal enters the reverberation unit" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 20000 ;
+            lv2:index 17 ;
+            lv2:maximum 22000 ;
+            lv2:minimum 15.0 ;
+            lv2:name "Early High Cut Cutoff" ;
+            lv2:portProperty props:logarithmic ;
+            lv2:symbol "early_high_cut_cutoff" ;
+            rdfs:comment "The cutoff frequency of the high cut filter applied before the signal enters the reverberation unit" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 12 ;
+            lv2:index 18 ;
+            lv2:maximum 50 ;
+            lv2:minimum 1 ;
+            lv2:name "Delay Taps" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "early_taps" ;
+            rdfs:comment "The number of delay taps in the early reflections multitap delay" ],
+        [ a atom:AtomPort,
+                lv2:OutputPort ;
+            atom:bufferType atom:Sequence ;
+            rsz:minimumSize 131428 ;
+            lv2:designation lv2:control ;
+            lv2:index 1 ;
+            lv2:name "Notify" ;
+            lv2:symbol "notify" ;
+            rdfs:comment "DSP -> UI communication" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:ms ;
+            lv2:default 200.0 ;
+            lv2:index 19 ;
+            lv2:maximum 500.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Early Delay Length" ;
+            lv2:symbol "early_tap_length" ;
+            rdfs:comment "The length of the early reflections multitap delay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 100.0 ;
+            lv2:index 20 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Early Tap Mix" ;
+            lv2:symbol "early_tap_mix" ;
+            rdfs:comment "Dry/wet ratio of the multitap delay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 21 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Early Tap Decay" ;
+            lv2:symbol "early_tap_decay" ;
+            rdfs:comment "The curvature of the early reflections impulse response" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 7 ;
+            lv2:index 22 ;
+            lv2:maximum 8 ;
+            lv2:minimum 0 ;
+            lv2:name "Early Diffusion Stages" ;
+            lv2:portProperty props:causesArtifacts,
+                lv2:integer ;
+            lv2:symbol "early_diffusion_stages" ;
+            rdfs:comment "The number of series allpass filters in the early reflections diffusion block" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:ms ;
+            lv2:default 20 ;
+            lv2:index 23 ;
+            lv2:maximum 100 ;
+            lv2:minimum 10 ;
+            lv2:name "Early Diffusion Delay" ;
+            lv2:symbol "early_diffusion_delay" ;
+            rdfs:comment "The delay in the early reflections diffusion block" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:ms ;
+            lv2:default 0.0 ;
+            lv2:index 24 ;
+            lv2:maximum 3.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Early Diffusion Mod Depth" ;
+            lv2:symbol "early_diffusion_mod_depth" ;
+            rdfs:comment "The modulation depth of the early reflections diffusion block delay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 1 ;
+            lv2:index 25 ;
+            lv2:maximum 5 ;
+            lv2:minimum 0 ;
+            lv2:name "Early Diffusion Mod Rate" ;
+            lv2:symbol "early_diffusion_mod_rate" ;
+            rdfs:comment "The modulation rate of the early reflections diffusion block delay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:coef ;
+            lv2:default 0.7 ;
+            lv2:index 26 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Early Diffusion Feedback" ;
+            lv2:symbol "early_diffusion_feedback" ;
+            rdfs:comment "The feedback in the early reflections diffusion block" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 27 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Late Order" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Pre" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Post" ;
+                    rdf:value 1 ] ;
+            lv2:symbol "late_order" ;
+            rdfs:comment "Controls the signal path in the late reverberation unit" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            pg:group <http://github.com/Dougal-s/Aether#input> ;
+            lv2:designation pg:left ;
+            lv2:index 2 ;
+            lv2:name "In Left" ;
+            lv2:symbol "in_left" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 3 ;
+            lv2:index 28 ;
+            lv2:maximum 12 ;
+            lv2:minimum 1 ;
+            lv2:name "Late Delay Lines" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "late_delay_lines" ;
+            rdfs:comment "The number of delay lines in the late reverberation unit" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:ms ;
+            lv2:default 100.0 ;
+            lv2:index 29 ;
+            lv2:maximum 1000.0 ;
+            lv2:minimum 0.05 ;
+            lv2:name "Late Delay" ;
+            lv2:symbol "late_Delay" ;
+            rdfs:comment "The delay time in the late reverberation delay lines" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:ms ;
+            lv2:default 0.2 ;
+            lv2:index 30 ;
+            lv2:maximum 50.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Late Delay Mod Depth" ;
+            lv2:symbol "late_delay_mod_depth" ;
+            rdfs:comment "The modulation depth of the line delay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 0.2 ;
+            lv2:index 31 ;
+            lv2:maximum 5.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Late Line Mod Rate" ;
+            lv2:symbol "late_delay_mod_rate" ;
+            rdfs:comment "The modulation rate of the line delay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:coef ;
+            lv2:default 0.7 ;
+            lv2:index 32 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Late Delay Line Feedback" ;
+            lv2:symbol "late_delay_line_feedback" ;
+            rdfs:comment "The delay line feedback" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 7 ;
+            lv2:index 33 ;
+            lv2:maximum 8 ;
+            lv2:minimum 0 ;
+            lv2:name "Late Diffusion Stages" ;
+            lv2:portProperty props:causesArtifacts,
+                lv2:integer ;
+            lv2:symbol "late_diffusion_stages" ;
+            rdfs:comment "The number of series allpass filters in the late diffusion block" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:ms ;
+            lv2:default 50 ;
+            lv2:index 34 ;
+            lv2:maximum 100 ;
+            lv2:minimum 10 ;
+            lv2:name "Late Diffusion Delay" ;
+            lv2:symbol "late_diffusion_delay" ;
+            rdfs:comment "The delay in the late diffusion block" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:ms ;
+            lv2:default 0.2 ;
+            lv2:index 35 ;
+            lv2:maximum 3.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Late Diffusion Mod Depth" ;
+            lv2:symbol "late_diffusion_mod_depth" ;
+            rdfs:comment "The modulation depth of the late diffusion block delay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 0.5 ;
+            lv2:index 36 ;
+            lv2:maximum 5.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Late Diffusion Mod Rate" ;
+            lv2:symbol "late_diffusion_mod_rate" ;
+            rdfs:comment "The modulation rate of the late diffusion block delay" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            pg:group <http://github.com/Dougal-s/Aether#input> ;
+            lv2:designation pg:right ;
+            lv2:index 3 ;
+            lv2:name "In Right" ;
+            lv2:symbol "in_right" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:coef ;
+            lv2:default 0.7 ;
+            lv2:index 37 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Late Diffusion Feedback" ;
+            lv2:symbol "late_diffusion_feedback" ;
+            rdfs:comment "The feedback in the late diffusion block" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 38 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Late Low Shelf Enabled" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "late_low_shelf_enabled" ;
+            rdfs:comment "Enables/Disables the late reverberations low shelf filter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 100.0 ;
+            lv2:index 39 ;
+            lv2:maximum 22000.0 ;
+            lv2:minimum 15.0 ;
+            lv2:name "Late Low Shelf Cutoff" ;
+            lv2:portProperty props:logarithmic ;
+            lv2:symbol "late_low_shelf_cutoff" ;
+            rdfs:comment "The cutoff frequency of the late reverberations low shelf filter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default -2.0 ;
+            lv2:index 40 ;
+            lv2:maximum 0.0 ;
+            lv2:minimum -24.0 ;
+            lv2:name "Late Low Shelf Gain" ;
+            lv2:symbol "late_low_shelf_gain" ;
+            rdfs:comment "The gain of the late reverberations low shelf filter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 41 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Late high Shelf Enabled" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "late_high_shelf_enabled" ;
+            rdfs:comment "Enables/Disables the late reverberations high shelf filter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 1500.0 ;
+            lv2:index 42 ;
+            lv2:maximum 22000.0 ;
+            lv2:minimum 15.0 ;
+            lv2:name "Late high Shelf Cutoff" ;
+            lv2:portProperty props:logarithmic ;
+            lv2:symbol "late_high_shelf_cutoff" ;
+            rdfs:comment "The cutoff frequency of the late reverberations high shelf filter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default -3.0 ;
+            lv2:index 43 ;
+            lv2:maximum 0.0 ;
+            lv2:minimum -24.0 ;
+            lv2:name "Late high Shelf Gain" ;
+            lv2:symbol "late_high_shelf_gain" ;
+            rdfs:comment "The gain of the late reverberations high shelf filter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 44 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Late High Cut Enabled" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "late_high_cut_enabled" ;
+            rdfs:comment "Enables/Disables the late reverberations high cut filter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 20000 ;
+            lv2:index 45 ;
+            lv2:maximum 22000 ;
+            lv2:minimum 15.0 ;
+            lv2:name "Late High Cut Cutoff" ;
+            lv2:portProperty props:logarithmic ;
+            lv2:symbol "late_high_cut_cutoff" ;
+            rdfs:comment "The cutoff frequency of the late reverberations high cut filter" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 80.0 ;
+            lv2:index 46 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Seed Crossmix" ;
+            lv2:symbol "seed_crossmix" ;
+            rdfs:comment "How much random values for the left and right channels are mixed" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            pg:group <http://github.com/Dougal-s/Aether#output> ;
+            lv2:designation pg:left ;
+            lv2:index 4 ;
+            lv2:name "Out Left" ;
+            lv2:symbol "out_left" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 47 ;
+            lv2:maximum 99999 ;
+            lv2:minimum 1 ;
+            lv2:name "Tap Seed" ;
+            lv2:portProperty props:causesArtifacts,
+                lv2:integer ;
+            lv2:symbol "tap_seed" ;
+            rdfs:comment "The seed used by the early reflections multitap delay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 48 ;
+            lv2:maximum 99999 ;
+            lv2:minimum 1 ;
+            lv2:name "Early Diffusion Seed" ;
+            lv2:portProperty props:causesArtifacts,
+                lv2:integer ;
+            lv2:symbol "early_diffusion_seed" ;
+            rdfs:comment "The seed used by the early reflections diffusion block" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 49 ;
+            lv2:maximum 99999 ;
+            lv2:minimum 1 ;
+            lv2:name "Delay Seed" ;
+            lv2:portProperty props:causesArtifacts,
+                lv2:integer ;
+            lv2:symbol "delay_seed" ;
+            rdfs:comment "The seed used by the late reverberations modulated delay line" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 50 ;
+            lv2:maximum 99999 ;
+            lv2:minimum 1 ;
+            lv2:name "Late Diffusion Seed" ;
+            lv2:portProperty props:causesArtifacts,
+                lv2:integer ;
+            lv2:symbol "late_diffusion_seed" ;
+            rdfs:comment "The seed used by the late reverberations diffusion block" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default -12.0 ;
+            lv2:index 51 ;
+            lv2:maximum 12.0 ;
+            lv2:minimum -12.0 ;
+            lv2:name "Early Diffusion Saturation Drive" ;
+            lv2:portProperty lv2:connectionOptional ;
+            lv2:scalePoint [ rdfs:label "Off" ;
+                    rdf:value -12.0 ] ;
+            lv2:symbol "early_diffusion_drive" ;
+            rdfs:comment "Intensity of the saturation in the early diffusion allpass filter feedback loops" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default -12.0 ;
+            lv2:index 52 ;
+            lv2:maximum 12.0 ;
+            lv2:minimum -12.0 ;
+            lv2:name "Late Diffusion Saturation Drive" ;
+            lv2:portProperty lv2:connectionOptional ;
+            lv2:scalePoint [ rdfs:label "Off" ;
+                    rdf:value -12.0 ] ;
+            lv2:symbol "late_diffusion_drive" ;
+            rdfs:comment "Intensity of the saturation in the early diffusion allpass filter feedback loops" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            pg:group <http://github.com/Dougal-s/Aether#output> ;
+            lv2:designation pg:right ;
+            lv2:index 5 ;
+            lv2:name "Out Right" ;
+            lv2:symbol "out_right" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 100.0 ;
+            lv2:designation param:wetDryRatio ;
+            lv2:index 6 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mix" ;
+            lv2:symbol "mix" ;
+            rdfs:comment "dry/wet ratio" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 80.0 ;
+            lv2:index 7 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Dry Level" ;
+            lv2:symbol "dry_level" ;
+            rdfs:comment "Level of the dry signal mixed into the output" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 20.0 ;
+            lv2:index 8 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Predelay Level" ;
+            lv2:symbol "predelay_level" ;
+            rdfs:comment "Level of the predelayed signal mixed into the output" ] ;
+    lv2:project <http://dougal-s.github.io#plugins> ;
+    lv2:requiredFeature urid:map ;
+    mod:brand "Dougal Stewart" ;
+    mod:label "Aether" ;
+    doap:license <http://spdx.org/licenses/MIT> ;
+    doap:name "Aether" ;
+    rdfs:comment "A stereo algorithmic reverb based on Cloudseed" .
+
+<http://github.com/Dougal-s/Aether#ui> a ui:X11UI ;
+    ui:portNotification [ ui:notifyType atom:Blank ;
+            ui:plugin <http://github.com/Dougal-s/Aether> ;
+            lv2:symbol "notify" ] ;
+    lv2:binary <aether_ui.so> ;
+    lv2:extensionData ui:idleInterface ;
+    lv2:optionalFeature ui:parent,
+        ui:resize ;
+    lv2:requiredFeature ui:idleInterface .
+
+<http://dougal-s.github.io> a foaf:Person ;
+    foaf:homepage <http://dougal-s.github.io> ;
+    foaf:mbox <mailto:dougal.koji@gmail.com> ;
+    foaf:name "Dougal Stewart" .
+
+<http://github.com/Dougal-s/Aether#output> a pg:OutputGroup,
+        pg:StereoGroup ;
+    pg:source <http://github.com/Dougal-s/Aether#input> ;
+    lv2:symbol "output" .
+
+<http://github.com/Dougal-s/Aether#input> a pg:InputGroup,
+        pg:StereoGroup ;
+    lv2:symbol "input" .
+

@@ -1,0 +1,428 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix epp: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsz: <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix time1: <http://lv2plug.in/ns/ext/time#> .
+@prefix unit: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:hvcc:WOW> a lv2:ModulatorPlugin,
+        lv2:Plugin,
+        doap:Project ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    lv2:extensionData opts:interface ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_delay> ;
+            unit:unit unit:ms ;
+            lv2:default 0 ;
+            lv2:index 7 ;
+            lv2:maximum 1500 ;
+            lv2:minimum 0 ;
+            lv2:name "time" ;
+            lv2:portProperty mod:tapTempo,
+                mod:tempoRelatedDynamicScalePoints ;
+            lv2:symbol "delay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_tape> ;
+            lv2:default 0 ;
+            lv2:index 8 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "drops volume" ;
+            lv2:symbol "drops" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_tape> ;
+            lv2:default 500 ;
+            lv2:index 9 ;
+            lv2:maximum 5000 ;
+            lv2:minimum 100 ;
+            lv2:name "drops rate" ;
+            lv2:symbol "drops_speed" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_mix> ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "dry" ;
+            lv2:symbol "dry" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_delay> ;
+            lv2:default 0 ;
+            lv2:index 11 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "feedback" ;
+            lv2:symbol "feedback" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_flanger> ;
+            lv2:default 0 ;
+            lv2:index 12 ;
+            lv2:maximum 5 ;
+            lv2:minimum 0 ;
+            lv2:name "flange Depth" ;
+            lv2:symbol "flanged" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_flanger> ;
+            lv2:default 0 ;
+            lv2:index 13 ;
+            lv2:maximum 5 ;
+            lv2:minimum 0 ;
+            lv2:name "flange speed" ;
+            lv2:symbol "flanges" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_flutter> ;
+            lv2:default 0 ;
+            lv2:index 14 ;
+            lv2:maximum 1000 ;
+            lv2:minimum -1000 ;
+            lv2:name "fluter Depth ENV" ;
+            lv2:symbol "flutter_d_env" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_flutter> ;
+            lv2:default 0 ;
+            lv2:index 15 ;
+            lv2:maximum 1000 ;
+            lv2:minimum -1000 ;
+            lv2:name "fluter Speed ENV" ;
+            lv2:symbol "flutter_s_env" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_flutter> ;
+            lv2:default 0.05 ;
+            lv2:index 16 ;
+            lv2:maximum 20 ;
+            lv2:minimum 0 ;
+            lv2:name "flutter depth" ;
+            lv2:symbol "flutter_d" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Input 2" ;
+            lv2:symbol "lv2_audio_in_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_flutter> ;
+            lv2:default 5 ;
+            lv2:index 17 ;
+            lv2:maximum 20 ;
+            lv2:minimum 0 ;
+            lv2:name "flutter speed" ;
+            lv2:symbol "flutter_s" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_flutter> ;
+            lv2:default 0 ;
+            lv2:index 18 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "fluttter shape" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "sin" ;
+                    rdf:value 0 ],
+                [ rdfs:label "triangle" ;
+                    rdf:value 1 ],
+                [ rdfs:label "saw" ;
+                    rdf:value 2 ] ;
+            lv2:symbol "fluttter_shape" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_flutter> ;
+            lv2:default -1 ;
+            lv2:index 19 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "futter shape invert" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "futter_shape_invert" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_filter> ;
+            lv2:default 0 ;
+            lv2:index 20 ;
+            lv2:maximum 20000 ;
+            lv2:minimum 0 ;
+            lv2:name "hipass" ;
+            lv2:symbol "hipass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_filter> ;
+            lv2:default 20000 ;
+            lv2:index 21 ;
+            lv2:maximum 20000 ;
+            lv2:minimum 0 ;
+            lv2:name "lowpass" ;
+            lv2:symbol "lowpass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_tape> ;
+            lv2:default 0 ;
+            lv2:index 22 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "noise" ;
+            lv2:symbol "noise" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_delay> ;
+            lv2:default 0 ;
+            lv2:index 23 ;
+            lv2:maximum 200 ;
+            lv2:minimum 0 ;
+            lv2:name "head offset" ;
+            lv2:symbol "offset" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_delay> ;
+            lv2:default 0 ;
+            lv2:index 24 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "time link" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "offset_link" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_tape> ;
+            lv2:default 0 ;
+            lv2:index 25 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "saturate" ;
+            lv2:symbol "saturate" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_tape> ;
+            lv2:default 0 ;
+            lv2:index 26 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "saturate Bright" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "saturate_bright" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_tape> ;
+            lv2:default 0 ;
+            lv2:index 27 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "saturate dry" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "saturate_dry" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_tape> ;
+            lv2:default 1 ;
+            lv2:index 28 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "saturate wet" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "saturate_wet" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_delay> ;
+            lv2:default 0 ;
+            lv2:index 29 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "tap tempo" ;
+            lv2:portProperty epp:trigger,
+                lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "tap_tempo" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_mix> ;
+            lv2:default 1 ;
+            lv2:index 30 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "wet" ;
+            lv2:symbol "wet" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_wow> ;
+            lv2:default 0 ;
+            lv2:index 31 ;
+            lv2:maximum 1000 ;
+            lv2:minimum -1000 ;
+            lv2:name "wow Depth ENV" ;
+            lv2:symbol "wow_d_env" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_wow> ;
+            lv2:default 0 ;
+            lv2:index 32 ;
+            lv2:maximum 1000 ;
+            lv2:minimum -1000 ;
+            lv2:name "wow Speed ENV" ;
+            lv2:symbol "wow_s_env" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_wow> ;
+            lv2:default 3 ;
+            lv2:index 33 ;
+            lv2:maximum 20 ;
+            lv2:minimum 0 ;
+            lv2:name "wow depth" ;
+            lv2:symbol "wow_d" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_wow> ;
+            lv2:default 0.5 ;
+            lv2:index 34 ;
+            lv2:maximum 20 ;
+            lv2:minimum 0 ;
+            lv2:name "wow speed" ;
+            lv2:symbol "wow_s" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_wow> ;
+            lv2:default 0 ;
+            lv2:index 35 ;
+            lv2:maximum 3 ;
+            lv2:minimum 0 ;
+            lv2:name "wow shape" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "sin" ;
+                    rdf:value 0 ],
+                [ rdfs:label "triangle" ;
+                    rdf:value 1 ],
+                [ rdfs:label "saw" ;
+                    rdf:value 2 ],
+                [ rdfs:label "barber pole" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "wow_shape" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_wow> ;
+            lv2:default -1 ;
+            lv2:index 36 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "wow shape invert" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "wow_shape_invert" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports time1:Position ;
+            rsz:minimumSize 2048 ;
+            lv2:index 4 ;
+            lv2:name "Events Input" ;
+            lv2:symbol "lv2_events_in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_envelope> ;
+            lv2:default -1 ;
+            lv2:index 5 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "ENV source" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "dry" ;
+                    rdf:value -1 ],
+                [ rdfs:label "wet" ;
+                    rdf:value 1 ] ;
+            lv2:symbol "env_source" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group <urn:hvcc:WOW#group_delay> ;
+            lv2:default 0 ;
+            lv2:index 6 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "cross feedback" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "cross_feedback" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "Jacube" ;
+    mod:label "_WOW_" ;
+    doap:license <http://spdx.org/licenses/ISC> ;
+    doap:maintainer [ foaf:name "Jacube" ] ;
+    doap:name "WOW" ;
+    rdfs:comment "The WOW tries to imitate the effect we know from tape players called wow and flutter." .
+
+<urn:hvcc:WOW#group_envelope> a pg:InputGroup ;
+    lv2:index 2 ;
+    lv2:name "Envelope" ;
+    lv2:symbol "envelope" .
+
+<urn:hvcc:WOW#group_filter> a pg:InputGroup ;
+    lv2:index 6 ;
+    lv2:name "Filter" ;
+    lv2:symbol "filter" .
+
+<urn:hvcc:WOW#group_flanger> a pg:InputGroup ;
+    lv2:index 4 ;
+    lv2:name "Flanger" ;
+    lv2:symbol "flanger" .
+
+<urn:hvcc:WOW#group_mix> a pg:InputGroup ;
+    lv2:index 7 ;
+    lv2:name "Mix" ;
+    lv2:symbol "mix" .
+
+<urn:hvcc:WOW#group_delay> a pg:InputGroup ;
+    lv2:index 3 ;
+    lv2:name "Delay" ;
+    lv2:symbol "delay" .
+
+<urn:hvcc:WOW#group_flutter> a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "Flutter" ;
+    lv2:symbol "flutter" .
+
+<urn:hvcc:WOW#group_wow> a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Wow" ;
+    lv2:symbol "wow" .
+
+<urn:hvcc:WOW#group_tape> a pg:InputGroup ;
+    lv2:index 5 ;
+    lv2:name "Tape" ;
+    lv2:symbol "tape" .
+

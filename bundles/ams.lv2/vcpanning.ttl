@@ -1,0 +1,80 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix ll: <http://ll-plugins.nongnu.org/lv2/namespace#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://github.com/blablack/ams-lv2/vcpanning> a lv2:Plugin,
+        mod:ControlVoltagePlugin ;
+    ll:pegName "p" ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 5 ;
+            lv2:name "Out L" ;
+            lv2:symbol "out1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 6 ;
+            lv2:name "Out R" ;
+            lv2:symbol "out2" ],
+        [ a lv2:CVPort,
+                lv2:InputPort,
+                mod:CVPort ;
+            lv2:default 0.0 ;
+            lv2:index 1 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "Pan CV" ;
+            lv2:symbol "panCV" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 2 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan Offset" ;
+            lv2:symbol "panOffset" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 3 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Pan Gain" ;
+            lv2:symbol "panGain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 4 ;
+            lv2:minimum 0 ;
+            lv2:name "Panning Mode" ;
+            lv2:portProperty lv2:enumeration ;
+            lv2:scalePoint [ rdfs:label "Mono" ;
+                    rdf:value 4 ],
+                [ rdfs:label "VC Control" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Fixed Alternating Panorama - Full Width" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Fixed Alternating Panorama - Half Width" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Fixed Alternating Panorama - Quarter Width" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "panningMode" ] ;
+    lv2:project <http://github.com/blablack/ams-lv2/> ;
+    mod:brand "AMS" ;
+    mod:label "AMS VC Panning" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "AMS VC Panning" ;
+    rdfs:comment "AMS VC Panning, one of the modules of AMS Modular Synth." .
+

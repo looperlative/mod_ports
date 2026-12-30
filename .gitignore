@@ -1,0 +1,9 @@
+build/
+build-mpb/
+recipes
+recipes/
+lv2
+__pycache__/
+*.o
+*.so
+*.tar.gz

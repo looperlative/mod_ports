@@ -1,0 +1,6788 @@
+@prefix lv2:   <http://lv2plug.in/ns/lv2core#> .
+@prefix pset:  <http://lv2plug.in/ns/ext/presets#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipdrum#preset001>
+    state:state [
+        <urn:distrho:ProgramName> "909ish" ;
+    ] ;
+
+    lv2:port [
+        lv2:symbol "n1TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TLVL" ;
+        pset:value 0.114000 ;
+    ] ,
+    [
+        lv2:symbol "n3TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TLVL" ;
+        pset:value 0.135000 ;
+    ] ,
+    [
+        lv2:symbol "n5TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TLVL" ;
+        pset:value 0.263000 ;
+    ] ,
+    [
+        lv2:symbol "n8TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDC1" ;
+        pset:value 0.088000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDC1" ;
+        pset:value 0.142000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDC1" ;
+        pset:value 0.101000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDC1" ;
+        pset:value 0.540000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDC1" ;
+        pset:value 0.065000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDC1" ;
+        pset:value 0.034000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDC1" ;
+        pset:value 0.042000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDC1" ;
+        pset:value 0.212000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDCL" ;
+        pset:value 0.171000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDCL" ;
+        pset:value 0.125000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDCL" ;
+        pset:value 0.074000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDCL" ;
+        pset:value 0.037000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDCL" ;
+        pset:value 0.014000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDCL" ;
+        pset:value 0.083000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDCL" ;
+        pset:value 0.011000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDCL" ;
+        pset:value 0.056000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDC2" ;
+        pset:value 0.101000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDC2" ;
+        pset:value 0.754000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDC2" ;
+        pset:value 0.051000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDC2" ;
+        pset:value 0.204000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDC2" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDC2" ;
+        pset:value 0.251000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDC2" ;
+        pset:value 0.019000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDC2" ;
+        pset:value 0.139000 ;
+    ] ,
+    [
+        lv2:symbol "n1TNPI" ;
+        pset:value 0.079000 ;
+    ] ,
+    [
+        lv2:symbol "n2TNPI" ;
+        pset:value 0.624000 ;
+    ] ,
+    [
+        lv2:symbol "n3TNPI" ;
+        pset:value 0.104000 ;
+    ] ,
+    [
+        lv2:symbol "n4TNPI" ;
+        pset:value 0.870000 ;
+    ] ,
+    [
+        lv2:symbol "n5TNPI" ;
+        pset:value 0.155000 ;
+    ] ,
+    [
+        lv2:symbol "n6TNPI" ;
+        pset:value 0.254000 ;
+    ] ,
+    [
+        lv2:symbol "n7TNPI" ;
+        pset:value 0.948000 ;
+    ] ,
+    [
+        lv2:symbol "n8TNPI" ;
+        pset:value 0.140000 ;
+    ] ,
+    [
+        lv2:symbol "n1TNSL" ;
+        pset:value 0.324000 ;
+    ] ,
+    [
+        lv2:symbol "n2TNSL" ;
+        pset:value 0.499000 ;
+    ] ,
+    [
+        lv2:symbol "n3TNSL" ;
+        pset:value 0.494000 ;
+    ] ,
+    [
+        lv2:symbol "n4TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5TNSL" ;
+        pset:value 0.359000 ;
+    ] ,
+    [
+        lv2:symbol "n6TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8TNSL" ;
+        pset:value 0.389000 ;
+    ] ,
+    [
+        lv2:symbol "n1TWAV" ;
+        pset:value 0.666667 ;
+    ] ,
+    [
+        lv2:symbol "n2TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TWAV" ;
+        pset:value 0.729000 ;
+    ] ,
+    [
+        lv2:symbol "n4TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TWAV" ;
+        pset:value 0.713000 ;
+    ] ,
+    [
+        lv2:symbol "n7TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TWAV" ;
+        pset:value 0.953000 ;
+    ] ,
+    [
+        lv2:symbol "n1TOVR" ;
+        pset:value 0.053571 ;
+    ] ,
+    [
+        lv2:symbol "n2TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TOVR" ;
+        pset:value 0.137000 ;
+    ] ,
+    [
+        lv2:symbol "n4TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TOVR" ;
+        pset:value 0.013000 ;
+    ] ,
+    [
+        lv2:symbol "n1LVLN" ;
+        pset:value 0.267857 ;
+    ] ,
+    [
+        lv2:symbol "n2LVLN" ;
+        pset:value 0.832000 ;
+    ] ,
+    [
+        lv2:symbol "n3LVLN" ;
+        pset:value 0.620000 ;
+    ] ,
+    [
+        lv2:symbol "n4LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6LVLN" ;
+        pset:value 0.422000 ;
+    ] ,
+    [
+        lv2:symbol "n7LVLN" ;
+        pset:value 0.778000 ;
+    ] ,
+    [
+        lv2:symbol "n8LVLN" ;
+        pset:value 0.269000 ;
+    ] ,
+    [
+        lv2:symbol "n1DC1N" ;
+        pset:value 0.033000 ;
+    ] ,
+    [
+        lv2:symbol "n2DC1N" ;
+        pset:value 0.488000 ;
+    ] ,
+    [
+        lv2:symbol "n3DC1N" ;
+        pset:value 0.248000 ;
+    ] ,
+    [
+        lv2:symbol "n4DC1N" ;
+        pset:value 0.033000 ;
+    ] ,
+    [
+        lv2:symbol "n5DC1N" ;
+        pset:value 0.040000 ;
+    ] ,
+    [
+        lv2:symbol "n6DC1N" ;
+        pset:value 0.080000 ;
+    ] ,
+    [
+        lv2:symbol "n7DC1N" ;
+        pset:value 0.108000 ;
+    ] ,
+    [
+        lv2:symbol "n8DC1N" ;
+        pset:value 0.118000 ;
+    ] ,
+    [
+        lv2:symbol "n1DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DCLN" ;
+        pset:value 0.272000 ;
+    ] ,
+    [
+        lv2:symbol "n3DCLN" ;
+        pset:value 0.335000 ;
+    ] ,
+    [
+        lv2:symbol "n4DCLN" ;
+        pset:value 0.180000 ;
+    ] ,
+    [
+        lv2:symbol "n5DCLN" ;
+        pset:value 0.086000 ;
+    ] ,
+    [
+        lv2:symbol "n6DCLN" ;
+        pset:value 0.017000 ;
+    ] ,
+    [
+        lv2:symbol "n7DCLN" ;
+        pset:value 0.131000 ;
+    ] ,
+    [
+        lv2:symbol "n8DCLN" ;
+        pset:value 0.050000 ;
+    ] ,
+    [
+        lv2:symbol "n1DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DC2N" ;
+        pset:value 0.545000 ;
+    ] ,
+    [
+        lv2:symbol "n3DC2N" ;
+        pset:value 0.032000 ;
+    ] ,
+    [
+        lv2:symbol "n4DC2N" ;
+        pset:value 0.238000 ;
+    ] ,
+    [
+        lv2:symbol "n5DC2N" ;
+        pset:value 0.255000 ;
+    ] ,
+    [
+        lv2:symbol "n6DC2N" ;
+        pset:value 0.072000 ;
+    ] ,
+    [
+        lv2:symbol "n7DC2N" ;
+        pset:value 0.042000 ;
+    ] ,
+    [
+        lv2:symbol "n8DC2N" ;
+        pset:value 0.247000 ;
+    ] ,
+    [
+        lv2:symbol "n1PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PT1N" ;
+        pset:value 0.914000 ;
+    ] ,
+    [
+        lv2:symbol "n3PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PT1N" ;
+        pset:value 0.054000 ;
+    ] ,
+    [
+        lv2:symbol "n6PT1N" ;
+        pset:value 0.035000 ;
+    ] ,
+    [
+        lv2:symbol "n7PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PT2N" ;
+        pset:value 0.554000 ;
+    ] ,
+    [
+        lv2:symbol "n3PT2N" ;
+        pset:value 0.021000 ;
+    ] ,
+    [
+        lv2:symbol "n4PT2N" ;
+        pset:value 0.379000 ;
+    ] ,
+    [
+        lv2:symbol "n5PT2N" ;
+        pset:value 0.154000 ;
+    ] ,
+    [
+        lv2:symbol "n6PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n22OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n32OFN" ;
+        pset:value 0.032000 ;
+    ] ,
+    [
+        lv2:symbol "n42OFN" ;
+        pset:value 0.041000 ;
+    ] ,
+    [
+        lv2:symbol "n52OFN" ;
+        pset:value 0.024000 ;
+    ] ,
+    [
+        lv2:symbol "n62OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n72OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n82OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n22LNN" ;
+        pset:value 0.077000 ;
+    ] ,
+    [
+        lv2:symbol "n32LNN" ;
+        pset:value 0.098000 ;
+    ] ,
+    [
+        lv2:symbol "n42LNN" ;
+        pset:value 0.133000 ;
+    ] ,
+    [
+        lv2:symbol "n52LNN" ;
+        pset:value 0.109000 ;
+    ] ,
+    [
+        lv2:symbol "n62LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n72LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n82LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PRDN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PSEN" ;
+        pset:value 0.050000 ;
+    ] ,
+    [
+        lv2:symbol "n7PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RTME" ;
+        pset:value 0.358000 ;
+    ] ,
+    [
+        lv2:symbol "n6RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RCNT" ;
+        pset:value 0.407000 ;
+    ] ,
+    [
+        lv2:symbol "n6RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1VOLU" ;
+        pset:value 0.607143 ;
+    ] ,
+    [
+        lv2:symbol "n2VOLU" ;
+        pset:value 0.332000 ;
+    ] ,
+    [
+        lv2:symbol "n3VOLU" ;
+        pset:value 0.292000 ;
+    ] ,
+    [
+        lv2:symbol "n4VOLU" ;
+        pset:value 0.185000 ;
+    ] ,
+    [
+        lv2:symbol "n5VOLU" ;
+        pset:value 0.413000 ;
+    ] ,
+    [
+        lv2:symbol "n6VOLU" ;
+        pset:value 0.307000 ;
+    ] ,
+    [
+        lv2:symbol "n7VOLU" ;
+        pset:value 0.204000 ;
+    ] ,
+    [
+        lv2:symbol "n8VOLU" ;
+        pset:value 0.422000 ;
+    ] ,
+    [
+        lv2:symbol "n1PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2PANO" ;
+        pset:value 0.220000 ;
+    ] ,
+    [
+        lv2:symbol "n3PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4PANO" ;
+        pset:value 0.857000 ;
+    ] ,
+    [
+        lv2:symbol "n5PANO" ;
+        pset:value 0.435000 ;
+    ] ,
+    [
+        lv2:symbol "n6PANO" ;
+        pset:value 0.629000 ;
+    ] ,
+    [
+        lv2:symbol "n7PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8PANO" ;
+        pset:value 0.285000 ;
+    ] ,
+    [
+        lv2:symbol "n1VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "p1LNH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pL2NH" ;
+        pset:value 0.600000 ;
+    ] ,
+    [
+        lv2:symbol "pLN3H" ;
+        pset:value 0.700000 ;
+    ] ,
+    [
+        lv2:symbol "pHPAN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "p1PTT" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pP2TT" ;
+        pset:value 0.600000 ;
+    ] ,
+    [
+        lv2:symbol "pPT3T" ;
+        pset:value 0.700000 ;
+    ] ,
+    [
+        lv2:symbol "pTPAN" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pGAIN" ;
+        pset:value 1.000000 ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipdrum#preset002>
+    state:state [
+        <urn:distrho:ProgramName>
+"""Chip square""" ;
+    ] ;
+
+    lv2:port [
+        lv2:symbol "n1TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TLVL" ;
+        pset:value 0.009000 ;
+    ] ,
+    [
+        lv2:symbol "n3TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TLVL" ;
+        pset:value 0.061000 ;
+    ] ,
+    [
+        lv2:symbol "n5TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TLVL" ;
+        pset:value 0.659000 ;
+    ] ,
+    [
+        lv2:symbol "n7TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDC1" ;
+        pset:value 0.138000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDC1" ;
+        pset:value 0.189000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDC1" ;
+        pset:value 0.422000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDC1" ;
+        pset:value 0.016000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDC1" ;
+        pset:value 0.172000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDCL" ;
+        pset:value 0.515000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDCL" ;
+        pset:value 0.138000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDCL" ;
+        pset:value 0.129000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDCL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDCL" ;
+        pset:value 0.093000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDC2" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDC2" ;
+        pset:value 0.066000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDC2" ;
+        pset:value 0.087000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDC2" ;
+        pset:value 0.061000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDC2" ;
+        pset:value 0.424000 ;
+    ] ,
+    [
+        lv2:symbol "n1TNPI" ;
+        pset:value 0.089000 ;
+    ] ,
+    [
+        lv2:symbol "n2TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n3TNPI" ;
+        pset:value 0.146000 ;
+    ] ,
+    [
+        lv2:symbol "n4TNPI" ;
+        pset:value 0.809000 ;
+    ] ,
+    [
+        lv2:symbol "n5TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n6TNPI" ;
+        pset:value 0.288000 ;
+    ] ,
+    [
+        lv2:symbol "n7TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n8TNPI" ;
+        pset:value 0.123000 ;
+    ] ,
+    [
+        lv2:symbol "n1TNSL" ;
+        pset:value 0.327000 ;
+    ] ,
+    [
+        lv2:symbol "n2TNSL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n3TNSL" ;
+        pset:value 0.353000 ;
+    ] ,
+    [
+        lv2:symbol "n4TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8TNSL" ;
+        pset:value 0.446000 ;
+    ] ,
+    [
+        lv2:symbol "n1TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1LVLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3LVLN" ;
+        pset:value 0.889000 ;
+    ] ,
+    [
+        lv2:symbol "n4LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6LVLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1DC1N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DC1N" ;
+        pset:value 0.635000 ;
+    ] ,
+    [
+        lv2:symbol "n3DC1N" ;
+        pset:value 0.304000 ;
+    ] ,
+    [
+        lv2:symbol "n4DC1N" ;
+        pset:value 0.135000 ;
+    ] ,
+    [
+        lv2:symbol "n5DC1N" ;
+        pset:value 0.086000 ;
+    ] ,
+    [
+        lv2:symbol "n6DC1N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7DC1N" ;
+        pset:value 0.041000 ;
+    ] ,
+    [
+        lv2:symbol "n8DC1N" ;
+        pset:value 0.081000 ;
+    ] ,
+    [
+        lv2:symbol "n1DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DCLN" ;
+        pset:value 0.230000 ;
+    ] ,
+    [
+        lv2:symbol "n3DCLN" ;
+        pset:value 0.034000 ;
+    ] ,
+    [
+        lv2:symbol "n4DCLN" ;
+        pset:value 0.155000 ;
+    ] ,
+    [
+        lv2:symbol "n5DCLN" ;
+        pset:value 0.064000 ;
+    ] ,
+    [
+        lv2:symbol "n6DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7DCLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DC2N" ;
+        pset:value 0.411000 ;
+    ] ,
+    [
+        lv2:symbol "n3DC2N" ;
+        pset:value 0.249000 ;
+    ] ,
+    [
+        lv2:symbol "n4DC2N" ;
+        pset:value 0.308000 ;
+    ] ,
+    [
+        lv2:symbol "n5DC2N" ;
+        pset:value 0.055000 ;
+    ] ,
+    [
+        lv2:symbol "n6DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PT1N" ;
+        pset:value 0.128000 ;
+    ] ,
+    [
+        lv2:symbol "n6PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PT2N" ;
+        pset:value 0.080000 ;
+    ] ,
+    [
+        lv2:symbol "n4PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PT2N" ;
+        pset:value 0.070000 ;
+    ] ,
+    [
+        lv2:symbol "n6PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n22OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n32OFN" ;
+        pset:value 0.050000 ;
+    ] ,
+    [
+        lv2:symbol "n42OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n52OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n62OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n72OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n82OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n22LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n32LNN" ;
+        pset:value 0.144000 ;
+    ] ,
+    [
+        lv2:symbol "n42LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n52LNN" ;
+        pset:value 0.087000 ;
+    ] ,
+    [
+        lv2:symbol "n62LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n72LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n82LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TYPN" ;
+        pset:value 0.967000 ;
+    ] ,
+    [
+        lv2:symbol "n5TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RTME" ;
+        pset:value 0.232000 ;
+    ] ,
+    [
+        lv2:symbol "n6RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RCNT" ;
+        pset:value 0.323000 ;
+    ] ,
+    [
+        lv2:symbol "n6RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1BDPT" ;
+        pset:value 0.435000 ;
+    ] ,
+    [
+        lv2:symbol "n2BDPT" ;
+        pset:value 0.392000 ;
+    ] ,
+    [
+        lv2:symbol "n3BDPT" ;
+        pset:value 0.434000 ;
+    ] ,
+    [
+        lv2:symbol "n4BDPT" ;
+        pset:value 0.409000 ;
+    ] ,
+    [
+        lv2:symbol "n5BDPT" ;
+        pset:value 0.412000 ;
+    ] ,
+    [
+        lv2:symbol "n6BDPT" ;
+        pset:value 0.435000 ;
+    ] ,
+    [
+        lv2:symbol "n7BDPT" ;
+        pset:value 0.435000 ;
+    ] ,
+    [
+        lv2:symbol "n8BDPT" ;
+        pset:value 0.464000 ;
+    ] ,
+    [
+        lv2:symbol "n1UPDR" ;
+        pset:value 0.172000 ;
+    ] ,
+    [
+        lv2:symbol "n2UPDR" ;
+        pset:value 0.176000 ;
+    ] ,
+    [
+        lv2:symbol "n3UPDR" ;
+        pset:value 0.169000 ;
+    ] ,
+    [
+        lv2:symbol "n4UPDR" ;
+        pset:value 0.166000 ;
+    ] ,
+    [
+        lv2:symbol "n5UPDR" ;
+        pset:value 0.169000 ;
+    ] ,
+    [
+        lv2:symbol "n6UPDR" ;
+        pset:value 0.169000 ;
+    ] ,
+    [
+        lv2:symbol "n7UPDR" ;
+        pset:value 0.172000 ;
+    ] ,
+    [
+        lv2:symbol "n8UPDR" ;
+        pset:value 0.169000 ;
+    ] ,
+    [
+        lv2:symbol "n1VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VOLU" ;
+        pset:value 0.350000 ;
+    ] ,
+    [
+        lv2:symbol "n8VOLU" ;
+        pset:value 0.389000 ;
+    ] ,
+    [
+        lv2:symbol "n1PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "p1LNH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pL2NH" ;
+        pset:value 0.600000 ;
+    ] ,
+    [
+        lv2:symbol "pLN3H" ;
+        pset:value 0.700000 ;
+    ] ,
+    [
+        lv2:symbol "pHPAN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "p1PTT" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pP2TT" ;
+        pset:value 0.600000 ;
+    ] ,
+    [
+        lv2:symbol "pPT3T" ;
+        pset:value 0.700000 ;
+    ] ,
+    [
+        lv2:symbol "pTPAN" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pGAIN" ;
+        pset:value 0.713000 ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipdrum#preset003>
+    state:state [
+        <urn:distrho:ProgramName> "808ish" ;
+    ] ;
+
+    lv2:port [
+        lv2:symbol "n1TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TLVL" ;
+        pset:value 0.241000 ;
+    ] ,
+    [
+        lv2:symbol "n3TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TLVL" ;
+        pset:value 0.324000 ;
+    ] ,
+    [
+        lv2:symbol "n5TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TLVL" ;
+        pset:value 0.040000 ;
+    ] ,
+    [
+        lv2:symbol "n8TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDC1" ;
+        pset:value 0.058000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDC1" ;
+        pset:value 0.093000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDC1" ;
+        pset:value 0.081000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDC1" ;
+        pset:value 0.068000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDC1" ;
+        pset:value 0.085000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDC1" ;
+        pset:value 0.120000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDCL" ;
+        pset:value 0.025000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDCL" ;
+        pset:value 0.063000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDCL" ;
+        pset:value 0.029000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDCL" ;
+        pset:value 0.028000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDCL" ;
+        pset:value 0.038000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDCL" ;
+        pset:value 0.040000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDCL" ;
+        pset:value 0.061000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDC2" ;
+        pset:value 0.084000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDC2" ;
+        pset:value 0.243000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDC2" ;
+        pset:value 0.064000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDC2" ;
+        pset:value 0.093000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDC2" ;
+        pset:value 0.036000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDC2" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDC2" ;
+        pset:value 0.109000 ;
+    ] ,
+    [
+        lv2:symbol "n1TNPI" ;
+        pset:value 0.065000 ;
+    ] ,
+    [
+        lv2:symbol "n2TNPI" ;
+        pset:value 0.946000 ;
+    ] ,
+    [
+        lv2:symbol "n3TNPI" ;
+        pset:value 0.144000 ;
+    ] ,
+    [
+        lv2:symbol "n4TNPI" ;
+        pset:value 0.783000 ;
+    ] ,
+    [
+        lv2:symbol "n5TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n6TNPI" ;
+        pset:value 0.605000 ;
+    ] ,
+    [
+        lv2:symbol "n7TNPI" ;
+        pset:value 0.848000 ;
+    ] ,
+    [
+        lv2:symbol "n8TNPI" ;
+        pset:value 0.136000 ;
+    ] ,
+    [
+        lv2:symbol "n1TNSL" ;
+        pset:value 0.392000 ;
+    ] ,
+    [
+        lv2:symbol "n2TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3TNSL" ;
+        pset:value 0.405000 ;
+    ] ,
+    [
+        lv2:symbol "n4TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8TNSL" ;
+        pset:value 0.453000 ;
+    ] ,
+    [
+        lv2:symbol "n1TWAV" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TWAV" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TWAV" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TWAV" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TWAV" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1LVLN" ;
+        pset:value 0.532000 ;
+    ] ,
+    [
+        lv2:symbol "n2LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3LVLN" ;
+        pset:value 0.489000 ;
+    ] ,
+    [
+        lv2:symbol "n4LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6LVLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8LVLN" ;
+        pset:value 0.346000 ;
+    ] ,
+    [
+        lv2:symbol "n1DC1N" ;
+        pset:value 0.006000 ;
+    ] ,
+    [
+        lv2:symbol "n2DC1N" ;
+        pset:value 0.152000 ;
+    ] ,
+    [
+        lv2:symbol "n3DC1N" ;
+        pset:value 0.055000 ;
+    ] ,
+    [
+        lv2:symbol "n4DC1N" ;
+        pset:value 0.067000 ;
+    ] ,
+    [
+        lv2:symbol "n5DC1N" ;
+        pset:value 0.077000 ;
+    ] ,
+    [
+        lv2:symbol "n6DC1N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7DC1N" ;
+        pset:value 0.045000 ;
+    ] ,
+    [
+        lv2:symbol "n8DC1N" ;
+        pset:value 0.097000 ;
+    ] ,
+    [
+        lv2:symbol "n1DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DCLN" ;
+        pset:value 0.103000 ;
+    ] ,
+    [
+        lv2:symbol "n3DCLN" ;
+        pset:value 0.545000 ;
+    ] ,
+    [
+        lv2:symbol "n4DCLN" ;
+        pset:value 0.055000 ;
+    ] ,
+    [
+        lv2:symbol "n5DCLN" ;
+        pset:value 0.077000 ;
+    ] ,
+    [
+        lv2:symbol "n6DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7DCLN" ;
+        pset:value 0.058000 ;
+    ] ,
+    [
+        lv2:symbol "n8DCLN" ;
+        pset:value 0.034000 ;
+    ] ,
+    [
+        lv2:symbol "n1DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DC2N" ;
+        pset:value 0.438000 ;
+    ] ,
+    [
+        lv2:symbol "n3DC2N" ;
+        pset:value 0.042000 ;
+    ] ,
+    [
+        lv2:symbol "n4DC2N" ;
+        pset:value 0.136000 ;
+    ] ,
+    [
+        lv2:symbol "n5DC2N" ;
+        pset:value 0.150000 ;
+    ] ,
+    [
+        lv2:symbol "n6DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8DC2N" ;
+        pset:value 0.159000 ;
+    ] ,
+    [
+        lv2:symbol "n1PT1N" ;
+        pset:value 0.070000 ;
+    ] ,
+    [
+        lv2:symbol "n2PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PT1N" ;
+        pset:value 0.065000 ;
+    ] ,
+    [
+        lv2:symbol "n6PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PT2N" ;
+        pset:value 0.143000 ;
+    ] ,
+    [
+        lv2:symbol "n6PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n22OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n32OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n42OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n52OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n62OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n72OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n82OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n22LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n32LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n42LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n52LNN" ;
+        pset:value 0.015000 ;
+    ] ,
+    [
+        lv2:symbol "n62LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n72LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n82LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PSEN" ;
+        pset:value 0.590000 ;
+    ] ,
+    [
+        lv2:symbol "n2PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RTME" ;
+        pset:value 0.346000 ;
+    ] ,
+    [
+        lv2:symbol "n6RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RCNT" ;
+        pset:value 0.269000 ;
+    ] ,
+    [
+        lv2:symbol "n6RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1VOLU" ;
+        pset:value 0.743000 ;
+    ] ,
+    [
+        lv2:symbol "n2VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VOLU" ;
+        pset:value 0.727000 ;
+    ] ,
+    [
+        lv2:symbol "n4VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VOLU" ;
+        pset:value 0.448000 ;
+    ] ,
+    [
+        lv2:symbol "n6VOLU" ;
+        pset:value 0.182000 ;
+    ] ,
+    [
+        lv2:symbol "n7VOLU" ;
+        pset:value 0.243000 ;
+    ] ,
+    [
+        lv2:symbol "n8VOLU" ;
+        pset:value 0.311000 ;
+    ] ,
+    [
+        lv2:symbol "n1PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5PANO" ;
+        pset:value 0.350000 ;
+    ] ,
+    [
+        lv2:symbol "n6PANO" ;
+        pset:value 0.668000 ;
+    ] ,
+    [
+        lv2:symbol "n7PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "p1LNH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pL2NH" ;
+        pset:value 0.600000 ;
+    ] ,
+    [
+        lv2:symbol "pLN3H" ;
+        pset:value 0.700000 ;
+    ] ,
+    [
+        lv2:symbol "pHPAN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "p1PTT" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pP2TT" ;
+        pset:value 0.600000 ;
+    ] ,
+    [
+        lv2:symbol "pPT3T" ;
+        pset:value 0.700000 ;
+    ] ,
+    [
+        lv2:symbol "pTPAN" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pGAIN" ;
+        pset:value 1.000000 ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipdrum#preset004>
+    state:state [
+        <urn:distrho:ProgramName>
+"""Chip noise""" ;
+    ] ;
+
+    lv2:port [
+        lv2:symbol "n1TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDC1" ;
+        pset:value 0.084000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDCL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDC2" ;
+        pset:value 0.109000 ;
+    ] ,
+    [
+        lv2:symbol "n1TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n2TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n3TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n4TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n5TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n6TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n7TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n8TNPI" ;
+        pset:value 0.150000 ;
+    ] ,
+    [
+        lv2:symbol "n1TNSL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n2TNSL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n3TNSL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n4TNSL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n5TNSL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TNSL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n7TNSL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n8TNSL" ;
+        pset:value 0.428000 ;
+    ] ,
+    [
+        lv2:symbol "n1TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TWAV" ;
+        pset:value 0.629000 ;
+    ] ,
+    [
+        lv2:symbol "n1TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7LVLN" ;
+        pset:value 0.886000 ;
+    ] ,
+    [
+        lv2:symbol "n8LVLN" ;
+        pset:value 0.821000 ;
+    ] ,
+    [
+        lv2:symbol "n1DC1N" ;
+        pset:value 0.082000 ;
+    ] ,
+    [
+        lv2:symbol "n2DC1N" ;
+        pset:value 0.437000 ;
+    ] ,
+    [
+        lv2:symbol "n3DC1N" ;
+        pset:value 0.123000 ;
+    ] ,
+    [
+        lv2:symbol "n4DC1N" ;
+        pset:value 0.246000 ;
+    ] ,
+    [
+        lv2:symbol "n5DC1N" ;
+        pset:value 0.057000 ;
+    ] ,
+    [
+        lv2:symbol "n6DC1N" ;
+        pset:value 0.068000 ;
+    ] ,
+    [
+        lv2:symbol "n7DC1N" ;
+        pset:value 0.136000 ;
+    ] ,
+    [
+        lv2:symbol "n8DC1N" ;
+        pset:value 0.134000 ;
+    ] ,
+    [
+        lv2:symbol "n1DCLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DCLN" ;
+        pset:value 0.139000 ;
+    ] ,
+    [
+        lv2:symbol "n3DCLN" ;
+        pset:value 0.737000 ;
+    ] ,
+    [
+        lv2:symbol "n4DCLN" ;
+        pset:value 0.181000 ;
+    ] ,
+    [
+        lv2:symbol "n5DCLN" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1DC2N" ;
+        pset:value 0.048000 ;
+    ] ,
+    [
+        lv2:symbol "n2DC2N" ;
+        pset:value 0.308000 ;
+    ] ,
+    [
+        lv2:symbol "n3DC2N" ;
+        pset:value 0.110000 ;
+    ] ,
+    [
+        lv2:symbol "n4DC2N" ;
+        pset:value 0.103000 ;
+    ] ,
+    [
+        lv2:symbol "n5DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6DC2N" ;
+        pset:value 0.003000 ;
+    ] ,
+    [
+        lv2:symbol "n7DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PT1N" ;
+        pset:value 0.007000 ;
+    ] ,
+    [
+        lv2:symbol "n2PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PT1N" ;
+        pset:value 0.088000 ;
+    ] ,
+    [
+        lv2:symbol "n6PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PT1N" ;
+        pset:value 0.344000 ;
+    ] ,
+    [
+        lv2:symbol "n1PT2N" ;
+        pset:value 0.115000 ;
+    ] ,
+    [
+        lv2:symbol "n2PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PT2N" ;
+        pset:value 0.018000 ;
+    ] ,
+    [
+        lv2:symbol "n4PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n22OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n32OFN" ;
+        pset:value 0.028000 ;
+    ] ,
+    [
+        lv2:symbol "n42OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n52OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n62OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n72OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n82OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12LNN" ;
+        pset:value 0.041000 ;
+    ] ,
+    [
+        lv2:symbol "n22LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n32LNN" ;
+        pset:value 0.101000 ;
+    ] ,
+    [
+        lv2:symbol "n42LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n52LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n62LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n72LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n82LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PRDN" ;
+        pset:value 0.652000 ;
+    ] ,
+    [
+        lv2:symbol "n3PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PRDN" ;
+        pset:value 0.171000 ;
+    ] ,
+    [
+        lv2:symbol "n5PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PRDN" ;
+        pset:value 0.324000 ;
+    ] ,
+    [
+        lv2:symbol "n7PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RTME" ;
+        pset:value 0.470000 ;
+    ] ,
+    [
+        lv2:symbol "n6RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RCNT" ;
+        pset:value 0.318000 ;
+    ] ,
+    [
+        lv2:symbol "n6RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1BDPT" ;
+        pset:value 0.464000 ;
+    ] ,
+    [
+        lv2:symbol "n2BDPT" ;
+        pset:value 0.431000 ;
+    ] ,
+    [
+        lv2:symbol "n3BDPT" ;
+        pset:value 0.409000 ;
+    ] ,
+    [
+        lv2:symbol "n4BDPT" ;
+        pset:value 0.477000 ;
+    ] ,
+    [
+        lv2:symbol "n5BDPT" ;
+        pset:value 0.415000 ;
+    ] ,
+    [
+        lv2:symbol "n6BDPT" ;
+        pset:value 0.444000 ;
+    ] ,
+    [
+        lv2:symbol "n7BDPT" ;
+        pset:value 0.405000 ;
+    ] ,
+    [
+        lv2:symbol "n8BDPT" ;
+        pset:value 0.409000 ;
+    ] ,
+    [
+        lv2:symbol "n1UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VOLU" ;
+        pset:value 0.392000 ;
+    ] ,
+    [
+        lv2:symbol "n5VOLU" ;
+        pset:value 0.383000 ;
+    ] ,
+    [
+        lv2:symbol "n6VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VOLU" ;
+        pset:value 0.343000 ;
+    ] ,
+    [
+        lv2:symbol "n8VOLU" ;
+        pset:value 0.297000 ;
+    ] ,
+    [
+        lv2:symbol "n1PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "p1LNH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pL2NH" ;
+        pset:value 0.600000 ;
+    ] ,
+    [
+        lv2:symbol "pLN3H" ;
+        pset:value 0.700000 ;
+    ] ,
+    [
+        lv2:symbol "pHPAN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "p1PTT" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pP2TT" ;
+        pset:value 0.600000 ;
+    ] ,
+    [
+        lv2:symbol "pPT3T" ;
+        pset:value 0.700000 ;
+    ] ,
+    [
+        lv2:symbol "pTPAN" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pGAIN" ;
+        pset:value 1.000000 ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipdrum#preset005>
+    state:state [
+        <urn:distrho:ProgramName> "DMC like" ;
+    ] ;
+
+    lv2:port [
+        lv2:symbol "n1TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TLVL" ;
+        pset:value 0.195000 ;
+    ] ,
+    [
+        lv2:symbol "n3TLVL" ;
+        pset:value 0.973214 ;
+    ] ,
+    [
+        lv2:symbol "n4TLVL" ;
+        pset:value 0.314000 ;
+    ] ,
+    [
+        lv2:symbol "n5TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TLVL" ;
+        pset:value 0.651786 ;
+    ] ,
+    [
+        lv2:symbol "n1TDC1" ;
+        pset:value 0.045000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDC1" ;
+        pset:value 0.240000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDC1" ;
+        pset:value 0.089286 ;
+    ] ,
+    [
+        lv2:symbol "n4TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDC1" ;
+        pset:value 0.116071 ;
+    ] ,
+    [
+        lv2:symbol "n7TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDC1" ;
+        pset:value 0.150000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDCL" ;
+        pset:value 0.661000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDCL" ;
+        pset:value 0.110000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDCL" ;
+        pset:value 0.191000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDCL" ;
+        pset:value 0.063000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDCL" ;
+        pset:value 0.026786 ;
+    ] ,
+    [
+        lv2:symbol "n7TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDCL" ;
+        pset:value 0.087000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDC2" ;
+        pset:value 0.105000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDC2" ;
+        pset:value 0.545000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDC2" ;
+        pset:value 0.086000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDC2" ;
+        pset:value 0.130000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDC2" ;
+        pset:value 0.035714 ;
+    ] ,
+    [
+        lv2:symbol "n7TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDC2" ;
+        pset:value 0.026786 ;
+    ] ,
+    [
+        lv2:symbol "n1TNPI" ;
+        pset:value 0.063000 ;
+    ] ,
+    [
+        lv2:symbol "n2TNPI" ;
+        pset:value 0.827000 ;
+    ] ,
+    [
+        lv2:symbol "n3TNPI" ;
+        pset:value 0.080357 ;
+    ] ,
+    [
+        lv2:symbol "n4TNPI" ;
+        pset:value 0.973000 ;
+    ] ,
+    [
+        lv2:symbol "n5TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n6TNPI" ;
+        pset:value 0.107143 ;
+    ] ,
+    [
+        lv2:symbol "n7TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n8TNPI" ;
+        pset:value 0.098214 ;
+    ] ,
+    [
+        lv2:symbol "n1TNSL" ;
+        pset:value 0.358000 ;
+    ] ,
+    [
+        lv2:symbol "n2TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3TNSL" ;
+        pset:value 0.383929 ;
+    ] ,
+    [
+        lv2:symbol "n4TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6TNSL" ;
+        pset:value 0.491071 ;
+    ] ,
+    [
+        lv2:symbol "n7TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8TNSL" ;
+        pset:value 0.392857 ;
+    ] ,
+    [
+        lv2:symbol "n1TWAV" ;
+        pset:value 0.666667 ;
+    ] ,
+    [
+        lv2:symbol "n2TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TWAV" ;
+        pset:value 0.666667 ;
+    ] ,
+    [
+        lv2:symbol "n4TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TWAV" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TWAV" ;
+        pset:value 0.666667 ;
+    ] ,
+    [
+        lv2:symbol "n1TOVR" ;
+        pset:value 0.196429 ;
+    ] ,
+    [
+        lv2:symbol "n2TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TOVR" ;
+        pset:value 0.080357 ;
+    ] ,
+    [
+        lv2:symbol "n4TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1LVLN" ;
+        pset:value 0.517857 ;
+    ] ,
+    [
+        lv2:symbol "n2LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6LVLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1DC1N" ;
+        pset:value 0.026786 ;
+    ] ,
+    [
+        lv2:symbol "n2DC1N" ;
+        pset:value 0.248000 ;
+    ] ,
+    [
+        lv2:symbol "n3DC1N" ;
+        pset:value 0.232143 ;
+    ] ,
+    [
+        lv2:symbol "n4DC1N" ;
+        pset:value 0.182000 ;
+    ] ,
+    [
+        lv2:symbol "n5DC1N" ;
+        pset:value 0.156000 ;
+    ] ,
+    [
+        lv2:symbol "n6DC1N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7DC1N" ;
+        pset:value 0.076000 ;
+    ] ,
+    [
+        lv2:symbol "n8DC1N" ;
+        pset:value 0.122000 ;
+    ] ,
+    [
+        lv2:symbol "n1DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DCLN" ;
+        pset:value 0.244000 ;
+    ] ,
+    [
+        lv2:symbol "n3DCLN" ;
+        pset:value 0.044643 ;
+    ] ,
+    [
+        lv2:symbol "n4DCLN" ;
+        pset:value 0.085000 ;
+    ] ,
+    [
+        lv2:symbol "n5DCLN" ;
+        pset:value 0.022000 ;
+    ] ,
+    [
+        lv2:symbol "n6DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8DCLN" ;
+        pset:value 0.033000 ;
+    ] ,
+    [
+        lv2:symbol "n1DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DC2N" ;
+        pset:value 0.657000 ;
+    ] ,
+    [
+        lv2:symbol "n3DC2N" ;
+        pset:value 0.044643 ;
+    ] ,
+    [
+        lv2:symbol "n4DC2N" ;
+        pset:value 0.252000 ;
+    ] ,
+    [
+        lv2:symbol "n5DC2N" ;
+        pset:value 0.281000 ;
+    ] ,
+    [
+        lv2:symbol "n6DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PT1N" ;
+        pset:value 0.107143 ;
+    ] ,
+    [
+        lv2:symbol "n2PT1N" ;
+        pset:value 0.189000 ;
+    ] ,
+    [
+        lv2:symbol "n3PT1N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PT1N" ;
+        pset:value 0.317000 ;
+    ] ,
+    [
+        lv2:symbol "n5PT1N" ;
+        pset:value 0.156000 ;
+    ] ,
+    [
+        lv2:symbol "n6PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PT1N" ;
+        pset:value 0.133929 ;
+    ] ,
+    [
+        lv2:symbol "n1PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PT2N" ;
+        pset:value 0.669643 ;
+    ] ,
+    [
+        lv2:symbol "n4PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PT2N" ;
+        pset:value 0.076000 ;
+    ] ,
+    [
+        lv2:symbol "n6PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PT2N" ;
+        pset:value 0.008929 ;
+    ] ,
+    [
+        lv2:symbol "n12OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n22OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n32OFN" ;
+        pset:value 0.071429 ;
+    ] ,
+    [
+        lv2:symbol "n42OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n52OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n62OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n72OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n82OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n22LNN" ;
+        pset:value 0.039000 ;
+    ] ,
+    [
+        lv2:symbol "n32LNN" ;
+        pset:value 0.125000 ;
+    ] ,
+    [
+        lv2:symbol "n42LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n52LNN" ;
+        pset:value 0.073000 ;
+    ] ,
+    [
+        lv2:symbol "n62LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n72LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n82LNN" ;
+        pset:value 0.053571 ;
+    ] ,
+    [
+        lv2:symbol "n1PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PRDN" ;
+        pset:value 0.598000 ;
+    ] ,
+    [
+        lv2:symbol "n5PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RTME" ;
+        pset:value 0.078000 ;
+    ] ,
+    [
+        lv2:symbol "n4RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RTME" ;
+        pset:value 0.308000 ;
+    ] ,
+    [
+        lv2:symbol "n6RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RCNT" ;
+        pset:value 0.314000 ;
+    ] ,
+    [
+        lv2:symbol "n4RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RCNT" ;
+        pset:value 0.335000 ;
+    ] ,
+    [
+        lv2:symbol "n6RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1BDPT" ;
+        pset:value 0.437500 ;
+    ] ,
+    [
+        lv2:symbol "n2BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3BDPT" ;
+        pset:value 0.428571 ;
+    ] ,
+    [
+        lv2:symbol "n4BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6BDPT" ;
+        pset:value 0.428571 ;
+    ] ,
+    [
+        lv2:symbol "n7BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8BDPT" ;
+        pset:value 0.142857 ;
+    ] ,
+    [
+        lv2:symbol "n1UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8UPDR" ;
+        pset:value 0.419643 ;
+    ] ,
+    [
+        lv2:symbol "n1VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VOLU" ;
+        pset:value 0.397000 ;
+    ] ,
+    [
+        lv2:symbol "n5VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "p1LNH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pL2NH" ;
+        pset:value 0.600000 ;
+    ] ,
+    [
+        lv2:symbol "pLN3H" ;
+        pset:value 0.700000 ;
+    ] ,
+    [
+        lv2:symbol "pHPAN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "p1PTT" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pP2TT" ;
+        pset:value 0.600000 ;
+    ] ,
+    [
+        lv2:symbol "pPT3T" ;
+        pset:value 0.700000 ;
+    ] ,
+    [
+        lv2:symbol "pTPAN" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pGAIN" ;
+        pset:value 0.737000 ;
+    ] .
+
+<https://github.com/linuxmao-org/shiru-plugins/chipdrum#preset006>
+    state:state [
+        <urn:distrho:ProgramName>
+"""ZX Beeper like""" ;
+    ] ;
+
+    lv2:port [
+        lv2:symbol "n1TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TLVL" ;
+        pset:value 0.196429 ;
+    ] ,
+    [
+        lv2:symbol "n3TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TLVL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TLVL" ;
+        pset:value 0.357143 ;
+    ] ,
+    [
+        lv2:symbol "n8TLVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDC1" ;
+        pset:value 0.080357 ;
+    ] ,
+    [
+        lv2:symbol "n2TDC1" ;
+        pset:value 0.089286 ;
+    ] ,
+    [
+        lv2:symbol "n3TDC1" ;
+        pset:value 0.178571 ;
+    ] ,
+    [
+        lv2:symbol "n4TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDC1" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDC1" ;
+        pset:value 0.071429 ;
+    ] ,
+    [
+        lv2:symbol "n7TDC1" ;
+        pset:value 0.071429 ;
+    ] ,
+    [
+        lv2:symbol "n8TDC1" ;
+        pset:value 0.089286 ;
+    ] ,
+    [
+        lv2:symbol "n1TDCL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDCL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDCL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDCL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDCL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDCL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDCL" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TDC2" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TDC2" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TDC2" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n5TDC2" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TDC2" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TDC2" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TDC2" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TNPI" ;
+        pset:value 0.080357 ;
+    ] ,
+    [
+        lv2:symbol "n2TNPI" ;
+        pset:value 0.714286 ;
+    ] ,
+    [
+        lv2:symbol "n3TNPI" ;
+        pset:value 0.098214 ;
+    ] ,
+    [
+        lv2:symbol "n4TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n5TNPI" ;
+        pset:value 0.200000 ;
+    ] ,
+    [
+        lv2:symbol "n6TNPI" ;
+        pset:value 0.232143 ;
+    ] ,
+    [
+        lv2:symbol "n7TNPI" ;
+        pset:value 0.767857 ;
+    ] ,
+    [
+        lv2:symbol "n8TNPI" ;
+        pset:value 0.107143 ;
+    ] ,
+    [
+        lv2:symbol "n1TNSL" ;
+        pset:value 0.276786 ;
+    ] ,
+    [
+        lv2:symbol "n2TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3TNSL" ;
+        pset:value 0.366071 ;
+    ] ,
+    [
+        lv2:symbol "n4TNSL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n5TNSL" ;
+        pset:value 0.250000 ;
+    ] ,
+    [
+        lv2:symbol "n6TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7TNSL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8TNSL" ;
+        pset:value 0.303571 ;
+    ] ,
+    [
+        lv2:symbol "n1TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TWAV" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TOVR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1LVLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2LVLN" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3LVLN" ;
+        pset:value 0.803571 ;
+    ] ,
+    [
+        lv2:symbol "n4LVLN" ;
+        pset:value 0.741071 ;
+    ] ,
+    [
+        lv2:symbol "n5LVLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6LVLN" ;
+        pset:value 0.794643 ;
+    ] ,
+    [
+        lv2:symbol "n7LVLN" ;
+        pset:value 0.723214 ;
+    ] ,
+    [
+        lv2:symbol "n8LVLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1DC1N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DC1N" ;
+        pset:value 0.089286 ;
+    ] ,
+    [
+        lv2:symbol "n3DC1N" ;
+        pset:value 0.178571 ;
+    ] ,
+    [
+        lv2:symbol "n4DC1N" ;
+        pset:value 0.062500 ;
+    ] ,
+    [
+        lv2:symbol "n5DC1N" ;
+        pset:value 0.133929 ;
+    ] ,
+    [
+        lv2:symbol "n6DC1N" ;
+        pset:value 0.080357 ;
+    ] ,
+    [
+        lv2:symbol "n7DC1N" ;
+        pset:value 0.089286 ;
+    ] ,
+    [
+        lv2:symbol "n8DC1N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DCLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4DCLN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8DCLN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8DC2N" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PT1N" ;
+        pset:value 0.169643 ;
+    ] ,
+    [
+        lv2:symbol "n3PT1N" ;
+        pset:value 0.026786 ;
+    ] ,
+    [
+        lv2:symbol "n4PT1N" ;
+        pset:value 0.276786 ;
+    ] ,
+    [
+        lv2:symbol "n5PT1N" ;
+        pset:value 0.062500 ;
+    ] ,
+    [
+        lv2:symbol "n6PT1N" ;
+        pset:value 0.178571 ;
+    ] ,
+    [
+        lv2:symbol "n7PT1N" ;
+        pset:value 0.678571 ;
+    ] ,
+    [
+        lv2:symbol "n8PT1N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PT2N" ;
+        pset:value 0.044643 ;
+    ] ,
+    [
+        lv2:symbol "n6PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8PT2N" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n22OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n32OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n42OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n52OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n62OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n72OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n82OFN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n12LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n22LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n32LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n42LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n52LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n62LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n72LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n82LNN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PRDN" ;
+        pset:value 0.642857 ;
+    ] ,
+    [
+        lv2:symbol "n3PRDN" ;
+        pset:value 0.276786 ;
+    ] ,
+    [
+        lv2:symbol "n4PRDN" ;
+        pset:value 0.446429 ;
+    ] ,
+    [
+        lv2:symbol "n5PRDN" ;
+        pset:value 0.455357 ;
+    ] ,
+    [
+        lv2:symbol "n6PRDN" ;
+        pset:value 0.160714 ;
+    ] ,
+    [
+        lv2:symbol "n7PRDN" ;
+        pset:value 0.758929 ;
+    ] ,
+    [
+        lv2:symbol "n8PRDN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3PSEN" ;
+        pset:value 0.508929 ;
+    ] ,
+    [
+        lv2:symbol "n4PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5PSEN" ;
+        pset:value 0.241071 ;
+    ] ,
+    [
+        lv2:symbol "n6PSEN" ;
+        pset:value 0.517857 ;
+    ] ,
+    [
+        lv2:symbol "n7PSEN" ;
+        pset:value 0.508929 ;
+    ] ,
+    [
+        lv2:symbol "n8PSEN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7TYPN" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8TYPN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RTME" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RCNT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8RRTE" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8LLPF" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8HHPF" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8FLTR" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8GRPO" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1BDPT" ;
+        pset:value 0.142857 ;
+    ] ,
+    [
+        lv2:symbol "n2BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3BDPT" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4BDPT" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5BDPT" ;
+        pset:value 0.142857 ;
+    ] ,
+    [
+        lv2:symbol "n6BDPT" ;
+        pset:value 0.142857 ;
+    ] ,
+    [
+        lv2:symbol "n7BDPT" ;
+        pset:value 0.142857 ;
+    ] ,
+    [
+        lv2:symbol "n8BDPT" ;
+        pset:value 0.142857 ;
+    ] ,
+    [
+        lv2:symbol "n1UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8UPDR" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VOLU" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VOLU" ;
+        pset:value 0.366071 ;
+    ] ,
+    [
+        lv2:symbol "n6VOLU" ;
+        pset:value 0.437500 ;
+    ] ,
+    [
+        lv2:symbol "n7VOLU" ;
+        pset:value 0.482143 ;
+    ] ,
+    [
+        lv2:symbol "n8VOLU" ;
+        pset:value 0.419643 ;
+    ] ,
+    [
+        lv2:symbol "n1PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8PANO" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n2VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n3VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n4VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n5VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n6VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n7VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n8VDVL" ;
+        pset:value 1.000000 ;
+    ] ,
+    [
+        lv2:symbol "n1VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VTPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VNPL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n1VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n2VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n3VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n4VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n5VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n6VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n7VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "n8VODL" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "p1LNH" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pL2NH" ;
+        pset:value 0.600000 ;
+    ] ,
+    [
+        lv2:symbol "pLN3H" ;
+        pset:value 0.700000 ;
+    ] ,
+    [
+        lv2:symbol "pHPAN" ;
+        pset:value 0.000000 ;
+    ] ,
+    [
+        lv2:symbol "p1PTT" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pP2TT" ;
+        pset:value 0.600000 ;
+    ] ,
+    [
+        lv2:symbol "pPT3T" ;
+        pset:value 0.700000 ;
+    ] ,
+    [
+        lv2:symbol "pTPAN" ;
+        pset:value 0.500000 ;
+    ] ,
+    [
+        lv2:symbol "pGAIN" ;
+        pset:value 1.000000 ;
+    ] .
+
+

@@ -1,0 +1,145 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_shimmizita_#_shimmizita_> a lv2:Plugin,
+        lv2:ReverbPlugin ;
+    lv2:microVersion 3 ;
+    lv2:minorVersion 28 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 0 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 6e+03 ;
+            lv2:index 9 ;
+            lv2:maximum 2.352e+04 ;
+            lv2:minimum 1.5e+03 ;
+            lv2:name "F2" ;
+            lv2:symbol "F2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 10 ;
+            lv2:maximum 3.0 ;
+            lv2:minimum -3.0 ;
+            lv2:name "MODE" ;
+            lv2:symbol "MODE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 11 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "PSDRYWET" ;
+            lv2:symbol "PSDRYWET" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 12 ;
+            lv2:maximum 6.0 ;
+            lv2:minimum -6.0 ;
+            lv2:name "SHIFT" ;
+            lv2:symbol "SHIFT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.1 ;
+            lv2:index 13 ;
+            lv2:maximum 1e+01 ;
+            lv2:minimum 0.1 ;
+            lv2:name "SPEED" ;
+            lv2:symbol "SPEED" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 3.0 ;
+            lv2:index 14 ;
+            lv2:maximum 8.0 ;
+            lv2:minimum 1.0 ;
+            lv2:name "T60DS" ;
+            lv2:symbol "T60DS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 2.0 ;
+            lv2:index 15 ;
+            lv2:maximum 8.0 ;
+            lv2:minimum 1.0 ;
+            lv2:name "T60M" ;
+            lv2:symbol "T60M" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Out1" ;
+            lv2:symbol "out1" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 3 ;
+            lv2:name "In1" ;
+            lv2:symbol "in1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 4 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "CONTROL" ;
+            lv2:symbol "CONTROL" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 5 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "DEPTH" ;
+            lv2:symbol "DEPTH" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 6 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "DRYWET" ;
+            lv2:symbol "DRYWET" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:index 7 ;
+            lv2:maximum 3.0 ;
+            lv2:minimum 0.1 ;
+            lv2:name "ENVELOPE" ;
+            lv2:symbol "ENVELOPE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 2e+02 ;
+            lv2:index 8 ;
+            lv2:maximum 1e+03 ;
+            lv2:minimum 5e+01 ;
+            lv2:name "F1" ;
+            lv2:symbol "F1" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_shimmizita_> ;
+    mod:brand "Guitarix" ;
+    mod:label "Shimmizita" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gxshimmizita" ;
+    rdfs:comment "A shimmer reverb: the tail is shifted up in pitch." .
+
+<http://guitarix.sourceforge.net/plugins/gx_shimmizita_> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gx_shimmizita_" .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:mbox <mailto:guitarix-developer@lists.sourceforge.net> ;
+    foaf:name "Guitarix" .
+

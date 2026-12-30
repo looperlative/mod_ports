@@ -1,0 +1,16 @@
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://rakarrack.sourceforge.net/effects.html#har_no_mid:preset:3mdown> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#har_no_mid> ;
+    rdfs:seeAlso <harm_no_midi_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#har_no_mid:preset:octavador> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#har_no_mid> ;
+    rdfs:seeAlso <harm_no_midi_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#har_no_mid:preset:plain> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#har_no_mid> ;
+    rdfs:seeAlso <harm_no_midi_presets.ttl> .
+

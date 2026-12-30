@@ -1,0 +1,187 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://rakarrack.sourceforge.net/effects.html#CompBand:preset:good_start> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#CompBand> ;
+    rdfs:seeAlso <compband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#CompBand:preset:loudness> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#CompBand> ;
+    rdfs:seeAlso <compband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#CompBand:preset:loudness2> a pset:Preset ;
+    lv2:appliesTo <http://rakarrack.sourceforge.net/effects.html#CompBand> ;
+    rdfs:seeAlso <compband_presets.ttl> .
+
+<http://rakarrack.sourceforge.net/effects.html#CompBand> a lv2:CompressorPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio In L" ;
+            lv2:symbol "INPUT_L" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 4 ;
+            lv2:index 9 ;
+            lv2:maximum 42 ;
+            lv2:minimum 2 ;
+            lv2:name "High Band Ratio" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "HR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 24 ;
+            lv2:minimum -70 ;
+            lv2:name "Low Band Threshold" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "LT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0 ;
+            lv2:index 11 ;
+            lv2:maximum 24 ;
+            lv2:minimum -70 ;
+            lv2:name "Mid Band 1 Threshold" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "M1T" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0 ;
+            lv2:index 12 ;
+            lv2:maximum 24 ;
+            lv2:minimum -70 ;
+            lv2:name "Mid Band 2 Threshold" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "M2T" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0 ;
+            lv2:index 13 ;
+            lv2:maximum 24 ;
+            lv2:minimum -70 ;
+            lv2:name "High Threshold" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "HT" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 200 ;
+            lv2:index 14 ;
+            lv2:maximum 1000 ;
+            lv2:minimum 20 ;
+            lv2:name "Low/Mid1 Crossover" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "LMCR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 2000 ;
+            lv2:index 15 ;
+            lv2:maximum 8000 ;
+            lv2:minimum 1000 ;
+            lv2:name "Mid1/Mid2 Crossover" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "MMCR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 15000 ;
+            lv2:index 16 ;
+            lv2:maximum 26000 ;
+            lv2:minimum 2000 ;
+            lv2:name "Mid2/High Crossover" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "MHCR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 88 ;
+            lv2:index 17 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Gain" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "GAIN" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio In R" ;
+            lv2:symbol "INPUT_R" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Out L" ;
+            lv2:symbol "OUTPUT_L" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Out R" ;
+            lv2:symbol "OUTPUT_R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Bypass" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "BYPASS" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 5 ;
+            lv2:maximum 127 ;
+            lv2:minimum 0 ;
+            lv2:name "Wet/Dry" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "WETDRY" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 4 ;
+            lv2:index 6 ;
+            lv2:maximum 42 ;
+            lv2:minimum 2 ;
+            lv2:name "Low Band Ratio" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "LR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 4 ;
+            lv2:index 7 ;
+            lv2:maximum 42 ;
+            lv2:minimum 2 ;
+            lv2:name "Mid Band 1 Ratio" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "M1R" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 4 ;
+            lv2:index 8 ;
+            lv2:maximum 42 ;
+            lv2:minimum 2 ;
+            lv2:name "Mid Band 2 Ratio" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "M2R" ] ;
+    lv2:project <http://rakarrack.sourceforge.net/effects.html> ;
+    mod:brand "Rakarrack" ;
+    mod:label "rkr CompBand" ;
+    doap:description "Multi-Band Compressor" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "rkr CompBand" ;
+    rdfs:comment "Multi-band compressor with 4 frequency bands and wet/dry mix control. Each band has individual ratio and threshold controls." .
+

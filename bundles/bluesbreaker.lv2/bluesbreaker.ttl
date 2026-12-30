@@ -1,0 +1,73 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:brummer:bluesbreaker> a lv2:DistortionPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 1 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In0" ;
+            lv2:symbol "in0" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Out0" ;
+            lv2:symbol "out0" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 2 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "bypass" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "Bypass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 3 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "gain" ;
+            lv2:symbol "GAIN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 4 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "tone" ;
+            lv2:symbol "TONE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 5 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "volume" ;
+            lv2:symbol "VOLUME" ] ;
+    lv2:project <urn:brummer:bluesbreaker> ;
+    lv2:requiredFeature urid:map ;
+    mod:brand "brummer" ;
+    mod:label "BluesBreaker" ;
+    doap:license <http://spdx.org/licenses/0BSD> ;
+    doap:maintainer [ foaf:homepage <https://github.com/brummer10/bluesbreaker.lv2> ;
+            foaf:name "brummer" ] ;
+    doap:name "bluesbreaker" ;
+    rdfs:comment """
+The BluesBreaker a low-gain pedal with a moderate overdrive and subtle boost.
+
+Features:
+Developed by Brummer
+
+""" .
+

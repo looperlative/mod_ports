@@ -1,0 +1,194 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix ll: <http://ll-plugins.nongnu.org/lv2/namespace#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://github.com/blablack/ams-lv2/stereomixer_4ch> a lv2:Plugin,
+        mod:ControlVoltagePlugin ;
+    ll:pegName "p" ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 0 ;
+            lv2:maximum 10 ;
+            lv2:minimum 0 ;
+            lv2:name "Master Volume" ;
+            lv2:symbol "masterVolume" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 9 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Volume 2" ;
+            lv2:symbol "volume2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 10 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan 2" ;
+            lv2:symbol "pan2" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 11 ;
+            lv2:name "In 3" ;
+            lv2:symbol "in3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 12 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mute 3" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "mute3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 13 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Solo 3" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "solo3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 14 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Volume 3" ;
+            lv2:symbol "volume3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 15 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan 3" ;
+            lv2:symbol "pan3" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 16 ;
+            lv2:name "In 4" ;
+            lv2:symbol "in4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 17 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mute 4" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "mute4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 18 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Solo 4" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "solo4" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In 1" ;
+            lv2:symbol "in1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 19 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Volume 4" ;
+            lv2:symbol "volume4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 20 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan 4" ;
+            lv2:symbol "pan4" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 21 ;
+            lv2:name "Out Left" ;
+            lv2:symbol "outL" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 22 ;
+            lv2:name "Out Right" ;
+            lv2:symbol "outR" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 2 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mute 1" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "mute1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 3 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Solo 1" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "solo1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 4 ;
+            lv2:maximum 2 ;
+            lv2:minimum 0 ;
+            lv2:name "Volume 1" ;
+            lv2:symbol "volume1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 5 ;
+            lv2:maximum 1 ;
+            lv2:minimum -1 ;
+            lv2:name "Pan 1" ;
+            lv2:symbol "pan1" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 6 ;
+            lv2:name "In 2" ;
+            lv2:symbol "in2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 7 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mute 2" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "mute2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 8 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Solo 2" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "solo2" ] ;
+    lv2:project <http://github.com/blablack/ams-lv2/> ;
+    mod:brand "AMS" ;
+    mod:label "AMS Stereo Mixer 4 channels" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-only> ;
+    doap:name "AMS Stereo Mixer 4 channels" ;
+    rdfs:comment "AMS Stereo Mixer 4 channels, one of the modules of AMS Modular Synth." .
+

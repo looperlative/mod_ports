@@ -1,0 +1,5 @@
+Name: glibmm-2.4
+Description: stand-in
+Version: 2.66.0
+Libs: -lpthread
+Cflags:

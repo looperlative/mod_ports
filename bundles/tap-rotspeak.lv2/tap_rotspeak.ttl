@@ -1,0 +1,94 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time1: <http://lv2plug.in/ns/ext/time/#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://moddevices.com/plugins/tap/rotspeak> a lv2:ModulatorPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 2 ;
+    lv2:minorVersion 7 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 7 ;
+            lv2:name "Output L" ;
+            lv2:symbol "outputl" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 8 ;
+            lv2:name "Output R" ;
+            lv2:symbol "outputr" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 0 ;
+            lv2:designation time1:beatsPerMinute ;
+            lv2:index 0 ;
+            lv2:maximum 30 ;
+            lv2:minimum 0 ;
+            lv2:name "Horn Frequency" ;
+            lv2:symbol "hornfreq" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 0 ;
+            lv2:designation time1:beatsPerMinute ;
+            lv2:index 1 ;
+            lv2:maximum 30 ;
+            lv2:minimum 0 ;
+            lv2:name "Rotor Frequency" ;
+            lv2:symbol "bassfreq" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 2 ;
+            lv2:maximum 100 ;
+            lv2:minimum 0 ;
+            lv2:name "Mic Distance" ;
+            lv2:symbol "stwidht" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 3 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Rotor/Horn Mix" ;
+            lv2:symbol "hrbal" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 9200 ;
+            lv2:index 4 ;
+            lv2:maximum 9200 ;
+            lv2:minimum 0 ;
+            lv2:name "latency" ;
+            lv2:symbol "latency" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 5 ;
+            lv2:name "Input L" ;
+            lv2:symbol "inputl" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 6 ;
+            lv2:name "Input R" ;
+            lv2:symbol "inputr" ] ;
+    mod:brand "TAP" ;
+    mod:label "Rotary Speaker" ;
+    doap:developer [ foaf:homepage <http://tap-plugins.sourceforge.net/index.html> ;
+            foaf:mbox <mailto:tszilagyi@users.sourceforge.net> ;
+            foaf:name "Tom Szilagyi" ] ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-or-later> ;
+    doap:maintainer [ foaf:homepage <http://moddevices.com> ;
+            foaf:mbox <mailto:devel@moddevices.com> ;
+            foaf:name "MOD Team" ] ;
+    doap:name "TAP Rotary Speaker" ;
+    rdfs:comment """
+This plugin simulates the sound of rotating speakers. Two pairs of rotating speakers are simulated, each pair fixed on a vertical axis, with their horns spreading the sound in opposite directions. The two pairs of speakers are rotating with different revolutions (frequencies). The incoming sound is split into a low and a high part (with a low-pass and a high-pass filter, using a crossover frequency of 1 kHz). The low part is fed into the "Rotor" pair of speakers, and the high part into the "Horn" pair. A pair of horizontally aligned microphones is used to pick up the resulting sound. The distance of the microphones (the width of the stereo image of the effect) is adjustable.
+
+source: http://tap-plugins.sourceforge.net/ladspa/rotspeak.html
+""" .
+

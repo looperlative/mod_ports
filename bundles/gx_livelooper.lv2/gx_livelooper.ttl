@@ -1,0 +1,397 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix guiext: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://guitarix.sourceforge.net/plugins/gx_livelooper_#_livelooper_> a lv2:Plugin,
+        lv2:UtilityPlugin ;
+    guiext:ui <http://guitarix.sourceforge.net/plugins/gx_livelooper_#gui> ;
+    lv2:microVersion 3 ;
+    lv2:minorVersion 28 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 0 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 9 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "clips4" ;
+            lv2:symbol "clips4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 10 ;
+            lv2:maximum 0.9 ;
+            lv2:minimum -0.9 ;
+            lv2:name "speed1" ;
+            lv2:symbol "speed1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 11 ;
+            lv2:maximum 0.9 ;
+            lv2:minimum -0.9 ;
+            lv2:name "speed2" ;
+            lv2:symbol "speed2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 12 ;
+            lv2:maximum 0.9 ;
+            lv2:minimum -0.9 ;
+            lv2:name "speed3" ;
+            lv2:symbol "speed3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 13 ;
+            lv2:maximum 0.9 ;
+            lv2:minimum -0.9 ;
+            lv2:name "speed4" ;
+            lv2:symbol "speed4" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 14 ;
+            lv2:maximum 96.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "bar1" ;
+            lv2:symbol "bar1" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 15 ;
+            lv2:maximum 96.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "bar2" ;
+            lv2:symbol "bar2" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 16 ;
+            lv2:maximum 96.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "bar3" ;
+            lv2:symbol "bar3" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 17 ;
+            lv2:maximum 96.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "bar4" ;
+            lv2:symbol "bar4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 18 ;
+            lv2:maximum 12.0 ;
+            lv2:minimum -2e+01 ;
+            lv2:name "gain" ;
+            lv2:symbol "gain" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5e+01 ;
+            lv2:index 19 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "level1" ;
+            lv2:symbol "level1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5e+01 ;
+            lv2:index 20 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "level2" ;
+            lv2:symbol "level2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5e+01 ;
+            lv2:index 21 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "level3" ;
+            lv2:symbol "level3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5e+01 ;
+            lv2:index 22 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "level4" ;
+            lv2:symbol "level4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1e+02 ;
+            lv2:index 23 ;
+            lv2:maximum 1.5e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "mix" ;
+            lv2:symbol "mix" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 24 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "play1" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "play1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 25 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "play2" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "play2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 26 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "play3" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "play3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 27 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "play4" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "play4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 28 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "rplay1" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "rplay1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1e+02 ;
+            lv2:index 2 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "clip1" ;
+            lv2:symbol "clip1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 29 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "rplay2" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "rplay2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 30 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "rplay3" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "rplay3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 31 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "rplay4" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "rplay4" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 32 ;
+            lv2:maximum 1000.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "playh1" ;
+            lv2:symbol "playh1" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 33 ;
+            lv2:maximum 1000.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "playh2" ;
+            lv2:symbol "playh2" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 34 ;
+            lv2:maximum 1000.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "playh3" ;
+            lv2:symbol "playh3" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 0.0 ;
+            lv2:index 35 ;
+            lv2:maximum 1000.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "playh4" ;
+            lv2:symbol "playh4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 36 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "rec1" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "rec1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 37 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "rec2" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "rec2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 38 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "rec3" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "rec3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1e+02 ;
+            lv2:index 3 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "clip2" ;
+            lv2:symbol "clip2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 39 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "rec4" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "rec4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 40 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "reset1" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "reset1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 41 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "reset2" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "reset2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 42 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "reset3" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "reset3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 43 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "reset4" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "reset4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1e+02 ;
+            lv2:index 4 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "clip3" ;
+            lv2:symbol "clip3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1e+02 ;
+            lv2:index 5 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "clip4" ;
+            lv2:symbol "clip4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 6 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "clips1" ;
+            lv2:symbol "clips1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 7 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "clips2" ;
+            lv2:symbol "clips2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 8 ;
+            lv2:maximum 1e+02 ;
+            lv2:minimum 0.0 ;
+            lv2:name "clips3" ;
+            lv2:symbol "clips3" ] ;
+    lv2:project <http://guitarix.sourceforge.net/plugins/gx_livelooper_> ;
+    mod:brand "Guitarix" ;
+    mod:label "Livelooper" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gxlivelooper" ;
+    rdfs:comment "A looper that records, overdubs and plays back at different speeds." .
+
+<http://guitarix.sourceforge.net/plugins/gx_livelooper_> a doap:Project ;
+    doap:maintainer <http://guitarix.sourceforge.net#me> ;
+    doap:name "Gx_livelooper_" .
+
+<http://guitarix.sourceforge.net/plugins/gx_livelooper_#gui> a guiext:GtkUI ;
+    guiext:binary <gx_livelooper_gui.so> ;
+    guiext:requiredFeature guiext:makeResident .
+
+<http://guitarix.sourceforge.net#me> a foaf:Person ;
+    rdfs:seeAlso <http://guitarix.sourceforge.net> ;
+    foaf:mbox <mailto:guitarix-developer@lists.sourceforge.net> ;
+    foaf:name "Guitarix" .
+

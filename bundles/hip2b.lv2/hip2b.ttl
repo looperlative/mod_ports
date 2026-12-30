@@ -1,0 +1,128 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix modgui: <http://moddevices.com/ns/modgui#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ui: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://ssj71.github.io/infamousPlugins/plugs.html#hip2b:preset:00crackle> a pset:Preset ;
+    rdfs:label "00 Crackle" ;
+    lv2:appliesTo <http://ssj71.github.io/infamousPlugins/plugs.html#hip2b> ;
+    rdfs:seeAlso <hip2b_presets.ttl> .
+
+<http://ssj71.github.io/infamousPlugins/plugs.html#hip2b:preset:01sputter> a pset:Preset ;
+    rdfs:label "01 Sputter" ;
+    lv2:appliesTo <http://ssj71.github.io/infamousPlugins/plugs.html#hip2b> ;
+    rdfs:seeAlso <hip2b_presets.ttl> .
+
+<http://ssj71.github.io/infamousPlugins/plugs.html#hip2b:preset:02glitchy_octave> a pset:Preset ;
+    rdfs:label "02 Glitchy Octave" ;
+    lv2:appliesTo <http://ssj71.github.io/infamousPlugins/plugs.html#hip2b> ;
+    rdfs:seeAlso <hip2b_presets.ttl> .
+
+<http://ssj71.github.io/infamousPlugins/plugs.html#hip2b:preset:03always_on> a pset:Preset ;
+    rdfs:label "03 Always On (and LOUD)" ;
+    lv2:appliesTo <http://ssj71.github.io/infamousPlugins/plugs.html#hip2b> ;
+    rdfs:seeAlso <hip2b_presets.ttl> .
+
+<http://ssj71.github.io/infamousPlugins/plugs.html#hip2b:preset:04nes_bass> a pset:Preset ;
+    rdfs:label "04 NES_BASS" ;
+    lv2:appliesTo <http://ssj71.github.io/infamousPlugins/plugs.html#hip2b> ;
+    rdfs:seeAlso <hip2b_presets.ttl> .
+
+<http://ssj71.github.io/infamousPlugins/plugs.html#hip2b> a lv2:DistortionPlugin,
+        lv2:Plugin ;
+    ui:ui <http://ssj71.github.io/infamousPlugins/plugs.html#hip2b_ui> ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.7 ;
+            lv2:index 7 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Wet/Dry Mix" ;
+            lv2:symbol "WETDRY" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:index 8 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Output Gain" ;
+            lv2:symbol "OUT_GAIN" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio In" ;
+            lv2:symbol "INPUT" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Out" ;
+            lv2:symbol "OUTPUT" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:maximum 100000 ;
+            lv2:minimum 0 ;
+            lv2:name "Latency" ;
+            lv2:portProperty pprops:notOnGUI,
+                lv2:integer,
+                lv2:reportsLatency ;
+            lv2:symbol "LATENCY" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.02 ;
+            lv2:index 3 ;
+            lv2:maximum 0.5 ;
+            lv2:minimum -0.5 ;
+            lv2:name "Up" ;
+            lv2:symbol "UP" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.02 ;
+            lv2:index 4 ;
+            lv2:maximum 0.5 ;
+            lv2:minimum -0.5 ;
+            lv2:name "Down" ;
+            lv2:symbol "DOWN" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 5 ;
+            lv2:maximum 0 ;
+            lv2:minimum -2 ;
+            lv2:name "Octave" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "OCTAVE" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:index 6 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Input Gain" ;
+            lv2:symbol "IN_GAIN" ] ;
+    mod:brand "infamous" ;
+    mod:label "hip2b" ;
+    modgui:gui [ modgui:brand "infamous" ;
+            modgui:iconTemplate <modgui/hip2b.html> ;
+            modgui:label "hip2b" ;
+            modgui:resourcesDirectory <modgui> ;
+            modgui:screenshot <modgui/screenshot-hip2b.png> ;
+            modgui:stylesheet <modgui/hip2b.css> ;
+            modgui:thumbnail <modgui/thumbnail-hip2b.png> ] ;
+    doap:description "A square wave distortion/destroyer" ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-or-later> ;
+    doap:maintainer [ foaf:homepage <http://ssj71.github.io/infamousPlugins> ;
+            foaf:mbox <mailto:ssjackson71@gmail.com> ;
+            foaf:name "Spencer Jackson" ] ;
+    doap:name "the infamous Hip2B" ;
+    rdfs:comment "This is a destroyer or extreme distortion which is actually a switching function with hysteresis. Basically it makes any signal sound like a square wave, and is capable of good glitch sounds when the octave is lowered." .
+

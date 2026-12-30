@@ -1,0 +1,64 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://moddevices.com/plugins/tap/limiter> a lv2:LimiterPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 2 ;
+    lv2:minorVersion 7 ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 0 ;
+            lv2:maximum 20 ;
+            lv2:minimum -30 ;
+            lv2:name "Limit Level" ;
+            lv2:symbol "limitlevel" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 1 ;
+            lv2:maximum 20 ;
+            lv2:minimum -30 ;
+            lv2:name "Output Volume" ;
+            lv2:symbol "outputvolume" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            lv2:default 2500.1 ;
+            lv2:index 2 ;
+            lv2:maximum 2500.1 ;
+            lv2:minimum 0 ;
+            lv2:name "latency" ;
+            lv2:portProperty lv2:reportsLatency ;
+            lv2:symbol "latency" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 3 ;
+            lv2:name "Input" ;
+            lv2:symbol "Input" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 4 ;
+            lv2:name "Output" ;
+            lv2:symbol "Output" ] ;
+    mod:brand "TAP" ;
+    mod:label "Scaling Limiter" ;
+    doap:developer [ foaf:homepage <http://tap-plugins.sourceforge.net/> ;
+            foaf:mbox <mailto:tsziagyi@users.sourceforge.net> ;
+            foaf:name "Tom Szilagyi" ] ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-or-later> ;
+    doap:maintainer [ foaf:homepage <http://moddevices.com> ;
+            foaf:mbox <mailto:devel@moddevices.com> ;
+            foaf:name "MOD Team" ] ;
+    doap:name "TAP Scaling Limiter" ;
+    rdfs:comment """
+You want to maximize the loudness of your master tracks. Your drummer has the habit of playing with varying velocity. You want to squeeze high transient spikes down into the bulk of the audio. You want a limiter with transparent sound, but without distortion. This is for you, then. The unique design of this innocent looking plugin results in the ability to achieve signal level limiting without audible artifacts.
+
+Most limiters operate on the same basis as compressors: they monitor the signal level, and when it gets above a threshold level they reduce the gain on a momentary basis, resulting in an unpleasant "pumping" effect. Or even worse, they chop the signal at the top. This plugin actually scales each half-cycle individually down to a smaller level so the peak is placed exactly at the limit level. This operation (from zero-cross to zero-cross) results in an instantaneous blending of peaks and transient spikes down into the bulk of the audio.
+
+source: http://tap-plugins.sourceforge.net/ladspa/limiter.html
+""" .
+

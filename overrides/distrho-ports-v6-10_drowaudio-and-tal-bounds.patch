@@ -1,0 +1,145 @@
+diff -ru a/distrho-ports-v6/ports-legacy/drowaudio-common/dRowAudio_AllpassFilter.cpp b/distrho-ports-v6/ports-legacy/drowaudio-common/dRowAudio_AllpassFilter.cpp
+--- a/ports-legacy/drowaudio-common/dRowAudio_AllpassFilter.cpp
++++ b/ports-legacy/drowaudio-common/dRowAudio_AllpassFilter.cpp
+@@ -10,7 +10,8 @@
+ 
+ AllpassFilter::AllpassFilter() throw()
+ 	:	gain(0.1f),
+-		bufferWritePos(0)
++		bufferWritePos(0),
++		delaySamples(0)
+ {
+ 	registerSize = BUFFERSIZE;
+ 	registerSizeMask = registerSize - 1;
+@@ -37,6 +38,9 @@
+ 
+ 	delaySamples = (int)(delayTime * (sampleRate * 0.001));
+ 
++	if (delaySamples < 0)	// a negative stereo width can ask for this
++		delaySamples = 0;
++
+ 	if (delaySamples >= BUFFERSIZE)
+ 	{
+ 		jassert(delaySamples < BUFFERSIZE);
+diff -ru a/distrho-ports-v6/ports-legacy/drowaudio-common/dRowAudio_DelayRegister.cpp b/distrho-ports-v6/ports-legacy/drowaudio-common/dRowAudio_DelayRegister.cpp
+--- a/ports-legacy/drowaudio-common/dRowAudio_DelayRegister.cpp
++++ b/ports-legacy/drowaudio-common/dRowAudio_DelayRegister.cpp
+@@ -48,6 +48,9 @@
+ 
+ 	delaySamples = (delayTime * (sampleRate * 0.001));
+ 
++	if (delaySamples < 0)
++		delaySamples = 0;
++
+ 	if ((int)delaySamples >= registerSize)
+ 	{
+ 		jassert(delaySamples < registerSize);
+diff -ru a/distrho-ports-v6/ports-legacy/drowaudio-common/dRowAudio_LBCF.cpp b/distrho-ports-v6/ports-legacy/drowaudio-common/dRowAudio_LBCF.cpp
+--- a/ports-legacy/drowaudio-common/dRowAudio_LBCF.cpp
++++ b/ports-legacy/drowaudio-common/dRowAudio_LBCF.cpp
+@@ -10,7 +10,8 @@
+ 
+ LBCF::LBCF() throw()
+ 	:	fbCoeff(0.5),
+-		bufferWritePos(0)
++		bufferWritePos(0),
++		delaySamples(0)
+ {
+ 	registerSize = BUFFERSIZE;
+ 	registerSizeMask = registerSize - 1;
+@@ -37,6 +38,9 @@
+ 
+ 	delaySamples = (int)(delayTime * (sampleRate * 0.001));
+ 
++	if (delaySamples < 0)	// a negative stereo width can ask for this
++		delaySamples = 0;
++
+ 	if (delaySamples >= BUFFERSIZE)
+ 	{
+ //		jassert(delaySamples < BUFFERSIZE);
+diff -ru a/distrho-ports-v6/ports-legacy/drowaudio-common/dRowAudio_TappedDelayLine.cpp b/distrho-ports-v6/ports-legacy/drowaudio-common/dRowAudio_TappedDelayLine.cpp
+--- a/ports-legacy/drowaudio-common/dRowAudio_TappedDelayLine.cpp
++++ b/ports-legacy/drowaudio-common/dRowAudio_TappedDelayLine.cpp
+@@ -29,6 +29,7 @@
+ 	inputGain = 1.0f;
+ 	feedbackGain = 0.99f;
+ 	spacingCoefficient = 1.0f;
++	noTaps = readTaps.size();
+ 	feedbackCoefficient = 1.0f;
+ 	
+ 	delete[] pfDelayBuffer;
+@@ -51,7 +52,7 @@
+ 	
+ 	Tap newTap;
+ 	newTap.originalDelaySamples = noDelaySamples;
+-	newTap.delaySamples = newTap.originalDelaySamples;
++	newTap.delaySamples = jlimit(0, bufferSize - 1, noDelaySamples);
+ 	
+ 	newTap.originalTapFeedback = feedbackCoefficient;
+ 	newTap.tapFeedback = newTap.originalTapFeedback;
+@@ -96,7 +97,7 @@
+ 		for (int i = 0; i < readTaps.size(); i++)
+ 		{
+ 			int newDelaySamples = (readTaps[i].originalDelaySamples * spacingCoefficient);
+-			jlimit(0, bufferSize, newDelaySamples);
++			newDelaySamples = jlimit(0, bufferSize - 1, newDelaySamples);
+ 			readTaps.getReference(i).delaySamples = newDelaySamples;
+ 		}
+ 	}
+@@ -109,7 +110,7 @@
+ 	for (int i = 0; i < readTaps.size(); i++)
+ 	{
+ 		int newDelaySamples = (readTaps[i].originalDelaySamples * spacingCoefficient);
+-		jlimit(0, bufferSize, newDelaySamples);
++		newDelaySamples = jlimit(0, bufferSize - 1, newDelaySamples);
+ 		readTaps.getReference(i).delaySamples = newDelaySamples;
+ 	}
+ }
+@@ -188,7 +189,7 @@
+ float TappedDelayLine::processSingleSample(float newSample) throw()
+ {
+ 	// incriment buffer position and store new sample
+-	if(++bufferWritePos > bufferSize)
++	if(++bufferWritePos >= bufferSize)
+ 		bufferWritePos = 0;
+ 	float *bufferInput = &pfDelayBuffer[bufferWritePos];
+ 	*bufferInput = 0;
+diff -ru a/distrho-ports-v6/ports-legacy/tal-reverb-2/source/Engine/HighShelf.h b/distrho-ports-v6/ports-legacy/tal-reverb-2/source/Engine/HighShelf.h
+--- a/ports-legacy/tal-reverb-2/source/Engine/HighShelf.h
++++ b/ports-legacy/tal-reverb-2/source/Engine/HighShelf.h
+@@ -103,6 +103,9 @@
+ 
+ 	inline float saturate(float x, float variation)
+ 	{
++		// the cubic only saturates up to here; beyond it, it runs away to infinity
++		if (x > 12.9f) x = 12.9f;
++		else if (x < -12.9f) x = -12.9f;
+ 		return x - 0.002f * (x + variation) * x * x;
+ 	}
+ };
+diff -ru a/distrho-ports-v6/ports-legacy/tal-reverb-2/source/Engine/LowShelf.h b/distrho-ports-v6/ports-legacy/tal-reverb-2/source/Engine/LowShelf.h
+--- a/ports-legacy/tal-reverb-2/source/Engine/LowShelf.h
++++ b/ports-legacy/tal-reverb-2/source/Engine/LowShelf.h
+@@ -105,6 +105,9 @@
+ 
+ 	inline float saturate(float x, float variation)
+ 	{
++		// the cubic only saturates up to here; beyond it, it runs away to infinity
++		if (x > 12.9f) x = 12.9f;
++		else if (x < -12.9f) x = -12.9f;
+ 		return x - 0.002f * (x + variation) * x * x;
+ 	}
+ };
+diff -ru a/distrho-ports-v6/ports-legacy/tal-reverb-2/source/Engine/PeakEq.h b/distrho-ports-v6/ports-legacy/tal-reverb-2/source/Engine/PeakEq.h
+--- a/ports-legacy/tal-reverb-2/source/Engine/PeakEq.h
++++ b/ports-legacy/tal-reverb-2/source/Engine/PeakEq.h
+@@ -97,6 +97,9 @@
+ 
+ 	inline float saturate(float x, float variation)
+ 	{
++		// the cubic only saturates up to here; beyond it, it runs away to infinity
++		if (x > 12.9f) x = 12.9f;
++		else if (x < -12.9f) x = -12.9f;
+ 		return x - 0.002f * (x + variation) * x * x;
+ 	}
+ };

@@ -1,0 +1,199 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://jpcima.sdf1.org/lv2/rezonateur> a lv2:FilterPlugin,
+        lv2:Plugin ;
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#maxBlockLength>,
+        <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength>,
+        <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+    lv2:extensionData opts:interface ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:optionalFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "Audio Input 1" ;
+            lv2:symbol "lv2_audio_in_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 5 ;
+            lv2:maximum 10.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Low gain" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "gain1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 100.000000 ;
+            lv2:index 6 ;
+            lv2:maximum 300.000000 ;
+            lv2:minimum 60.000000 ;
+            lv2:name "Low cutoff" ;
+            lv2:symbol "cutoff1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5.000000 ;
+            lv2:index 7 ;
+            lv2:maximum 10.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Low emphasis" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "emph1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 8 ;
+            lv2:maximum 10.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Mid gain" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "gain2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 1000.000000 ;
+            lv2:index 9 ;
+            lv2:maximum 1500.000000 ;
+            lv2:minimum 300.000000 ;
+            lv2:name "Mid cutoff" ;
+            lv2:symbol "cutoff2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5.000000 ;
+            lv2:index 10 ;
+            lv2:maximum 10.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Mid emphasis" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "emph2" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 11 ;
+            lv2:maximum 10.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "High gain" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "gain3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            unit:unit unit:hz ;
+            lv2:default 5000.000000 ;
+            lv2:index 12 ;
+            lv2:maximum 7500.000000 ;
+            lv2:minimum 1500.000000 ;
+            lv2:name "High cutoff" ;
+            lv2:symbol "cutoff3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 5.000000 ;
+            lv2:index 13 ;
+            lv2:maximum 10.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "High emphasis" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "emph3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 14 ;
+            lv2:maximum 10.000000 ;
+            lv2:minimum 0.100000 ;
+            lv2:name "Pre gain" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "pre" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 15 ;
+            lv2:maximum 3.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "Dry gain" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "dry" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 16 ;
+            lv2:maximum 3.000000 ;
+            lv2:minimum 0.010000 ;
+            lv2:name "Wet gain" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#logarithmic> ;
+            lv2:symbol "wet" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 2 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Enabled" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "lv2_enabled" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0 ;
+            lv2:index 3 ;
+            lv2:maximum 3 ;
+            lv2:minimum 0 ;
+            lv2:name "Mode" ;
+            lv2:portProperty <http://kxstudio.sf.net/ns/lv2ext/props#NonAutomable>,
+                <http://lv2plug.in/ns/ext/port-props#expensive>,
+                lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Low pass" ;
+                    rdf:value 0.000000 ],
+                [ rdfs:label "Band pass" ;
+                    rdf:value 1.000000 ],
+                [ rdfs:label "High pass" ;
+                    rdf:value 2.000000 ],
+                [ rdfs:label "Band pass - Notch" ;
+                    rdf:value 3.000000 ] ;
+            lv2:symbol "mode" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:index 4 ;
+            lv2:maximum 8 ;
+            lv2:minimum 1 ;
+            lv2:name "Oversampling" ;
+            lv2:portProperty <http://kxstudio.sf.net/ns/lv2ext/props#NonAutomable>,
+                <http://lv2plug.in/ns/ext/port-props#expensive>,
+                lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "1×" ;
+                    rdf:value 1.000000 ],
+                [ rdfs:label "2×" ;
+                    rdf:value 2.000000 ],
+                [ rdfs:label "4×" ;
+                    rdf:value 4.000000 ],
+                [ rdfs:label "8×" ;
+                    rdf:value 8.000000 ] ;
+            lv2:symbol "oversampling" ] ;
+    lv2:requiredFeature opts:options,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "Jean Pierre Cimalando" ;
+    mod:label "Rézonateur" ;
+    doap:license <http://spdx.org/licenses/BSL-1.0> ;
+    doap:maintainer [ foaf:homepage <https://github.com/jpcima/rezonateur> ;
+            foaf:name "Jean Pierre Cimalando" ] ;
+    doap:name "Rézonateur" ;
+    rdfs:comment "3-band resonator" .
+

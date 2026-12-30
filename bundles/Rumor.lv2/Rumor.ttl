@@ -1,0 +1,75 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix guiext: <http://lv2plug.in/ns/extensions/ui#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix opts: <http://lv2plug.in/ns/ext/options#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/brummer10/Rumor> a lv2:DistortionPlugin,
+        lv2:Plugin ;
+    guiext:ui <https://github.com/brummer10/Rumor_UI> ;
+    lv2:microVersion 2 ;
+    lv2:minorVersion 1 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In0" ;
+            lv2:symbol "in0" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Out0" ;
+            lv2:symbol "out0" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1 ;
+            lv2:designation lv2:enabled ;
+            lv2:index 2 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "bypass" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "Bypass" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 3 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "intensity" ;
+            lv2:symbol "Knob1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.5 ;
+            lv2:index 4 ;
+            lv2:maximum 1.000000 ;
+            lv2:minimum 0.000000 ;
+            lv2:name "volume" ;
+            lv2:symbol "Knob2" ] ;
+    lv2:project <https://github.com/brummer10/Rumor> ;
+    lv2:requiredFeature urid:map ;
+    mod:brand "brummer" ;
+    mod:label "Rumor" ;
+    doap:license <http://spdx.org/licenses/0BSD> ;
+    doap:maintainer <urn:name#me> ;
+    doap:name "Rumor" ;
+    rdfs:comment """
+The Rumor is pure, nasty growling bass fuzz pedal, with bold out-front presence, and cutting articulation. 
+""" .
+
+<https://github.com/brummer10/Rumor_UI> a guiext:X11UI ;
+    opts:supportedOption guiext:scaleFactor ;
+    guiext:binary <Rumor_ui.so> ;
+    lv2:extensionData <http://lv2plug.in/ns/extensions/ui#:idle>,
+        guiext:idleInterface,
+        guiext:resize ;
+    lv2:optionalFeature opts:options ;
+    lv2:requiredFeature guiext:idleInterface .
+
+<urn:name#me> a foaf:Person ;
+    foaf:name "brummer" .
+

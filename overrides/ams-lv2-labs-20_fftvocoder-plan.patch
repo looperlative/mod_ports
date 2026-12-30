@@ -1,0 +1,163 @@
+diff -ruN a/src/fftvocoder.cpp b/src/fftvocoder.cpp
+--- a/src/fftvocoder.cpp	2026-12-30 09:25:25.727979902 -0800
++++ b/src/fftvocoder.cpp	2026-12-30 09:25:25.779417808 -0800
+@@ -1,3 +1,4 @@
++#include <string.h>
+ #include <lvtk-1/lvtk/plugin.hpp>
+ 
+ #include "fftvocoder.hpp"
+@@ -7,27 +8,34 @@
+ {
+ 	whichwin = 0;
+ 
+-	modbuf = 0;
+-	carrbuf = 0;
+-	window = 0;
+-	modmap = 0;
+-	armodmap = 0;
++	modbuf = (float *) calloc (MAXFFT, sizeof (float));
++	carrbuf = (float *) calloc (MAXFFT, sizeof (float));
++	window = (float *) calloc (MAXFFT, sizeof (float));
++	modmap = (float *) calloc (MAXFFT, sizeof (float));
++	armodmap = (float *) calloc (MAXFFT, sizeof (float));
+ 
+ 	planmodforward = 0;
+ 	planmodbackward = 0;
+ 	plancarrforward = 0;
+ 	plancarrbackward = 0;
+ 
+-	carrinforward = 0;
+-	carrinbackward = 0;
+-	carroutforward = 0;
+-	carroutbackward = 0;
+-	modinforward = 0;
+-	modinbackward = 0;
+-	modoutforward = 0;
+-	modoutbackward = 0;
+-
+-	p_firstRound = true;
++	carrinforward = fftw_alloc_complex (MAXFFT);
++	carrinbackward = fftw_alloc_complex (MAXFFT);
++	carroutforward = fftw_alloc_complex (MAXFFT);
++	carroutbackward = fftw_alloc_complex (MAXFFT);
++	modinforward = fftw_alloc_complex (MAXFFT);
++	modinbackward = fftw_alloc_complex (MAXFFT);
++	modoutforward = fftw_alloc_complex (MAXFFT);
++	modoutbackward = fftw_alloc_complex (MAXFFT);
++
++	fftsize = 0;
++	for (int k = 0; k < SIZES; k++) {
++		int n = (MINBLOCK << k) * 4;
++		plans[k][0] = fftw_plan_dft_1d (n, modinforward, modoutforward, FFTW_FORWARD, FFTW_ESTIMATE);
++		plans[k][1] = fftw_plan_dft_1d (n, modinbackward, modoutbackward, FFTW_BACKWARD, FFTW_ESTIMATE);
++		plans[k][2] = fftw_plan_dft_1d (n, carrinforward, carroutforward, FFTW_FORWARD, FFTW_ESTIMATE);
++		plans[k][3] = fftw_plan_dft_1d (n, carrinbackward, carroutbackward, FFTW_BACKWARD, FFTW_ESTIMATE);
++	}
+ }
+ 
+ FFTVocoder::~FFTVocoder()
+@@ -38,10 +46,9 @@
+ 	free (modmap);
+ 	free (armodmap);
+ 
+-	fftw_destroy_plan (planmodforward);
+-	fftw_destroy_plan (planmodbackward);
+-	fftw_destroy_plan (plancarrforward);
+-	fftw_destroy_plan (plancarrbackward);
++	for (int k = 0; k < SIZES; k++)
++		for (int i = 0; i < 4; i++)
++			fftw_destroy_plan (plans[k][i]);
+ 
+ 	fftw_free(carrinforward);
+ 	fftw_free(carrinbackward);
+@@ -55,9 +62,11 @@
+ 
+ void FFTVocoder::run(uint32_t nframes)
+ {
+-	if( p_firstRound ) {
++	if( (uint32_t)fftsize != nframes * 4 )
+ 		initial( nframes );
+-		p_firstRound = false;
++	if( !fftsize ) {	// not a block size we have plans for
++		memset( p(p_vocoderout), 0, nframes * sizeof(float));
++		return;
+ 	}
+ 	unsigned int l2;  // l2 indexes along the cycle
+ 
+@@ -339,40 +348,24 @@
+ 
+ void FFTVocoder::initial(uint32_t nframes)
+ {
+-	unsigned int l2;
+-
+-	fftsize = nframes * 4;
++	int k = 0;
++	while (k < SIZES && (uint32_t)(MINBLOCK << k) != nframes)
++		k++;
++	fftsize = k < SIZES ? nframes * 4 : 0;
++	if (!fftsize)
++		return;
++
++	planmodforward = plans[k][0];
++	planmodbackward = plans[k][1];
++	plancarrforward = plans[k][2];
++	plancarrbackward = plans[k][3];
+ 
+ 	whichwin = 0;
+-	window = (float *) malloc (sizeof (float) * fftsize);
+-	for (l2 = 0; l2 < (unsigned int) fftsize; l2++)
++	for (int l2 = 0; l2 < fftsize; l2++)
+ 		window[l2] = windowcurve (whichwin, fftsize, l2, 0.25);
+-
+-	modbuf = (float *)malloc( fftsize * sizeof(float));
+ 	memset( modbuf, 0, fftsize * sizeof(float));
+-
+-	carrbuf = (float *)malloc( fftsize * sizeof(float));
+ 	memset( carrbuf, 0, fftsize * sizeof(float));
+-
+-	modmap = (float *) malloc (sizeof (float) * fftsize);
+-	armodmap = (float *) calloc (fftsize, sizeof (float));
+-
+-	//  FFTW setup stuff
+-	carrinforward = fftw_alloc_complex (fftsize);
+-	carrinbackward = fftw_alloc_complex (fftsize);
+-	carroutforward = fftw_alloc_complex (fftsize);
+-	carroutbackward = fftw_alloc_complex (fftsize);
+-	modinforward = fftw_alloc_complex (fftsize);
+-	modinbackward = fftw_alloc_complex (fftsize);
+-	modoutforward = fftw_alloc_complex (fftsize);
+-	modoutbackward = fftw_alloc_complex (fftsize);
+-
+-	fftw_set_timelimit (0.1);
+-
+-	planmodforward = fftw_plan_dft_1d (fftsize, modinforward, modoutforward, FFTW_FORWARD, FFTW_MEASURE);
+-	planmodbackward = fftw_plan_dft_1d (fftsize, modinbackward, modoutbackward, FFTW_BACKWARD, FFTW_MEASURE);
+-	plancarrforward = fftw_plan_dft_1d (fftsize, carrinforward, carroutforward, FFTW_FORWARD, FFTW_MEASURE);
+-	plancarrbackward = fftw_plan_dft_1d (fftsize, carrinbackward, carroutbackward, FFTW_BACKWARD, FFTW_MEASURE);
++	memset( armodmap, 0, fftsize * sizeof(float));
+ }
+ 
+ //   Window function - One way to make the FFT behave
+diff -ruN a/src/fftvocoder.hpp b/src/fftvocoder.hpp
+--- a/src/fftvocoder.hpp	2026-12-30 09:25:25.728132708 -0800
++++ b/src/fftvocoder.hpp	2026-12-30 09:25:25.782994133 -0800
+@@ -17,7 +17,6 @@
+ 
+ 	private:
+ 		int whichwin;
+-		bool p_firstRound;
+ 		int fftsize;
+ 
+ 		// window for FFT; computed once and reused.
+@@ -26,6 +25,11 @@
+ 		// the previous time-based samples, for overlapping
+ 		float *modbuf, *carrbuf;
+ 
++		// Plans for every block size, made in the constructor: planning takes long and holds a lock
++		// shared by all plugins, which stays locked if the audio thread is cancelled meanwhile.
++		enum { MINBLOCK = 16, SIZES = 9, MAXFFT = (MINBLOCK << (SIZES - 1)) * 4 };
++		fftw_plan plans[SIZES][4];
++
+ 		fftw_plan planmodforward, planmodbackward,
+ 		plancarrforward, plancarrbackward;
+ 

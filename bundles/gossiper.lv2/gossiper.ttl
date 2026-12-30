@@ -1,0 +1,546 @@
+@prefix ahw: <https://github.com/sejerpz/alabs-hmi-widgets#> .
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix patch: <http://lv2plug.in/ns/ext/patch#> .
+@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix plug: <http://srmourasilva.github.io/plugins/gossiper#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://srmourasilva.github.io/plugins/gossiper> a lv2:Plugin,
+        mod:ControlVoltagePlugin,
+        mod:UtilityPlugin ;
+    patch:writable plug:footswitch_label_1,
+        plug:footswitch_label_2,
+        plug:footswitch_label_3,
+        plug:footswitch_label_4,
+        plug:footswitch_label_5,
+        plug:footswitch_label_6,
+        plug:footswitch_label_7 ;
+    state:state [ plug:footswitch_label_1 "Footswitch 1" ;
+            plug:footswitch_label_2 "Footswitch 2" ;
+            plug:footswitch_label_3 "Footswitch 3" ;
+            plug:footswitch_label_4 "Footswitch 4" ;
+            plug:footswitch_label_5 "Footswitch 5" ;
+            plug:footswitch_label_6 "Footswitch 6" ;
+            plug:footswitch_label_7 "Footswitch 7" ] ;
+    lv2:extensionData state:interface,
+        <http://moddevices.com/ns/hmi#PluginNotification>,
+        ahw:WidgetNotification ;
+    lv2:majorVersion 1 ;
+    lv2:microVersion 21 ;
+    lv2:minorVersion 1 ;
+    lv2:optionalFeature state:loadDefaultState,
+        lv2:hardRTCapable,
+        <http://moddevices.com/ns/hmi#WidgetControl>,
+        ahw:WidgetDraw ;
+    lv2:port [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            pg:group plug:group_footswitch_cv ;
+            lv2:index 0 ;
+            lv2:name "CV Foot - Out 1" ;
+            lv2:symbol "Cv_output_1" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            pg:group plug:group_footswitch_cv ;
+            lv2:index 1 ;
+            lv2:name "CV Foot - Out 2" ;
+            lv2:symbol "Cv_output_2" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            pg:group plug:group_footswitch_cv ;
+            lv2:index 2 ;
+            lv2:name "CV Foot - Out 3" ;
+            lv2:symbol "Cv_output_3" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            pg:group plug:group_footswitch_cv ;
+            lv2:index 3 ;
+            lv2:name "CV Foot - Out 4" ;
+            lv2:symbol "Cv_output_4" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            pg:group plug:group_footswitch_cv ;
+            lv2:index 4 ;
+            lv2:name "CV Output 5" ;
+            lv2:symbol "Cv_output_5" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            pg:group plug:group_footswitch_cv ;
+            lv2:index 5 ;
+            lv2:name "CV Output 6" ;
+            lv2:symbol "Cv_output_6" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            pg:group plug:group_footswitch_cv ;
+            lv2:index 6 ;
+            lv2:name "CV Output 7" ;
+            lv2:symbol "Cv_output_7" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 7 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 1" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "Footswitch_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 8 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 2" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "Footswitch_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 9 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 3" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "Footswitch_3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 10 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 4" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "Footswitch_4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 11 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 5" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "Footswitch_5" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 12 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 6" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "Footswitch_6" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 13 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 7" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "Footswitch_7" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_notifications ;
+            lv2:default 0 ;
+            lv2:index 14 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Assign to notify 1" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "Assign_to_notify_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_notifications ;
+            lv2:default 0 ;
+            lv2:index 15 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Assign to notify 2" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "Assign_to_notify_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_notifications ;
+            lv2:default 0 ;
+            lv2:index 16 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Assign to notify 3" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "Assign_to_notify_3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_notifications ;
+            lv2:default 0 ;
+            lv2:index 17 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0 ;
+            lv2:name "Assign to notify 4" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "Assign_to_notify_4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_pot_1 ;
+            lv2:default 0.0 ;
+            lv2:index 18 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Pot 1" ;
+            lv2:symbol "Potentiometer_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_pot_1 ;
+            units:unit mod:volts ;
+            lv2:default 0.0 ;
+            lv2:index 19 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Minimum 1" ;
+            lv2:symbol "minimum_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_pot_1 ;
+            units:unit mod:volts ;
+            lv2:default 10.0 ;
+            lv2:index 20 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Maximum 1" ;
+            lv2:symbol "maximum_1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_pot_2 ;
+            lv2:default 0.0 ;
+            lv2:index 21 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Pot 2" ;
+            lv2:symbol "Potentiometer_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_pot_2 ;
+            units:unit mod:volts ;
+            lv2:default 0.0 ;
+            lv2:index 22 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Minimum 2" ;
+            lv2:symbol "minimum_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_pot_2 ;
+            units:unit mod:volts ;
+            lv2:default 10.0 ;
+            lv2:index 23 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Maximum 2" ;
+            lv2:symbol "maximum_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_pot_3 ;
+            lv2:default 0.0 ;
+            lv2:index 24 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Pot 3" ;
+            lv2:symbol "Potentiometer_3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_pot_3 ;
+            units:unit mod:volts ;
+            lv2:default 0.0 ;
+            lv2:index 25 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Minimum 3" ;
+            lv2:symbol "minimum_3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_pot_3 ;
+            units:unit mod:volts ;
+            lv2:default 10.0 ;
+            lv2:index 26 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Maximum 3" ;
+            lv2:symbol "maximum_3" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_pot_4 ;
+            lv2:default 0.0 ;
+            lv2:index 27 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Pot 4" ;
+            lv2:symbol "Potentiometer_4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_pot_4 ;
+            units:unit mod:volts ;
+            lv2:default 0.0 ;
+            lv2:index 28 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Minimum 4" ;
+            lv2:symbol "minimum_4" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_pot_4 ;
+            units:unit mod:volts ;
+            lv2:default 10.0 ;
+            lv2:index 29 ;
+            lv2:maximum 10.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Maximum 4" ;
+            lv2:symbol "maximum_4" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            pg:group plug:group_pot_cv ;
+            lv2:index 30 ;
+            lv2:name "CV Pot - Out 1" ;
+            lv2:symbol "Cv_pot_output_1" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            pg:group plug:group_pot_cv ;
+            lv2:index 31 ;
+            lv2:name "CV Pot - Out 2" ;
+            lv2:symbol "Cv_pot_output_2" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            pg:group plug:group_pot_cv ;
+            lv2:index 32 ;
+            lv2:name "CV Pot - Out 3" ;
+            lv2:symbol "Cv_pot_output_3" ],
+        [ a lv2:CVPort,
+                lv2:OutputPort,
+                mod:CVPort ;
+            pg:group plug:group_pot_cv ;
+            lv2:index 33 ;
+            lv2:name "CV Pot - Out 4" ;
+            lv2:symbol "Cv_pot_output_4" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports patch:Message ;
+            lv2:designation lv2:control ;
+            lv2:index 34 ;
+            lv2:name "Events In" ;
+            lv2:symbol "events_in" ],
+        [ a atom:AtomPort,
+                lv2:OutputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports patch:Message ;
+            lv2:index 35 ;
+            lv2:name "Events Out" ;
+            lv2:symbol "events_out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 36 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 1 in use" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "footswitch_in_use_1" ;
+            rdfs:comment "1 when Footswitch 1 is assigned to a control: the display widget then shows it (with none marked it shows all seven). The settings page sets it by itself as you assign and unassign; it is not meant to be assigned to a control. Set it yourself (API, saved state) when the controller is not one the page sees." ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 37 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 2 in use" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "footswitch_in_use_2" ;
+            rdfs:comment "1 when Footswitch 2 is assigned to a control: the display widget then shows it (with none marked it shows all seven). The settings page sets it by itself as you assign and unassign; it is not meant to be assigned to a control. Set it yourself (API, saved state) when the controller is not one the page sees." ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 38 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 3 in use" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "footswitch_in_use_3" ;
+            rdfs:comment "1 when Footswitch 3 is assigned to a control: the display widget then shows it (with none marked it shows all seven). The settings page sets it by itself as you assign and unassign; it is not meant to be assigned to a control. Set it yourself (API, saved state) when the controller is not one the page sees." ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 39 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 4 in use" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "footswitch_in_use_4" ;
+            rdfs:comment "1 when Footswitch 4 is assigned to a control: the display widget then shows it (with none marked it shows all seven). The settings page sets it by itself as you assign and unassign; it is not meant to be assigned to a control. Set it yourself (API, saved state) when the controller is not one the page sees." ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 40 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 5 in use" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "footswitch_in_use_5" ;
+            rdfs:comment "1 when Footswitch 5 is assigned to a control: the display widget then shows it (with none marked it shows all seven). The settings page sets it by itself as you assign and unassign; it is not meant to be assigned to a control. Set it yourself (API, saved state) when the controller is not one the page sees." ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 41 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 6 in use" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "footswitch_in_use_6" ;
+            rdfs:comment "1 when Footswitch 6 is assigned to a control: the display widget then shows it (with none marked it shows all seven). The settings page sets it by itself as you assign and unassign; it is not meant to be assigned to a control. Set it yourself (API, saved state) when the controller is not one the page sees." ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            pg:group plug:group_footswitches ;
+            lv2:default 0.0 ;
+            lv2:index 42 ;
+            lv2:maximum 1 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Footswitch 7 in use" ;
+            lv2:portProperty lv2:toggled ;
+            lv2:symbol "footswitch_in_use_7" ;
+            rdfs:comment "1 when Footswitch 7 is assigned to a control: the display widget then shows it (with none marked it shows all seven). The settings page sets it by itself as you assign and unassign; it is not meant to be assigned to a control. Set it yourself (API, saved state) when the controller is not one the page sees." ] ;
+    lv2:requiredFeature urid:map ;
+    mod:brand "SrMouraSilva" ;
+    mod:label "Gossiper" ;
+    doap:developer [ foaf:homepage <gossiper.ttl> ;
+            foaf:mbox <mailto:mateus.moura@hotmail.com> ;
+            foaf:name "Paulo Mateus" ] ;
+    doap:license <http://spdx.org/licenses/Apache-2.0> ;
+    doap:maintainer [ foaf:homepage <https://github.com/SrMouraSilva/plugins-lv2> ;
+            foaf:mbox <mailto:mateus.moura@hotmail.com> ;
+            foaf:name "SrMouraSilva" ] ;
+    doap:name "Gossiper" ;
+    rdfs:comment """
+Gossiper shows a notification when a button is turned on or turned off.
+
+It is useful if you are using an external MIDI controller that doesn't
+have feedback resources like LED.
+
+As an educated gossiper, it will only gossipes if you are looking to it:
+in other words, the notification only appears on devices screen if
+a parameter with name "assign to notify" is been showing on device screen.
+There are more than one "assign to notify" because you maybe want to
+show messages on different pages.
+""" ;
+    ahw:widget [ a ahw:Widget ;
+            lv2:name "Potentiometers" ;
+            lv2:symbol "potentiometers" ;
+            rdfs:comment "The four potentiometers as bars with their value. Placing it offers to assign them to knobs of the device." ;
+            ahw:minHeight 8 ;
+            ahw:minWidth 40 ;
+            ahw:naturalHeight 37 ;
+            ahw:naturalWidth 82 ;
+            ahw:pixelFormat ahw:Mono1 ;
+            ahw:suggestedPorts ( "Potentiometer_1" "Potentiometer_2" "Potentiometer_3" "Potentiometer_4" ) ],
+        [ a ahw:Widget ;
+            lv2:name "Footswitches" ;
+            lv2:symbol "footswitches" ;
+            rdfs:comment "Which of the seven footswitches are on, and the name of the last one that changed. Placing it offers to assign the footswitches to controls of the device." ;
+            ahw:minHeight 8 ;
+            ahw:minWidth 40 ;
+            ahw:naturalHeight 37 ;
+            ahw:naturalWidth 82 ;
+            ahw:pixelFormat ahw:Mono1 ;
+            ahw:suggestedPorts ( "Footswitch_1" "Footswitch_2" "Footswitch_3" "Footswitch_4" "Footswitch_5" "Footswitch_6" "Footswitch_7" ) ] .
+
+plug:footswitch_label_1 a lv2:Parameter ;
+    rdfs:label "Footswitch label 1" ;
+    rdfs:range atom:String .
+
+plug:footswitch_label_2 a lv2:Parameter ;
+    rdfs:label "Footswitch label 2" ;
+    rdfs:range atom:String .
+
+plug:footswitch_label_3 a lv2:Parameter ;
+    rdfs:label "Footswitch label 3" ;
+    rdfs:range atom:String .
+
+plug:footswitch_label_4 a lv2:Parameter ;
+    rdfs:label "Footswitch label 4" ;
+    rdfs:range atom:String .
+
+plug:footswitch_label_5 a lv2:Parameter ;
+    rdfs:label "Footswitch label 5" ;
+    rdfs:range atom:String .
+
+plug:footswitch_label_6 a lv2:Parameter ;
+    rdfs:label "Footswitch label 6" ;
+    rdfs:range atom:String .
+
+plug:footswitch_label_7 a lv2:Parameter ;
+    rdfs:label "Footswitch label 7" ;
+    rdfs:range atom:String .
+
+plug:group_pot_1 a pg:Group ;
+    lv2:name "Potentiometer 1" ;
+    lv2:symbol "pot_1" .
+
+plug:group_pot_2 a pg:Group ;
+    lv2:name "Potentiometer 2" ;
+    lv2:symbol "pot_2" .
+
+plug:group_pot_3 a pg:Group ;
+    lv2:name "Potentiometer 3" ;
+    lv2:symbol "pot_3" .
+
+plug:group_pot_4 a pg:Group ;
+    lv2:name "Potentiometer 4" ;
+    lv2:symbol "pot_4" .
+
+plug:group_notifications a pg:Group ;
+    lv2:name "Notifications" ;
+    lv2:symbol "notifications" .
+
+plug:group_pot_cv a pg:Group ;
+    lv2:name "Potentiometer CV outputs" ;
+    lv2:symbol "pot_cv" .
+
+plug:group_footswitch_cv a pg:Group ;
+    lv2:name "Footswitch CV outputs" ;
+    lv2:symbol "footswitch_cv" .
+
+plug:group_footswitches a pg:Group ;
+    lv2:name "Footswitches" ;
+    lv2:symbol "footswitches" .
+
