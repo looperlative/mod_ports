@@ -1,0 +1,11 @@
+--- a/clouds/dsp/window.h	2026-12-30 14:57:05.642045118 -0800
++++ b/clouds/dsp/window.h	2026-12-30 14:57:05.645610050 -0800
+@@ -64,6 +64,8 @@
+     first_sample_ = (start + buffer_size) % buffer_size;
+     phase_increment_ = phase_increment;
+     phase_ = 0;
++    done_ = false;     // without this the time stretch stays silent
++    half_ = false;
+     regenerated_ = false;
+     envelope_phase_increment_ = 2.0f / static_cast<float>(width);
+   }

@@ -1,0 +1,348 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/ArdenButterfield/Maim#maim> a lv2:DistortionPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 1 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 10.0 ;
+            lv2:index 5 ;
+            lv2:maximum 16.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Bitrate" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "8" ;
+                    rdf:value 0 ],
+                [ rdfs:label "16" ;
+                    rdf:value 1 ],
+                [ rdfs:label "24" ;
+                    rdf:value 2 ],
+                [ rdfs:label "32" ;
+                    rdf:value 3 ],
+                [ rdfs:label "40" ;
+                    rdf:value 4 ],
+                [ rdfs:label "48" ;
+                    rdf:value 5 ],
+                [ rdfs:label "56" ;
+                    rdf:value 6 ],
+                [ rdfs:label "64" ;
+                    rdf:value 7 ],
+                [ rdfs:label "80" ;
+                    rdf:value 8 ],
+                [ rdfs:label "96" ;
+                    rdf:value 9 ],
+                [ rdfs:label "112" ;
+                    rdf:value 10 ],
+                [ rdfs:label "128" ;
+                    rdf:value 11 ],
+                [ rdfs:label "160" ;
+                    rdf:value 12 ],
+                [ rdfs:label "192" ;
+                    rdf:value 13 ],
+                [ rdfs:label "224" ;
+                    rdf:value 14 ],
+                [ rdfs:label "256" ;
+                    rdf:value 15 ],
+                [ rdfs:label "320" ;
+                    rdf:value 16 ] ;
+            lv2:symbol "bitrate" ;
+            rdfs:comment "In kbit/s. The MP3 encoders treat everything below 32 as 32, Opus uses half of the number" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In L" ;
+            lv2:symbol "in1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0.0 ;
+            lv2:index 6 ;
+            lv2:maximum 36.0 ;
+            lv2:minimum -36.0 ;
+            lv2:name "Drive" ;
+            lv2:symbol "drive" ;
+            rdfs:comment "Level into the encoder" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0.0 ;
+            lv2:index 7 ;
+            lv2:maximum 36.0 ;
+            lv2:minimum -36.0 ;
+            lv2:name "Makeup Gain" ;
+            lv2:symbol "makeup" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In R" ;
+            lv2:symbol "in2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:index 8 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Butterfly" ;
+            lv2:symbol "butterfly" ;
+            rdfs:comment "MP3: how much neighbouring bands are joined the way they should be" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 9 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Crossed" ;
+            lv2:symbol "crossed" ;
+            rdfs:comment "MP3: how much neighbouring bands are joined the wrong way round" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 18.0 ;
+            lv2:index 10 ;
+            lv2:maximum 18.0 ;
+            lv2:minimum 8.0 ;
+            lv2:name "Band Step" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "step" ;
+            rdfs:comment "LAME: less packs the bands closer together" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 11 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Invert Bands" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "invert" ;
+            rdfs:comment "LAME: highs for lows" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 12 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum -100.0 ;
+            lv2:name "Pitch Shift" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "pitch" ;
+            rdfs:comment "MP3: moves the whole spectrum" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 13 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "Amplitude Shift" ;
+            lv2:symbol "amplitude" ;
+            rdfs:comment "MP3: adds to or takes from every part of the spectrum" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 64.0 ;
+            lv2:index 14 ;
+            lv2:maximum 64.0 ;
+            lv2:minimum -64.0 ;
+            lv2:name "Window Step" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "window" ;
+            rdfs:comment "LAME: below 64 it stalls, below 0 it runs backwards" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 15 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Feedback" ;
+            lv2:symbol "feedback" ;
+            rdfs:comment "MP3: every frame smears into the next" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 16 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Turbo" ;
+            lv2:symbol "turbo" ;
+            rdfs:comment "MP3: leaves the encoder fewer bits. Opus: chops packets up" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 17 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum -1.0 ;
+            lv2:name "Threshold Bias" ;
+            lv2:symbol "bias" ;
+            rdfs:comment "MP3: misleads the encoder about what can be heard" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Out L" ;
+            lv2:symbol "out1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 18 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Error" ;
+            lv2:symbol "error" ;
+            rdfs:comment "MP3: swaps parts of the spectrum. Opus: flips bits" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 19 ;
+            lv2:maximum 9.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Band Order" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Normal" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Reversed" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Swap 2" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Swap 4" ;
+                    rdf:value 3 ],
+                [ rdfs:label "Spread" ;
+                    rdf:value 4 ],
+                [ rdfs:label "Skip" ;
+                    rdf:value 5 ],
+                [ rdfs:label "Weave" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Shuffled" ;
+                    rdf:value 7 ],
+                [ rdfs:label "Lowest 4" ;
+                    rdf:value 8 ],
+                [ rdfs:label "Lowest" ;
+                    rdf:value 9 ] ;
+            lv2:symbol "bands" ;
+            rdfs:comment "MP3: which band goes where" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Out R" ;
+            lv2:symbol "out2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 20 ;
+            lv2:maximum 19.0 ;
+            lv2:minimum -19.0 ;
+            lv2:name "Band Shift" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "band_shift" ;
+            rdfs:comment "MP3: moves the bands around the circle" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:index 21 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Loss Rate" ;
+            lv2:symbol "loss" ;
+            rdfs:comment "Opus: how long the connection takes from one gap to the next" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:index 22 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Loss Width" ;
+            lv2:symbol "width" ;
+            rdfs:comment "Opus: how much of that gets through. 1 is a good connection" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 23 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Loss Jitter" ;
+            lv2:symbol "jitter" ;
+            rdfs:comment "Opus: makes the gaps irregular" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 24 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Stick" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "stick" ;
+            rdfs:comment "Opus: repeats the last packet instead of losing one" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 18000.0 ;
+            lv2:index 25 ;
+            lv2:maximum 20000.0 ;
+            lv2:minimum 20.0 ;
+            lv2:name "High Cut" ;
+            lv2:portProperty pprops:logarithmic ;
+            lv2:symbol "hicut" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 10.0 ;
+            lv2:index 26 ;
+            lv2:maximum 20000.0 ;
+            lv2:minimum 10.0 ;
+            lv2:name "Low Cut" ;
+            lv2:portProperty pprops:logarithmic ;
+            lv2:symbol "locut" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 100.0 ;
+            lv2:index 27 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mix" ;
+            lv2:symbol "mix" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:index 4 ;
+            lv2:maximum 2.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Encoder" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "BladeEnc" ;
+                    rdf:value 0 ],
+                [ rdfs:label "LAME" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Opus" ;
+                    rdf:value 2 ] ;
+            lv2:symbol "encoder" ;
+            rdfs:comment "BladeEnc is cruder than LAME. Opus is what voice calls use" ],
+        [ a lv2:ControlPort,
+                lv2:OutputPort ;
+            units:unit units:frame ;
+            lv2:designation lv2:latency ;
+            lv2:index 28 ;
+            lv2:maximum 192000 ;
+            lv2:minimum 0 ;
+            lv2:name "Latency" ;
+            lv2:portProperty lv2:integer,
+                lv2:reportsLatency ;
+            lv2:symbol "latency" ] ;
+    mod:brand "Arden Butterfield" ;
+    mod:label "Maim" ;
+    doap:homepage <https://github.com/ArdenButterfield/Maim> ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-only> ;
+    doap:maintainer [ foaf:homepage <https://github.com/ArdenButterfield/Maim> ;
+            foaf:name "Arden Butterfield" ] ;
+    doap:name "Maim" ;
+    rdfs:comment "Turns your sound into an MP3 and back while you play, with an encoder that has been opened up and tampered with: gurgles, whistles, ghosts and smears that no other distortion makes. Two MP3 encoders with a sound of their own, and Opus over a bad connection. Encoding takes time, so the sound comes out some 60 to 70 milliseconds late." .
+

@@ -1,0 +1,89 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/brummer10/MelMatchEQ#match> a lv2:EQPlugin,
+        lv2:Plugin ;
+    lv2:extensionData state:interface ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 1 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In" ;
+            lv2:symbol "in1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 1 ;
+            lv2:name "Out" ;
+            lv2:symbol "out1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 2 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Learn Target" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "learn_target" ;
+            rdfs:comment "On while the sound to imitate is playing" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 3 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Learn Mine" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "learn_mine" ;
+            rdfs:comment "On while you play the sound to change; switch it off to match" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 100.0 ;
+            lv2:index 4 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Amount" ;
+            lv2:symbol "amount" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0.0 ;
+            lv2:index 5 ;
+            lv2:maximum 24.0 ;
+            lv2:minimum -24.0 ;
+            lv2:name "Level" ;
+            lv2:symbol "level" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 6 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Clear" ;
+            lv2:portProperty pprops:trigger,
+                lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "clear" ;
+            rdfs:comment "Back to a flat response; the target stays" ] ;
+    lv2:requiredFeature urid:map ;
+    mod:brand "Hermann Meyer" ;
+    mod:label "MelMatchEQ" ;
+    doap:homepage <https://github.com/brummer10/MelMatchEQ> ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-or-later> ;
+    doap:maintainer [ foaf:homepage <https://github.com/brummer10/MelMatchEQ> ;
+            foaf:name "Hermann Meyer" ] ;
+    doap:name "MelMatchEQ" ;
+    rdfs:comment "Makes one sound take on the tone of another. 1: play the sound you want, such as a recording or another guitar, with Learn Target on. 2: play your own sound with Learn Mine on. When you switch that off, a 26-band equalizer closes the gap. What it learned is saved with the pedalboard." .
+

@@ -1,0 +1,81 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+@prefix time: <http://lv2plug.in/ns/ext/time#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+
+<https://github.com/pichenettes/eurorack#wave-weaver-preset1>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/pichenettes/eurorack#wave-weaver> ;
+	rdfs:label "Bell Ring" ;
+	lv2:port [ lv2:symbol "mode" ; pset:value 0.0 ] ,
+	[ lv2:symbol "algorithm" ; pset:value 2.0 ] ,
+	[ lv2:symbol "timbre" ; pset:value 40.0 ] ,
+	[ lv2:symbol "carrier" ; pset:value 1.0 ] ,
+	[ lv2:symbol "note" ; pset:value 69.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 80.0 ] ,
+	[ lv2:symbol "carrier_drive" ; pset:value 80.0 ] ,
+	[ lv2:symbol "shift" ; pset:value 10.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 0.0 ] ,
+	[ lv2:symbol "drone" ; pset:value 0.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 60.0 ] .
+
+<https://github.com/pichenettes/eurorack#wave-weaver-preset2>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/pichenettes/eurorack#wave-weaver> ;
+	rdfs:label "Folded Fuzz" ;
+	lv2:port [ lv2:symbol "mode" ; pset:value 0.0 ] ,
+	[ lv2:symbol "algorithm" ; pset:value 1.0 ] ,
+	[ lv2:symbol "timbre" ; pset:value 70.0 ] ,
+	[ lv2:symbol "carrier" ; pset:value 1.0 ] ,
+	[ lv2:symbol "note" ; pset:value 33.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 95.0 ] ,
+	[ lv2:symbol "carrier_drive" ; pset:value 80.0 ] ,
+	[ lv2:symbol "shift" ; pset:value 10.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 0.0 ] ,
+	[ lv2:symbol "drone" ; pset:value 0.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/pichenettes/eurorack#wave-weaver-preset3>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/pichenettes/eurorack#wave-weaver> ;
+	rdfs:label "Talking Saw" ;
+	lv2:port [ lv2:symbol "mode" ; pset:value 0.0 ] ,
+	[ lv2:symbol "algorithm" ; pset:value 6.5 ] ,
+	[ lv2:symbol "timbre" ; pset:value 50.0 ] ,
+	[ lv2:symbol "carrier" ; pset:value 1.0 ] ,
+	[ lv2:symbol "note" ; pset:value 45.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 80.0 ] ,
+	[ lv2:symbol "carrier_drive" ; pset:value 80.0 ] ,
+	[ lv2:symbol "shift" ; pset:value 10.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 0.0 ] ,
+	[ lv2:symbol "drone" ; pset:value 0.0 ] ,
+	[ lv2:symbol "level" ; pset:value 6.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/pichenettes/eurorack#wave-weaver-preset4>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/pichenettes/eurorack#wave-weaver> ;
+	rdfs:label "Barber Pole" ;
+	lv2:port [ lv2:symbol "mode" ; pset:value 1.0 ] ,
+	[ lv2:symbol "algorithm" ; pset:value 2.0 ] ,
+	[ lv2:symbol "timbre" ; pset:value 50.0 ] ,
+	[ lv2:symbol "carrier" ; pset:value 1.0 ] ,
+	[ lv2:symbol "note" ; pset:value 57.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 80.0 ] ,
+	[ lv2:symbol "carrier_drive" ; pset:value 80.0 ] ,
+	[ lv2:symbol "shift" ; pset:value 6.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 60.0 ] ,
+	[ lv2:symbol "drone" ; pset:value 0.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 50.0 ] .
+

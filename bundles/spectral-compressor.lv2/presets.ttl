@@ -1,0 +1,138 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+@prefix time: <http://lv2plug.in/ns/ext/time#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+
+<https://github.com/robbert-vdh/nih-plug#spectral-compressor-preset1>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/robbert-vdh/nih-plug#spectral-compressor> ;
+	rdfs:label "Even Out" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 5.0 ] ,
+	[ lv2:symbol "overlap" ; pset:value 3.0 ] ,
+	[ lv2:symbol "mode" ; pset:value 0.0 ] ,
+	[ lv2:symbol "threshold" ; pset:value -36.0 ] ,
+	[ lv2:symbol "center" ; pset:value 420.0 ] ,
+	[ lv2:symbol "slope" ; pset:value 0.0 ] ,
+	[ lv2:symbol "curve" ; pset:value 0.0 ] ,
+	[ lv2:symbol "attack" ; pset:value 150.0 ] ,
+	[ lv2:symbol "release" ; pset:value 300.0 ] ,
+	[ lv2:symbol "down_offset" ; pset:value 0.0 ] ,
+	[ lv2:symbol "down_ratio" ; pset:value 3.0 ] ,
+	[ lv2:symbol "down_rolloff" ; pset:value 0.0 ] ,
+	[ lv2:symbol "down_knee" ; pset:value 6.0 ] ,
+	[ lv2:symbol "up_offset" ; pset:value 0.0 ] ,
+	[ lv2:symbol "up_ratio" ; pset:value 1.0 ] ,
+	[ lv2:symbol "up_rolloff" ; pset:value 75.0 ] ,
+	[ lv2:symbol "up_knee" ; pset:value 6.0 ] ,
+	[ lv2:symbol "link" ; pset:value 80.0 ] ,
+	[ lv2:symbol "output" ; pset:value 3.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/robbert-vdh/nih-plug#spectral-compressor-preset2>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/robbert-vdh/nih-plug#spectral-compressor> ;
+	rdfs:label "Singing Sustain" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 5.0 ] ,
+	[ lv2:symbol "overlap" ; pset:value 3.0 ] ,
+	[ lv2:symbol "mode" ; pset:value 0.0 ] ,
+	[ lv2:symbol "threshold" ; pset:value -30.0 ] ,
+	[ lv2:symbol "center" ; pset:value 420.0 ] ,
+	[ lv2:symbol "slope" ; pset:value 0.0 ] ,
+	[ lv2:symbol "curve" ; pset:value 0.0 ] ,
+	[ lv2:symbol "attack" ; pset:value 50.0 ] ,
+	[ lv2:symbol "release" ; pset:value 600.0 ] ,
+	[ lv2:symbol "down_offset" ; pset:value 0.0 ] ,
+	[ lv2:symbol "down_ratio" ; pset:value 20.0 ] ,
+	[ lv2:symbol "down_rolloff" ; pset:value 0.0 ] ,
+	[ lv2:symbol "down_knee" ; pset:value 6.0 ] ,
+	[ lv2:symbol "up_offset" ; pset:value 0.0 ] ,
+	[ lv2:symbol "up_ratio" ; pset:value 4.0 ] ,
+	[ lv2:symbol "up_rolloff" ; pset:value 75.0 ] ,
+	[ lv2:symbol "up_knee" ; pset:value 6.0 ] ,
+	[ lv2:symbol "link" ; pset:value 80.0 ] ,
+	[ lv2:symbol "output" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/robbert-vdh/nih-plug#spectral-compressor-preset3>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/robbert-vdh/nih-plug#spectral-compressor> ;
+	rdfs:label "Pink Noise Machine" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 7.0 ] ,
+	[ lv2:symbol "overlap" ; pset:value 3.0 ] ,
+	[ lv2:symbol "mode" ; pset:value 0.0 ] ,
+	[ lv2:symbol "threshold" ; pset:value -30.0 ] ,
+	[ lv2:symbol "center" ; pset:value 420.0 ] ,
+	[ lv2:symbol "slope" ; pset:value 0.0 ] ,
+	[ lv2:symbol "curve" ; pset:value 0.0 ] ,
+	[ lv2:symbol "attack" ; pset:value 10.0 ] ,
+	[ lv2:symbol "release" ; pset:value 100.0 ] ,
+	[ lv2:symbol "down_offset" ; pset:value 0.0 ] ,
+	[ lv2:symbol "down_ratio" ; pset:value 500.0 ] ,
+	[ lv2:symbol "down_rolloff" ; pset:value 0.0 ] ,
+	[ lv2:symbol "down_knee" ; pset:value 6.0 ] ,
+	[ lv2:symbol "up_offset" ; pset:value 0.0 ] ,
+	[ lv2:symbol "up_ratio" ; pset:value 100.0 ] ,
+	[ lv2:symbol "up_rolloff" ; pset:value 0.0 ] ,
+	[ lv2:symbol "up_knee" ; pset:value 6.0 ] ,
+	[ lv2:symbol "link" ; pset:value 80.0 ] ,
+	[ lv2:symbol "output" ; pset:value -6.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/robbert-vdh/nih-plug#spectral-compressor-preset4>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/robbert-vdh/nih-plug#spectral-compressor> ;
+	rdfs:label "Shape of the Sidechain" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 5.0 ] ,
+	[ lv2:symbol "overlap" ; pset:value 3.0 ] ,
+	[ lv2:symbol "mode" ; pset:value 1.0 ] ,
+	[ lv2:symbol "threshold" ; pset:value 0.0 ] ,
+	[ lv2:symbol "center" ; pset:value 420.0 ] ,
+	[ lv2:symbol "slope" ; pset:value 0.0 ] ,
+	[ lv2:symbol "curve" ; pset:value 0.0 ] ,
+	[ lv2:symbol "attack" ; pset:value 20.0 ] ,
+	[ lv2:symbol "release" ; pset:value 80.0 ] ,
+	[ lv2:symbol "down_offset" ; pset:value 0.0 ] ,
+	[ lv2:symbol "down_ratio" ; pset:value 100.0 ] ,
+	[ lv2:symbol "down_rolloff" ; pset:value 0.0 ] ,
+	[ lv2:symbol "down_knee" ; pset:value 6.0 ] ,
+	[ lv2:symbol "up_offset" ; pset:value 0.0 ] ,
+	[ lv2:symbol "up_ratio" ; pset:value 20.0 ] ,
+	[ lv2:symbol "up_rolloff" ; pset:value 0.0 ] ,
+	[ lv2:symbol "up_knee" ; pset:value 6.0 ] ,
+	[ lv2:symbol "link" ; pset:value 80.0 ] ,
+	[ lv2:symbol "output" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/robbert-vdh/nih-plug#spectral-compressor-preset5>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/robbert-vdh/nih-plug#spectral-compressor> ;
+	rdfs:label "Make Room" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 5.0 ] ,
+	[ lv2:symbol "overlap" ; pset:value 3.0 ] ,
+	[ lv2:symbol "mode" ; pset:value 2.0 ] ,
+	[ lv2:symbol "threshold" ; pset:value -40.0 ] ,
+	[ lv2:symbol "center" ; pset:value 420.0 ] ,
+	[ lv2:symbol "slope" ; pset:value 0.0 ] ,
+	[ lv2:symbol "curve" ; pset:value 0.0 ] ,
+	[ lv2:symbol "attack" ; pset:value 10.0 ] ,
+	[ lv2:symbol "release" ; pset:value 150.0 ] ,
+	[ lv2:symbol "down_offset" ; pset:value 0.0 ] ,
+	[ lv2:symbol "down_ratio" ; pset:value 6.0 ] ,
+	[ lv2:symbol "down_rolloff" ; pset:value 0.0 ] ,
+	[ lv2:symbol "down_knee" ; pset:value 6.0 ] ,
+	[ lv2:symbol "up_offset" ; pset:value 0.0 ] ,
+	[ lv2:symbol "up_ratio" ; pset:value 1.0 ] ,
+	[ lv2:symbol "up_rolloff" ; pset:value 75.0 ] ,
+	[ lv2:symbol "up_knee" ; pset:value 6.0 ] ,
+	[ lv2:symbol "link" ; pset:value 80.0 ] ,
+	[ lv2:symbol "output" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+

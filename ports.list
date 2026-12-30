@@ -101,3 +101,10 @@ ykchorus-labs https://github.com/SpotlightKid/ykchorus.git ad792b60b3aa710836cab
 zam-plugins https://github.com/zamaudio/zam-plugins.git 3501810d403fdf5c35031dc3ac65ad56c13a8d2a zamaudio/zam-plugins
 zam-plugins-labs https://github.com/zamaudio/zam-plugins.git 3501810d403fdf5c35031dc3ac65ad56c13a8d2a zamaudio/zam-plugins
 srmourasilva-plugins https://github.com/SrMouraSilva/plugins-lv2 212147eb5c07697f13d91c9f075f9e0867add08f SrMouraSilva/plugins-lv2
+transformant https://github.com/igorski/transformant.git 2c233c5f6841046438e38b434258973ae9e939a7 igorski/transformant
+darvaza https://github.com/igorski/darvaza.git b935871960040bd50b962864442af6daf6331aca igorski/darvaza
+eurorack https://github.com/pichenettes/eurorack.git f4cfa7697095a28d292bff758beb51deb49b5a86 pichenettes/eurorack
+destroyfx https://github.com/sophiapoirier/destroyfx.git 8adac4e35a808a6f51f34c50ca4b9faa31769ace sophiapoirier/destroyfx
+melmatcheq https://github.com/brummer10/MelMatchEQ.lv2.git bee24593209d5c53fdafa62cb43aeeab6c5e880f brummer10/MelMatchEQ.lv2
+nih-plug https://github.com/robbert-vdh/nih-plug.git de421011f41a6d10fc8c7a6084e4f4dee0143683 robbert-vdh/nih-plug
+maim https://github.com/ArdenButterfield/Maim.git 985ed209436d02fb9f805ec983f4ab2c1c37d40a ArdenButterfield/Maim

@@ -1,0 +1,203 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+@prefix time: <http://lv2plug.in/ns/ext/time#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+
+<http://destroyfx.org/#geometer-preset1>
+	a pset:Preset ;
+	lv2:appliesTo <http://destroyfx.org/#geometer> ;
+	rdfs:label "Atonal Singing" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 9.0 ] ,
+	[ lv2:symbol "shape" ; pset:value 0.0 ] ,
+	[ lv2:symbol "points" ; pset:value 1.0 ] ,
+	[ lv2:symbol "points_amount" ; pset:value 10.112 ] ,
+	[ lv2:symbol "draw" ; pset:value 3.0 ] ,
+	[ lv2:symbol "draw_amount" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op1" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op1_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op2" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op2_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op3" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op3_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] .
+
+<http://destroyfx.org/#geometer-preset2>
+	a pset:Preset ;
+	lv2:appliesTo <http://destroyfx.org/#geometer> ;
+	rdfs:label "Robo Sing A" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 9.0 ] ,
+	[ lv2:symbol "shape" ; pset:value 3.0 ] ,
+	[ lv2:symbol "points" ; pset:value 4.0 ] ,
+	[ lv2:symbol "points_amount" ; pset:value 12.504 ] ,
+	[ lv2:symbol "draw" ; pset:value 6.0 ] ,
+	[ lv2:symbol "draw_amount" ; pset:value 100.0 ] ,
+	[ lv2:symbol "op1" ; pset:value 7.0 ] ,
+	[ lv2:symbol "op1_amount" ; pset:value 91.573 ] ,
+	[ lv2:symbol "op2" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op2_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op3" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op3_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] .
+
+<http://destroyfx.org/#geometer-preset3>
+	a pset:Preset ;
+	lv2:appliesTo <http://destroyfx.org/#geometer> ;
+	rdfs:label "Sploop Drums" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 9.0 ] ,
+	[ lv2:symbol "shape" ; pset:value 0.0 ] ,
+	[ lv2:symbol "points" ; pset:value 4.0 ] ,
+	[ lv2:symbol "points_amount" ; pset:value 57.075 ] ,
+	[ lv2:symbol "draw" ; pset:value 6.0 ] ,
+	[ lv2:symbol "draw_amount" ; pset:value 29.213 ] ,
+	[ lv2:symbol "op1" ; pset:value 3.0 ] ,
+	[ lv2:symbol "op1_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op2" ; pset:value 1.0 ] ,
+	[ lv2:symbol "op2_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op3" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op3_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] .
+
+<http://destroyfx.org/#geometer-preset4>
+	a pset:Preset ;
+	lv2:appliesTo <http://destroyfx.org/#geometer> ;
+	rdfs:label "Loudest Sing" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 9.0 ] ,
+	[ lv2:symbol "shape" ; pset:value 0.0 ] ,
+	[ lv2:symbol "points" ; pset:value 5.0 ] ,
+	[ lv2:symbol "points_amount" ; pset:value 28.09 ] ,
+	[ lv2:symbol "draw" ; pset:value 6.0 ] ,
+	[ lv2:symbol "draw_amount" ; pset:value 82.584 ] ,
+	[ lv2:symbol "op1" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op1_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op2" ; pset:value 4.0 ] ,
+	[ lv2:symbol "op2_amount" ; pset:value 14.045 ] ,
+	[ lv2:symbol "op3" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op3_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] .
+
+<http://destroyfx.org/#geometer-preset5>
+	a pset:Preset ;
+	lv2:appliesTo <http://destroyfx.org/#geometer> ;
+	rdfs:label "Slower" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 13.0 ] ,
+	[ lv2:symbol "shape" ; pset:value 3.0 ] ,
+	[ lv2:symbol "points" ; pset:value 1.0 ] ,
+	[ lv2:symbol "points_amount" ; pset:value 30.899 ] ,
+	[ lv2:symbol "draw" ; pset:value 5.0 ] ,
+	[ lv2:symbol "draw_amount" ; pset:value 100.0 ] ,
+	[ lv2:symbol "op1" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op1_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op2" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op2_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op3" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op3_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] .
+
+<http://destroyfx.org/#geometer-preset6>
+	a pset:Preset ;
+	lv2:appliesTo <http://destroyfx.org/#geometer> ;
+	rdfs:label "Space Chamber" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 13.0 ] ,
+	[ lv2:symbol "shape" ; pset:value 3.0 ] ,
+	[ lv2:symbol "points" ; pset:value 1.0 ] ,
+	[ lv2:symbol "points_amount" ; pset:value 2.247 ] ,
+	[ lv2:symbol "draw" ; pset:value 2.0 ] ,
+	[ lv2:symbol "draw_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op1" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op1_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op2" ; pset:value 7.0 ] ,
+	[ lv2:symbol "op2_amount" ; pset:value 72.472 ] ,
+	[ lv2:symbol "op3" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op3_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] .
+
+<http://destroyfx.org/#geometer-preset7>
+	a pset:Preset ;
+	lv2:appliesTo <http://destroyfx.org/#geometer> ;
+	rdfs:label "Robo Sing B" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 10.0 ] ,
+	[ lv2:symbol "shape" ; pset:value 0.0 ] ,
+	[ lv2:symbol "points" ; pset:value 2.0 ] ,
+	[ lv2:symbol "points_amount" ; pset:value 2.247 ] ,
+	[ lv2:symbol "draw" ; pset:value 0.0 ] ,
+	[ lv2:symbol "draw_amount" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op1" ; pset:value 4.0 ] ,
+	[ lv2:symbol "op1_amount" ; pset:value 19.663 ] ,
+	[ lv2:symbol "op2" ; pset:value 7.0 ] ,
+	[ lv2:symbol "op2_amount" ; pset:value 100.0 ] ,
+	[ lv2:symbol "op3" ; pset:value 7.0 ] ,
+	[ lv2:symbol "op3_amount" ; pset:value 100.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] .
+
+<http://destroyfx.org/#geometer-preset8>
+	a pset:Preset ;
+	lv2:appliesTo <http://destroyfx.org/#geometer> ;
+	rdfs:label "Scrubby Chorus" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 13.0 ] ,
+	[ lv2:symbol "shape" ; pset:value 1.0 ] ,
+	[ lv2:symbol "points" ; pset:value 2.0 ] ,
+	[ lv2:symbol "points_amount" ; pset:value 97.753 ] ,
+	[ lv2:symbol "draw" ; pset:value 5.0 ] ,
+	[ lv2:symbol "draw_amount" ; pset:value 73.034 ] ,
+	[ lv2:symbol "op1" ; pset:value 4.0 ] ,
+	[ lv2:symbol "op1_amount" ; pset:value 51.685 ] ,
+	[ lv2:symbol "op2" ; pset:value 7.0 ] ,
+	[ lv2:symbol "op2_amount" ; pset:value 6.18 ] ,
+	[ lv2:symbol "op3" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op3_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] .
+
+<http://destroyfx.org/#geometer-preset9>
+	a pset:Preset ;
+	lv2:appliesTo <http://destroyfx.org/#geometer> ;
+	rdfs:label "Time Shuffle Echo" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 13.0 ] ,
+	[ lv2:symbol "shape" ; pset:value 3.0 ] ,
+	[ lv2:symbol "points" ; pset:value 4.0 ] ,
+	[ lv2:symbol "points_amount" ; pset:value 81.0 ] ,
+	[ lv2:symbol "draw" ; pset:value 7.0 ] ,
+	[ lv2:symbol "draw_amount" ; pset:value 84.0 ] ,
+	[ lv2:symbol "op1" ; pset:value 4.0 ] ,
+	[ lv2:symbol "op1_amount" ; pset:value 18.3 ] ,
+	[ lv2:symbol "op2" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op2_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op3" ; pset:value 0.0 ] ,
+	[ lv2:symbol "op3_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] .
+
+<http://destroyfx.org/#geometer-preset10>
+	a pset:Preset ;
+	lv2:appliesTo <http://destroyfx.org/#geometer> ;
+	rdfs:label "Stranger" ;
+	lv2:port [ lv2:symbol "window" ; pset:value 13.0 ] ,
+	[ lv2:symbol "shape" ; pset:value 0.0 ] ,
+	[ lv2:symbol "points" ; pset:value 0.0 ] ,
+	[ lv2:symbol "points_amount" ; pset:value 0.0 ] ,
+	[ lv2:symbol "draw" ; pset:value 5.0 ] ,
+	[ lv2:symbol "draw_amount" ; pset:value 38.764 ] ,
+	[ lv2:symbol "op1" ; pset:value 3.0 ] ,
+	[ lv2:symbol "op1_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op2" ; pset:value 3.0 ] ,
+	[ lv2:symbol "op2_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "op3" ; pset:value 3.0 ] ,
+	[ lv2:symbol "op3_amount" ; pset:value 50.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] .
+

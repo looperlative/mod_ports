@@ -43,11 +43,20 @@ JUCE_6_1_TOOLCHAIN_FILE = $(STAGING_DIR)/usr/lib/cmake/JUCE-6.1.6/toolchainfile.
 
 github = https://github.com/$(1)/$(2)
 PKG := $(shell echo '$(P)' | tr 'a-z.-' 'A-Z__')
-$(PKG)_PKGDIR := $(RECIPES)/$(P)
+# recipes for effects that had no LV2 version live here, in new/<recipe>/ with a build.sh
+NEW := $(wildcard $(TOP)/new/$(P))
+RDIR := $(or $(NEW),$(RECIPES)/$(P))
+$(PKG)_PKGDIR := $(RDIR)
 KIND := generic
 generic-package = $(eval KIND := generic)
 cmake-package = $(eval KIND := cmake)
+ifeq ($(NEW),)
 include $(RECIPES)/$(P)/$(P).mk
+else
+define $(PKG)_BUILD_CMDS
+	$(TARGET_CONFIGURE_OPTS) TOP=$(TOP) PARALLEL_JOBS=$(PARALLEL_JOBS) bash $(RDIR)/build.sh $(@D) $(TARGET_DIR)/usr/lib/lv2
+endef
+endif
 -include $(TOP)/overrides/$(P).mk
 
 S := $(BLD)/work/$(TRY)/$(P)
@@ -102,6 +111,6 @@ $(S)/.prepared:
 	test ! -e $(S)
 	mkdir -p $(BLD)/work/$(TRY) $(TARGET_DIR)
 	cp -a $(BLD)/src/$(P) $(S)
-	for f in $$(ls $(if $($(PKG)_SKIP_RECIPE_PATCHES),,$(RECIPES)/$(P)/*.patch) $(TOP)/overrides/$(P)-[0-9]*.patch 2>/dev/null)
+	for f in $$(ls $(if $($(PKG)_SKIP_RECIPE_PATCHES),,$(RDIR)/*.patch) $(TOP)/overrides/$(P)-[0-9]*.patch 2>/dev/null)
 	do echo "patch $$f"; patch -d $(S) -g0 -p1 -E -t -N < "$$f"; done
 	touch $@

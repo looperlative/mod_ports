@@ -1,0 +1,346 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time1: <http://lv2plug.in/ns/ext/time#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://destroyfx.org/#scrubby> a lv2:DelayPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 1 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 8 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Tempo Sync" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "sync" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 7.0 ;
+            lv2:index 9 ;
+            lv2:maximum 23.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Beat Rate" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "1/6" ;
+                    rdf:value 0 ],
+                [ rdfs:label "1/5" ;
+                    rdf:value 1 ],
+                [ rdfs:label "1/4" ;
+                    rdf:value 2 ],
+                [ rdfs:label "1/3" ;
+                    rdf:value 3 ],
+                [ rdfs:label "1/2" ;
+                    rdf:value 4 ],
+                [ rdfs:label "2/3" ;
+                    rdf:value 5 ],
+                [ rdfs:label "3/4" ;
+                    rdf:value 6 ],
+                [ rdfs:label "1" ;
+                    rdf:value 7 ],
+                [ rdfs:label "2" ;
+                    rdf:value 8 ],
+                [ rdfs:label "3" ;
+                    rdf:value 9 ],
+                [ rdfs:label "4" ;
+                    rdf:value 10 ],
+                [ rdfs:label "5" ;
+                    rdf:value 11 ],
+                [ rdfs:label "6" ;
+                    rdf:value 12 ],
+                [ rdfs:label "7" ;
+                    rdf:value 13 ],
+                [ rdfs:label "8" ;
+                    rdf:value 14 ],
+                [ rdfs:label "12" ;
+                    rdf:value 15 ],
+                [ rdfs:label "16" ;
+                    rdf:value 16 ],
+                [ rdfs:label "24" ;
+                    rdf:value 17 ],
+                [ rdfs:label "32" ;
+                    rdf:value 18 ],
+                [ rdfs:label "48" ;
+                    rdf:value 19 ],
+                [ rdfs:label "64" ;
+                    rdf:value 20 ],
+                [ rdfs:label "96" ;
+                    rdf:value 21 ],
+                [ rdfs:label "333" ;
+                    rdf:value 22 ],
+                [ rdfs:label "Fastest" ;
+                    rdf:value 23 ] ;
+            lv2:symbol "beat_rate" ;
+            rdfs:comment "New targets per beat with Tempo Sync" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In 1" ;
+            lv2:symbol "in1" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In 2" ;
+            lv2:symbol "in2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 7.0 ;
+            lv2:index 10 ;
+            lv2:maximum 23.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Slowest Beat Rate" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "1/6" ;
+                    rdf:value 0 ],
+                [ rdfs:label "1/5" ;
+                    rdf:value 1 ],
+                [ rdfs:label "1/4" ;
+                    rdf:value 2 ],
+                [ rdfs:label "1/3" ;
+                    rdf:value 3 ],
+                [ rdfs:label "1/2" ;
+                    rdf:value 4 ],
+                [ rdfs:label "2/3" ;
+                    rdf:value 5 ],
+                [ rdfs:label "3/4" ;
+                    rdf:value 6 ],
+                [ rdfs:label "1" ;
+                    rdf:value 7 ],
+                [ rdfs:label "2" ;
+                    rdf:value 8 ],
+                [ rdfs:label "3" ;
+                    rdf:value 9 ],
+                [ rdfs:label "4" ;
+                    rdf:value 10 ],
+                [ rdfs:label "5" ;
+                    rdf:value 11 ],
+                [ rdfs:label "6" ;
+                    rdf:value 12 ],
+                [ rdfs:label "7" ;
+                    rdf:value 13 ],
+                [ rdfs:label "8" ;
+                    rdf:value 14 ],
+                [ rdfs:label "12" ;
+                    rdf:value 15 ],
+                [ rdfs:label "16" ;
+                    rdf:value 16 ],
+                [ rdfs:label "24" ;
+                    rdf:value 17 ],
+                [ rdfs:label "32" ;
+                    rdf:value 18 ],
+                [ rdfs:label "48" ;
+                    rdf:value 19 ],
+                [ rdfs:label "64" ;
+                    rdf:value 20 ],
+                [ rdfs:label "96" ;
+                    rdf:value 21 ],
+                [ rdfs:label "333" ;
+                    rdf:value 22 ],
+                [ rdfs:label "Fastest" ;
+                    rdf:value 23 ] ;
+            lv2:symbol "beat_rate_min" ;
+            rdfs:comment "Below Beat Rate, each target gets a random rate between the two" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Out 1" ;
+            lv2:symbol "out1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Out 2" ;
+            lv2:symbol "out2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:ms ;
+            lv2:default 333.0 ;
+            lv2:index 4 ;
+            lv2:maximum 6000.0 ;
+            lv2:minimum 0.3 ;
+            lv2:name "Range" ;
+            lv2:portProperty pprops:logarithmic ;
+            lv2:symbol "range" ;
+            rdfs:comment "How far back it may go" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 100.0 ;
+            lv2:index 11 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 3.0 ;
+            lv2:name "Move" ;
+            lv2:symbol "move" ;
+            rdfs:comment "Part of the time spent moving; silent for the rest" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 100.0 ;
+            lv2:index 12 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 3.0 ;
+            lv2:name "Shortest Move" ;
+            lv2:symbol "move_min" ;
+            rdfs:comment "Below Move, each target gets a random part between the two" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 13 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Style" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Robot" ;
+                    rdf:value 0 ],
+                [ rdfs:label "DJ" ;
+                    rdf:value 1 ] ;
+            lv2:symbol "style" ;
+            rdfs:comment "Robot jumps from speed to speed, DJ speeds up and slows down" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 14 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Split Channels" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "split" ;
+            rdfs:comment "Left and right go their own ways" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 15 ;
+            lv2:maximum 9.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Pitches" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Free" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Octaves" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Fifths" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Major chord" ;
+                    rdf:value 3 ],
+                [ rdfs:label "Minor chord" ;
+                    rdf:value 4 ],
+                [ rdfs:label "Major pentatonic" ;
+                    rdf:value 5 ],
+                [ rdfs:label "Minor pentatonic" ;
+                    rdf:value 6 ],
+                [ rdfs:label "Major scale" ;
+                    rdf:value 7 ],
+                [ rdfs:label "Minor scale" ;
+                    rdf:value 8 ],
+                [ rdfs:label "All semitones" ;
+                    rdf:value 9 ] ;
+            lv2:symbol "pitches" ;
+            rdfs:comment "Robot only: speeds that transpose to these intervals" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 5 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Freeze" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "freeze" ;
+            rdfs:comment "Stop recording and scrub what is there" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:oct ;
+            lv2:default -5.0 ;
+            lv2:index 16 ;
+            lv2:maximum 0.0 ;
+            lv2:minimum -5.0 ;
+            lv2:name "Lowest Octave" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "oct_min" ;
+            rdfs:comment "-5 is no limit" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:oct ;
+            lv2:default 7.0 ;
+            lv2:index 17 ;
+            lv2:maximum 7.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Highest Octave" ;
+            lv2:portProperty lv2:integer ;
+            lv2:symbol "oct_max" ;
+            rdfs:comment "7 is no limit" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 9.0 ;
+            lv2:index 6 ;
+            lv2:maximum 810.0 ;
+            lv2:minimum 0.3 ;
+            lv2:name "Rate" ;
+            lv2:portProperty pprops:logarithmic ;
+            lv2:symbol "rate" ;
+            rdfs:comment "New targets per second" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 0.0 ;
+            lv2:index 18 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Dry" ;
+            lv2:symbol "dry" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 100.0 ;
+            lv2:index 19 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Wet" ;
+            lv2:symbol "wet" ],
+        [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports time1:Position ;
+            lv2:designation lv2:control ;
+            lv2:index 20 ;
+            lv2:name "Host tempo" ;
+            lv2:portProperty lv2:connectionOptional ;
+            lv2:symbol "events" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:hz ;
+            lv2:default 9.0 ;
+            lv2:index 7 ;
+            lv2:maximum 810.0 ;
+            lv2:minimum 0.3 ;
+            lv2:name "Slowest Rate" ;
+            lv2:portProperty pprops:logarithmic ;
+            lv2:symbol "rate_min" ;
+            rdfs:comment "Below Rate, each target gets a random rate between the two" ] ;
+    lv2:requiredFeature urid:map ;
+    mod:brand "Destroy FX" ;
+    mod:label "Scrubby" ;
+    doap:homepage <http://destroyfx.org> ;
+    doap:license <http://spdx.org/licenses/GPL-2.0-or-later> ;
+    doap:maintainer [ foaf:homepage <http://destroyfx.org> ;
+            foaf:name "Destroy FX" ] ;
+    doap:name "Scrubby" ;
+    rdfs:comment "Zips around in the last moments of your playing, like fingers scrubbing a tape or a record: again and again it picks a random spot in the recent past and hurries there, in time with the beat or freely, sliding or in steps of a scale." .
+

@@ -7,6 +7,7 @@ This repository holds our changes to them, the build scripts and the metadata of
 The plugins themselves are by their own authors: `ports.list` names each upstream and the exact commit used.
 
 - `PORTS.md`: every port with its upstream, pinned commit, licence, CPU load and test results.
+- `new/`: pedals that had no recipe, or were not LV2 plugins at all, with our adapters for them (see below).
 - `overrides/`: our patches to the upstream sources and our build changes.
 - `bundles/`: the metadata and licence text of every published package.
 - `lv2/`: the finished bundles after a build (a link to the newest `build/stage/`).
@@ -23,6 +24,26 @@ The plugins themselves are by their own authors: `ports.list` names each upstrea
 The toolchain comes from a built LoopPad_Unified tree in `../../LoopPad_Unified`, which is only read.
 
 `ports.list` pins each upstream. `overrides/<recipe>.mk` and `overrides/<recipe>-*.patch` hold our changes.
+
+## Pedals made from other kinds of plugins
+
+`new/<recipe>/build.sh` builds these, after `new/<recipe>/*.patch` is applied. They have no window: everything
+is a knob, a switch or a menu.
+
+| Recipe | Pedals | Made from |
+|---|---|---|
+| maim | Maim | JUCE plugin; its codecs with a new adapter |
+| eurorack | Granular Mist, Resonant Bodies, Wave Weaver | firmware of the Clouds, Rings and Warps modules, by Emilie Gillet |
+| nih-plug | Diopser, Spectral Compressor | Rust plugins, carried over to C++ |
+| destroyfx | Geometer, Scrubby | VST/AU plugins |
+| transformant, darvaza | Transformant, Darvaza | VST3 plugins |
+| melmatcheq | MelMatchEQ | LV2 plugin whose matching happened in its window; now in the plugin |
+
+- `new/lv2wrap.hpp` turns one C++ class into an LV2 plugin and writes its metadata.
+- `new/background.hpp` gives work that is too long for one audio block to a thread of its own, always with the
+  same delay. A chunk that is not ready in time is silent.
+- `tools/render.c` runs a plugin with chosen settings and saves the sound. With `LIVE=1` it runs at the pace of
+  a sound card; the result only stays the same if the background thread keeps up.
 
 ## Device
 
@@ -61,6 +82,9 @@ that emulation hides. Run both after changing a port: ordinary runs did not show
 | mod-cabsim-IR-loader | read past the end of the file name when saving; did not expand a shortened path when restoring (LoopPad's own saves do not need that) |
 | ams, beatslash, envfollower | CV jacks were invisible in mod-ui |
 | gxechocat, gxtubetremelo | their switches were lists without choices, which do not work in mod-ui |
+| Maim | upside-down bands wrote past the end of LAME's spectrum; Opus mixed up left and right when it split packets, and Stick lost packets instead of repeating them |
+| Clouds | time stretching was silent; a shift by 32 bits |
+| Geometer | leftover sound at the end of some frames; random point counts were wrong |
 | airwindows Console7Channel | NaN with the fader at zero |
 
 ## Pedal graphics

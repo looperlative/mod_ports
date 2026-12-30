@@ -30,17 +30,17 @@ PLAIN = BROKEN | {'cabsim-IR-loader.lv2'}      # made of MOD's shared artwork
 GPL3 = 'GPL-3.0-only'
 LICENCE = {r: l for l, rs in {
     'LGPL-3.0-or-later': 'abgate', 'LGPL-3.0-only': 'remaincalm-plugins',
-    'MIT': 'aether airwindows alo-labs loopor-labs nhe-taj-mahal nhe-taj-mahal-stereo regrader',
+    'MIT': 'transformant darvaza eurorack aether airwindows alo-labs loopor-labs nhe-taj-mahal nhe-taj-mahal-stereo regrader',
     'BSL-1.0': 'rezonateur stone-phaser-labs', 'BSD-3-Clause': 'chow-centaur ratatouille',
     '0BSD': 'bluesbreaker fatfrog harmonicexciter rumor', 'ISC': 'hvcc-arcade hvcc-freezer hvcc-wow mod-convolution-loader mod-cabsim-ir-loader',
     'WTFPL': 'shiru-plugins-labs', 'Apache-2.0': 'srmourasilva-plugins',
     'GPL-2.0-only': 'ams-lv2-labs artyfx artyfx-labs freaked rkrlv2 ykchorus-labs',
-    'GPL-2.0-or-later': 'die-plugins die-plugins-labs infamous-plugins infamous-plugins-labs oneknob-series oneknob-series-labs '
+    'GPL-2.0-or-later': 'destroyfx melmatcheq die-plugins die-plugins-labs infamous-plugins infamous-plugins-labs oneknob-series oneknob-series-labs '
         'sooperlooper-lv2 string-machine-labs tap-lv2 tap-lv2-labs x42-fat1 x42-fil4 x42-tuna-lv2-labs x42-zconvo zam-plugins zam-plugins-labs',
-    'GPL-3.0-or-later': 'aidadsp-lv2 bolliedelay bolliedelayxt caps-lv2 caps-lv2-labs collisiondrive dragonfly-reverb guitarix master_me '
+    'GPL-3.0-or-later': 'nih-plug aidadsp-lv2 bolliedelay bolliedelayxt caps-lv2 caps-lv2-labs collisiondrive dragonfly-reverb guitarix master_me '
         'matk metaltone molot-lite-mono-lv2-labs quadrafuzz-labs schrammel-ojd tamgamp-labs wstd-dlay',
     # mod-pitchshifter and mrfreeze: upstream says "GPL" without a version
-    GPL3: 'beatslash-lv2-labs chow-analogtapemodel deteriorate-lv2-labs neural-amp-modeler-lv2 shiro-plugins shiro-plugins-labs '
+    GPL3: 'maim beatslash-lv2-labs chow-analogtapemodel deteriorate-lv2-labs neural-amp-modeler-lv2 shiro-plugins shiro-plugins-labs '
         'mod-pitchshifter mrfreeze-labs'}.items() for r in rs.split()}
 NONE = 'Not stated by the author'      # no licence in the author's files or in DISTRHO-Ports
 JUCE = {'TheFunction': NONE, 'ThePilgrim': NONE, 'Wolpertinger': NONE, 'Luftikus': 'MIT', 'Obxd': GPL3, 'SwankyAmp': GPL3, 'Temper': GPL3, 'vex': 'GPL-2.0-or-later', 'vitalium': 'GPL-3.0-or-later'}
@@ -162,7 +162,7 @@ def tail(u):
     return re.split(r'[/#:]', str(u).rstrip('/'))[-1]
 
 
-def licence_text(recipe, name, spdx, commit, url):
+def licence_text(recipe, bundle, name, spdx, commit, url):
     out = [f'{name}\nLicence: {spdx}\nSource:  {url}\n         commit {commit}\nBuild recipe and changes: {REPO}\n']
     if recipe in UNVERSIONED:
         out.append('Upstream states "GPL" without a version, which lets anyone choose a version (GPL version 3,\nsection 14). This package is distributed under version 3.\n')
@@ -173,6 +173,10 @@ def licence_text(recipe, name, spdx, commit, url):
                    "The licence texts below are for JUCE and the port; they are not a statement by the plugin's author.\n")
     src = B / 'src' / ('tal-reverb' if recipe == 'distrho-ports-v6' else recipe)
     texts = [] if recipe in UNVERSIONED | {'distrho-ports-v6'} else [p for pat in ('*', 'trunk/*') for p in sorted(src.glob(pat)) if p.is_file() and re.match(r'(licen[sc]e|copying|unlicense|artwork-licen|authors|credits)', p.name, re.I)]
+    if (T / 'new' / recipe).is_dir():      # a source tree of many plugins: the build picked the right one
+        texts = [T / 'lv2' / bundle / 'LICENSE']
+    if recipe == 'maim':
+        texts += [src / 'lib' / c / 'COPYING' for c in ('lame', 'blade', 'opus')]
     if recipe == 'distrho-ports-v6':
         texts = [src / 'doc/GPL.txt', B / 'src/guitarix/trunk/COPYING']
         if spdx == 'MIT':
@@ -188,7 +192,7 @@ def licence_text(recipe, name, spdx, commit, url):
     if not texts:
         raise SystemExit(f'{recipe}: no licence text')
     for p in texts:
-        out.append(f'\n{"=" * 78}\n{p.name}\n{"=" * 78}\n\n' + p.read_text(errors='replace'))
+        out.append(f'\n{"=" * 78}\n{p.name}{" of " + p.parent.name if "/lib/" in str(p) else ""}\n{"=" * 78}\n\n' + p.read_text(errors='replace'))
     return '\n'.join(out)
 
 
@@ -293,7 +297,7 @@ def prepare(job):
     t.save()
     if plain:
         basic_gui.bundle(d, str(t.value(uris[0], MOD.brand)))
-    (d / 'LICENSE').write_text(licence_text(recipe, title, spdx, commit[1], url))
+    (d / 'LICENSE').write_text(licence_text(recipe, name, title, spdx, commit[1], url))
     # --- pictures for the plugin browser: ours, taken from the real thing
     html = pictures.find_html([str(PC.parent / 'Rock5cUnified'), str(PC.parent / 'LoopPad_Unified')])
     try:

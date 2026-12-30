@@ -1,0 +1,81 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+@prefix time: <http://lv2plug.in/ns/ext/time#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+
+<https://github.com/pichenettes/eurorack#resonant-bodies-preset1>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/pichenettes/eurorack#resonant-bodies> ;
+	rdfs:label "Sitar Drone" ;
+	lv2:port [ lv2:symbol "model" ; pset:value 1.0 ] ,
+	[ lv2:symbol "note" ; pset:value 40.0 ] ,
+	[ lv2:symbol "structure" ; pset:value 30.0 ] ,
+	[ lv2:symbol "chord" ; pset:value 0.0 ] ,
+	[ lv2:symbol "brightness" ; pset:value 75.0 ] ,
+	[ lv2:symbol "damping" ; pset:value 80.0 ] ,
+	[ lv2:symbol "position" ; pset:value 30.0 ] ,
+	[ lv2:symbol "voices" ; pset:value 1.0 ] ,
+	[ lv2:symbol "exciter" ; pset:value 0.0 ] ,
+	[ lv2:symbol "gain" ; pset:value 0.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 50.0 ] .
+
+<https://github.com/pichenettes/eurorack#resonant-bodies-preset2>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/pichenettes/eurorack#resonant-bodies> ;
+	rdfs:label "Struck Bowl" ;
+	lv2:port [ lv2:symbol "model" ; pset:value 0.0 ] ,
+	[ lv2:symbol "note" ; pset:value 52.0 ] ,
+	[ lv2:symbol "structure" ; pset:value 62.0 ] ,
+	[ lv2:symbol "chord" ; pset:value 0.0 ] ,
+	[ lv2:symbol "brightness" ; pset:value 55.0 ] ,
+	[ lv2:symbol "damping" ; pset:value 85.0 ] ,
+	[ lv2:symbol "position" ; pset:value 50.0 ] ,
+	[ lv2:symbol "voices" ; pset:value 2.0 ] ,
+	[ lv2:symbol "exciter" ; pset:value 0.0 ] ,
+	[ lv2:symbol "gain" ; pset:value 0.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 70.0 ] .
+
+<https://github.com/pichenettes/eurorack#resonant-bodies-preset3>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/pichenettes/eurorack#resonant-bodies> ;
+	rdfs:label "Minor Harp" ;
+	lv2:port [ lv2:symbol "model" ; pset:value 4.0 ] ,
+	[ lv2:symbol "note" ; pset:value 45.0 ] ,
+	[ lv2:symbol "structure" ; pset:value 45.0 ] ,
+	[ lv2:symbol "chord" ; pset:value 5.0 ] ,
+	[ lv2:symbol "brightness" ; pset:value 60.0 ] ,
+	[ lv2:symbol "damping" ; pset:value 75.0 ] ,
+	[ lv2:symbol "position" ; pset:value 30.0 ] ,
+	[ lv2:symbol "voices" ; pset:value 1.0 ] ,
+	[ lv2:symbol "exciter" ; pset:value 1.0 ] ,
+	[ lv2:symbol "gain" ; pset:value 0.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 45.0 ] .
+
+<https://github.com/pichenettes/eurorack#resonant-bodies-preset4>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/pichenettes/eurorack#resonant-bodies> ;
+	rdfs:label "String in a Hall" ;
+	lv2:port [ lv2:symbol "model" ; pset:value 5.0 ] ,
+	[ lv2:symbol "note" ; pset:value 45.0 ] ,
+	[ lv2:symbol "structure" ; pset:value 25.0 ] ,
+	[ lv2:symbol "chord" ; pset:value 0.0 ] ,
+	[ lv2:symbol "brightness" ; pset:value 60.0 ] ,
+	[ lv2:symbol "damping" ; pset:value 80.0 ] ,
+	[ lv2:symbol "position" ; pset:value 40.0 ] ,
+	[ lv2:symbol "voices" ; pset:value 1.0 ] ,
+	[ lv2:symbol "exciter" ; pset:value 0.0 ] ,
+	[ lv2:symbol "gain" ; pset:value 0.0 ] ,
+	[ lv2:symbol "level" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 60.0 ] .
+

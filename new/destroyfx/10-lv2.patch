@@ -1,0 +1,290 @@
+diff --git a/dfx-library/dfxparameter.h b/dfx-library/dfxparameter.h
+index 072dcbd..9c179de 100644
+--- a/dfx-library/dfxparameter.h
++++ b/dfx-library/dfxparameter.h
+@@ -534,7 +534,7 @@ private:
+ 	bool mEnforceValueLimits = false;  // default to allowing values outside of the min/max range
+ 	std::string mName;
+ 	std::vector<std::string> mShortNames;
+-	dfx::LockFreeAtomic<Value> mValue {};
++	std::atomic<Value> mValue {};
+ 	Value mDefaultValue {}, mMinValue {}, mMaxValue {};
+ 	Unit mUnit = Unit::Generic;  // the unit type of the parameter
+ 	Curve mCurve = Curve::Linear;  // the shape of the distribution of parameter values
+diff --git a/dfx-library/iirfilter.cpp b/dfx-library/iirfilter.cpp
+index 5b3c69f..398b54d 100644
+--- a/dfx-library/iirfilter.cpp
++++ b/dfx-library/iirfilter.cpp
+@@ -255,6 +255,7 @@ static void ApplyGateFadeOut(dfx::IIRFilter::Coefficients& ioCoefficients, doubl
+ }
+ 
+ //------------------------------------------------------------------------
++#ifndef MOD_PORT
+ dfx::IIRFilter::Coefficients const& dfx::IIRFilter::setLowpassGateCoefficients(double inLevel) noexcept DFX_RT_ATTR
+ {
+ 	DFX_RT_ASSERT(inLevel >= 0.);
+@@ -272,6 +273,7 @@ dfx::IIRFilter::Coefficients const& dfx::IIRFilter::setLowpassGateCoefficients(d
+ 
+ 	return mCoeff;
+ }
++#endif
+ 
+ //------------------------------------------------------------------------
+ dfx::IIRFilter::Coefficients const& dfx::IIRFilter::setHighpassCoefficients(double inCutoffFrequency) noexcept DFX_RT_ATTR
+@@ -281,6 +283,7 @@ dfx::IIRFilter::Coefficients const& dfx::IIRFilter::setHighpassCoefficients(doub
+ }
+ 
+ //------------------------------------------------------------------------
++#ifndef MOD_PORT
+ dfx::IIRFilter::Coefficients const& dfx::IIRFilter::setHighpassGateCoefficients(double inLevel) noexcept DFX_RT_ATTR
+ {
+ 	DFX_RT_ASSERT(inLevel >= 0.);
+@@ -298,6 +301,7 @@ dfx::IIRFilter::Coefficients const& dfx::IIRFilter::setHighpassGateCoefficients(
+ 
+ 	return mCoeff;
+ }
++#endif
+ 
+ //------------------------------------------------------------------------
+ dfx::IIRFilter::Coefficients const& dfx::IIRFilter::setBandpassCoefficients(double inCenterFrequency, double inQ) noexcept DFX_RT_ATTR
+diff --git a/geometer/geometer.cpp b/geometer/geometer.cpp
+index 4216a7a..311e22f 100644
+--- a/geometer/geometer.cpp
++++ b/geometer/geometer.cpp
+@@ -47,6 +47,12 @@ using namespace std::string_literals;
+ DFX_EFFECT_ENTRY(Geometer)
+ DFX_CORE_ENTRY(PLUGINCORE)
+ 
++#ifdef MOD_PORT      /* the parameters and presets are in the adapter */
++PLUGIN::PLUGIN(int) : DfxPlugin(0, NUM_PARAMS, NUM_PRESETS) {
++  windowcache_reader = &windowcaches.front();
++  windowcache_writer = &windowcaches.back();
++}
++#else
+ PLUGIN::PLUGIN(TARGET_API_BASE_INSTANCE_TYPE inInstance)
+   : DfxPlugin(inInstance, NUM_PARAMS, NUM_PRESETS) {
+ 
+@@ -182,6 +188,9 @@ PLUGIN::PLUGIN(TARGET_API_BASE_INSTANCE_TYPE inInstance)
+   windowcache_writer = &windowcaches.back();
+   tmpx.fill(0);
+   tmpy.fill(0.0f);
++#endif
++
++#ifndef MOD_PORT
+ }
+ 
+ void PLUGIN::dfx_PostConstructor()
+@@ -260,6 +269,7 @@ void PLUGIN::randomizeparameter(dfx::ParameterID inParameterID) noexcept DFX_RT_
+   postupdate_parameter(inParameterID);	// inform any parameter listeners of the changes
+ }
+ 
++#endif
+ void PLUGIN::clearwindowcache() noexcept DFX_RT_ATTR
+ {
+   windowcache_writer->clear();
+@@ -316,6 +326,7 @@ void PLUGINCORE::updatewindowcache() noexcept DFX_RT_ATTR
+     geometer.updatewindowcache(this);
+   }
+ }
++#ifndef MOD_PORT
+ 
+ std::optional<dfx::ParameterAssignment> PLUGIN::settings_getLearningAssignData(dfx::ParameterID inParameterID) const
+ {
+@@ -347,6 +358,7 @@ std::optional<dfx::ParameterAssignment> PLUGIN::settings_getLearningAssignData(d
+       return {};
+   }
+ }
++#endif
+ 
+ PLUGINCORE::PLUGINCORE(DfxPlugin& inDfxPlugin)
+   : DfxPluginCore(inDfxPlugin),
+@@ -531,7 +543,7 @@ int PLUGINCORE::pointops(long pop, int npts, float op_param, int samples,
+     int i = 0;
+     for(; i < (npts-1); i++) {
+       px[i] = static_cast<int>(px[i] * factor);
+-      if (px[i] > samples) {
++      if (px[i] >= samples) {
+         /* this sample can't stay. */
+         i--;
+         break;
+@@ -613,6 +625,9 @@ int PLUGINCORE::processw(float const * in, float * out, int samples,
+                          int * px, float * py, int maxpts,
+                          int * tempx, float * tempy) noexcept DFX_RT_ATTR {
+ 
++  /* some combinations of settings leave parts of the output unwritten */
++  std::fill_n(out, samples, 0.0f);
++
+   /* collect points. */
+ 
+   px[0] = 0;
+@@ -801,7 +816,7 @@ int PLUGINCORE::processw(float const * in, float * out, int samples,
+   case POINT_RANDOM: {
+     /* randomly */
+ 
+-    int n = (int)(1.0f - pointparam) * samples;
++    int n = static_cast<int>((1.0f - pointparam) * samples);
+ 
+     for(;n--;) {
+       if (numpts < (maxpts-1)) {
+@@ -961,7 +976,7 @@ int PLUGINCORE::processw(float const * in, float * out, int samples,
+     */
+ 
+     /* copy last block verbatim. */
+-    if (numpts > 2)
++    if (numpts > 1)
+       for(int s=px[numpts-2]; s < px[numpts-1]; s++)
+         out[s] = in[s];
+ 
+@@ -1317,6 +1332,7 @@ void PLUGINCORE::updatewindowshape() noexcept DFX_RT_ATTR
+ }
+ 
+ 
++#ifndef MOD_PORT
+ void PLUGIN::makepresets() {
+   size_t i = 1;
+ 
+@@ -1438,3 +1454,4 @@ void PLUGIN::makepresets() {
+   setpresetparameter_f(i, P_INTERPARAMS + INTERP_FRIENDS, 0.3876404);
+   i++;
+ }
++#endif
+diff --git a/geometer/geometer.h b/geometer/geometer.h
+index 667c3cb..f0be9f1 100644
+--- a/geometer/geometer.h
++++ b/geometer/geometer.h
+@@ -46,6 +46,7 @@ public:
+ 
+   explicit PLUGIN(TARGET_API_BASE_INSTANCE_TYPE inInstance);
+ 
++#ifndef MOD_PORT
+   void dfx_PostConstructor() override;
+ 
+   dfx::StatusCode dfx_GetPropertyInfo(dfx::PropertyID inPropertyID, dfx::Scope inScope, unsigned int inItemIndex,
+@@ -54,12 +55,15 @@ public:
+                                   void* outData) override;
+ 
+   void randomizeparameter(dfx::ParameterID inParameterID) noexcept DFX_RT_ATTR override;
++#endif
+ 
+   void clearwindowcache() noexcept DFX_RT_ATTR;
+   void updatewindowcache(class PLUGINCORE * geometercore) noexcept DFX_RT_ATTR;
+ 
+ protected:
++#ifndef MOD_PORT
+   std::optional<dfx::ParameterAssignment> settings_getLearningAssignData(dfx::ParameterID inParameterID) const override;
++#endif
+ 
+ private:
+   static constexpr size_t NUM_PRESETS = 16;
+diff --git a/scrubby/scrubby.h b/scrubby/scrubby.h
+index 5303fef..2fe5e07 100644
+--- a/scrubby/scrubby.h
++++ b/scrubby/scrubby.h
+@@ -102,13 +102,11 @@ class Scrubby final : public DfxPlugin
+ public:
+ 	explicit Scrubby(TARGET_API_BASE_INSTANCE_TYPE inInstance);
+ 
+-	void dfx_PostConstructor() override;
+ 
+ 	void initialize() override;
+ 	void cleanup() override;
+ 	void reset() noexcept DFX_RT_ATTR override;
+ 
+-	void randomizeparameters() noexcept DFX_RT_ATTR override;
+ 
+ 	void processparameters() noexcept DFX_RT_ATTR override;
+ 	void processaudio(std::span<float const* const> inAudio, std::span<float* const> outAudio, size_t inNumFrames) noexcept DFX_RT_ATTR override;
+diff --git a/scrubby/scrubbyformalities.cpp b/scrubby/scrubbyformalities.cpp
+index 70b9246..5784b0d 100644
+--- a/scrubby/scrubbyformalities.cpp
++++ b/scrubby/scrubbyformalities.cpp
+@@ -34,6 +34,13 @@ To contact the author, use the contact form at http://destroyfx.org
+ DFX_EFFECT_ENTRY(Scrubby)
+ 
+ //-----------------------------------------------------------------------------
++#ifdef MOD_PORT      // the parameters and presets are in the adapter
++Scrubby::Scrubby(int) : DfxPlugin(0, kNumParameters, kNumPresets)
++{
++	registerSmoothedAudioValue(mInputGain);
++	registerSmoothedAudioValue(mOutputGain);
++}
++#else
+ // initializations and such
+ Scrubby::Scrubby(TARGET_API_BASE_INSTANCE_TYPE inInstance)
+ :	DfxPlugin(inInstance, kNumParameters, kNumPresets)
+@@ -135,6 +142,7 @@ void Scrubby::dfx_PostConstructor()
+ 	// can't load old VST-style settings
+ 	getsettings().setLowestLoadableVersion(0x00010100);
+ }
++#endif
+ 
+ //-------------------------------------------------------------------------
+ void Scrubby::initialize()
+@@ -164,7 +172,6 @@ void Scrubby::initialize()
+ 		filter.setHighpassCoefficients(kHighpassFilterCutoff);
+ 	});
+ 
+-	setlatency_seconds((getparameter_f(kSeekRange) * 0.001) * getparameter_scalar(kPredelay));
+ }
+ 
+ //-----------------------------------------------------------------------------
+@@ -208,15 +215,18 @@ void Scrubby::reset() noexcept DFX_RT_ATTR
+ 	// delete any stored active notes
+ 	for (size_t i = 0; i < mActiveNotesTable.size(); i++)
+ 	{
++#ifndef MOD_PORT
+ 		if (std::exchange(mActiveNotesTable[i], 0) > 0)
+ 		{
+ 			setparameterquietly_b(static_cast<dfx::ParameterID>(i) + kPitchStep0, false);
+ 			postupdate_parameter(static_cast<dfx::ParameterID>(i) + kPitchStep0);
+ 		}
++#endif
+ 	}
+ 
+ mSineCount = 0;
+ }
++#ifndef MOD_PORT
+ 
+ 
+ #pragma mark -
+@@ -393,6 +403,7 @@ void Scrubby::randomizeparameters() noexcept DFX_RT_ATTR
+ 	postupdate_parameter(kDryLevel);
+ 	postupdate_parameter(kWetLevel);
+ }
++#endif
+ 
+ //-------------------------------------------------------------------------
+ void Scrubby::processparameters() noexcept DFX_RT_ATTR
+@@ -446,11 +457,13 @@ void Scrubby::processparameters() noexcept DFX_RT_ATTR
+ 		std::ranges::fill(mNeedResync, true);
+ 	}
+ 
++#ifndef MOD_PORT
+ 	if (getparameterchanged(kPredelay))
+ 	{
+ 		// tell the host what the length of delay compensation should be
+ 		setlatency_seconds(mSeekRangeSeconds * getparameter_scalar(kPredelay));
+ 	}
++#endif
+ 
+ 	auto const entryUseSeekRateRandMin = std::exchange(mUseSeekRateRandMin, mTempoSync ? (seekRateRandMinSync < mSeekRateSync) : (seekRateRandMinHz < mSeekRateHz));
+ 	if (entryUseSeekRateRandMin && !mUseSeekRateRandMin && mTempoSync)
+diff --git a/scrubby/scrubbyprocess.cpp b/scrubby/scrubbyprocess.cpp
+index be8f6dc..af861e4 100644
+--- a/scrubby/scrubbyprocess.cpp
++++ b/scrubby/scrubbyprocess.cpp
+@@ -542,6 +542,9 @@ void Scrubby::processaudio(std::span<float const* const> inAudio, std::span<floa
+ }
+ 
+ //-----------------------------------------------------------------------------------------
++#ifdef MOD_PORT
++void Scrubby::processMidiNotes() noexcept {}
++#else
+ void Scrubby::processMidiNotes() noexcept DFX_RT_ATTR
+ {
+ 	std::array<bool, kNumPitchSteps> oldNotes {};
+@@ -612,3 +615,4 @@ void Scrubby::processMidiNotes() noexcept DFX_RT_ATTR
+ 		}
+ 	}
+ }
++#endif

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write PORTS.md from the build, gate, licence, emulator, device and live-test results."""
-import json
+import json, re
 from collections import Counter
 from pathlib import Path
 T = Path(__file__).resolve().parent.parent; B = T / 'build'
@@ -8,6 +8,10 @@ def tsv(f, k=1): return {l.split('\t')[k]: l.split('\t') for l in (B / f).read_t
 bundles = json.loads((B / 'bundles.json').read_text())
 host, dev, live = tsv('test-host.tsv'), tsv('test-device-alone.tsv'), tsv('live-test.tsv')
 pub = json.loads((B / 'publish.json').read_text())
+for b in bundles:       # not published yet: the licence its metadata names
+    if b['bundle'] not in pub:
+        m = re.search(r'doap:license\s*<[^>]*/([^/>]+)>', ''.join(f.read_text() for f in (T / 'lv2' / b['bundle']).glob('*.ttl')))
+        pub[b['bundle']] = {'licence': m[1] if m else '?'}
 WHY = {
  'http://moddevices.com/plugins/mod-devel/cabsim-IR-loader': 'silent until an IR is loaded',
  'http://github.com/blablack/ams-lv2/ringmodulator': 'silent until a CV signal is connected',
@@ -18,6 +22,7 @@ WHY = {
  'http://aidadsp.cc/plugins/aidadsp-bundle/rt-neural-generic': 'silent until a model is loaded',
  'http://ssj71.github.io/infamousPlugins/plugs.html#powerup': 'silent until its footswitch is pressed', 'http://ssj71.github.io/infamousPlugins/plugs.html#stuckstacker': 'silent until its footswitch is pressed',
  'http://srmourasilva.github.io/plugins/hept7-switch': 'needs mod-host (the offline tester lacks a feature it requires)', 'http://srmourasilva.github.io/plugins/tetr4-switch': 'needs mod-host (the offline tester lacks a feature it requires)',
+ 'https://github.com/ArdenButterfield/Maim#maim': 'encodes on a thread of its own, which is not in the CPU figure; sound comes 57 to 71 ms late',
  'https://github.com/trummerschlunk/master_me': 'heavy: over half of one core'}
 by = {}
 for b in bundles: by.setdefault(b['recipe'], []).append(b)

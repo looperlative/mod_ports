@@ -1,0 +1,114 @@
+diff --git a/src/automakeupgain.cpp b/src/automakeupgain.cpp
+index 82c63a1..2fd7766 100644
+--- a/src/automakeupgain.cpp
++++ b/src/automakeupgain.cpp
+@@ -38,8 +38,8 @@ void AutoMakeUpGain::prepare( float sampleRate )
+ 
+ void AutoMakeUpGain::apply( float* pre, float* post, int bufferSize, float maxBoost )
+ {
+-    float inRMS  = computeRMS( pre, bufferSize );
+-    float outRMS = computeRMS( post, bufferSize );
++    float inRMS  = computeRMS( pre, bufferSize, preMeanSquare );
++    float outRMS = computeRMS( post, bufferSize, postMeanSquare );
+ 
+     float makeup = ( outRMS > 1e-9f ) ? ( inRMS / outRMS ) : 1.0f;
+ 
+@@ -56,7 +56,10 @@ void AutoMakeUpGain::apply( float* pre, float* post, int bufferSize, float maxBo
+ 
+ /* private methods */
+ 
+-float AutoMakeUpGain::computeRMS( const float* data, int numSamples )
++// averaged over WINDOW_SIZE rather than over one buffer, as LV2 hosts use buffers of about
++// a millisecond, over which the level of a low note goes up and down with its waveform
++
++float AutoMakeUpGain::computeRMS( const float* data, int numSamples, double& meanSquare )
+ {
+     double sumSquares = 0.0;
+ 
+@@ -64,7 +67,10 @@ float AutoMakeUpGain::computeRMS( const float* data, int numSamples )
+         auto sampleValue = static_cast<double>( data[ i ]);
+         sumSquares += sampleValue * sampleValue;
+     }
+-    return static_cast<float>( std::sqrt( sumSquares / ( double ) numSamples + 1e-12 ));
++    double weight = std::min( 1.0, ( double ) numSamples / ( double ) rmsWindowSize );
++    meanSquare += weight * ( sumSquares / ( double ) numSamples - meanSquare );
++
++    return static_cast<float>( std::sqrt( meanSquare + 1e-12 ));
+ }
+ 
+ } // E.O. namespace
+\ No newline at end of file
+diff --git a/src/automakeupgain.h b/src/automakeupgain.h
+index 6edd231..f0084ba 100644
+--- a/src/automakeupgain.h
++++ b/src/automakeupgain.h
+@@ -46,7 +46,9 @@ class AutoMakeUpGain
+         int rmsWindowSize = 0;
+         LinearSmoothing smoother;
+ 
+-        float computeRMS( const float* data, int numSamples );
++        float computeRMS( const float* data, int numSamples, double& meanSquare );
++        double preMeanSquare  = 0.0;
++        double postMeanSquare = 0.0;
+ };
+ }
+ 
+diff --git a/src/formantfilter.h b/src/formantfilter.h
+index 4cf0d12..37f4c19 100644
+--- a/src/formantfilter.h
++++ b/src/formantfilter.h
+@@ -57,20 +57,20 @@ class FormantFilter
+         void process( float* inBuffer, int bufferSize );
+ 
+         LFO lfo;
+-        bool hasLFO;
++        bool hasLFO = false;
+ 
+     private:
+         LinearSmoothing _smoothedVowel;
+ 
+         float _sampleRate;
+         float _halfSampleRateFrac;
+-        float _vowel;
+-        float _tempVowel;
+-        int   _coeffOffset;
+-        float _lfoDepth;
+-        float _lfoRange;
+-        float _lfoMax;
+-        float _lfoMin;
++        float _vowel = 0.f;
++        float _tempVowel = 0.f;
++        int   _coeffOffset = 0;
++        float _lfoDepth = 0.f;
++        float _lfoRange = 0.f;
++        float _lfoMax = 0.f;
++        float _lfoMin = 0.f;
+         float _normalisedThreshold = 0.f;
+         float _threshold = 0.f;
+         float _envelope = 0.f;
+diff --git a/src/lfo.h b/src/lfo.h
+index 15b6a7b..a589e6a 100755
+--- a/src/lfo.h
++++ b/src/lfo.h
+@@ -62,7 +62,7 @@ class LFO {
+                 _accumulator -= _sampleRate;
+ 
+             // return the sample present at the calculated offset within the table
+-            return VST::TABLE[ readOffset ];
++            return VST::TABLE[ readOffset < TABLE_SIZE ? readOffset : TABLE_SIZE - 1 ];
+         }
+ 
+     private:
+diff --git a/src/pluginprocess.h b/src/pluginprocess.h
+index 7c2c44a..6420265 100755
+--- a/src/pluginprocess.h
++++ b/src/pluginprocess.h
+@@ -98,7 +98,7 @@ class PluginProcess {
+         
+         int _amountOfChannels = 0;
+         int _hostBufferSize = 0;
+-        float _sampleRate;
++        float _sampleRate = 0.f;
+         float _dryWetMix = 1.f;
+ 
+         // ensures the pre- and post mix buffers match the appropriate amount of channels

@@ -1,0 +1,201 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/pichenettes/eurorack#granular-mist> a lv2:Plugin,
+        lv2:SpectralPlugin ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 1 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 5 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Freeze" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "freeze" ;
+            rdfs:comment "Stop recording and keep playing what is there" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 20.0 ;
+            lv2:index 6 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Position" ;
+            lv2:symbol "position" ;
+            rdfs:comment "How far back in the recording to play from; the delay time in Looping delay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 60.0 ;
+            lv2:index 7 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Size" ;
+            lv2:symbol "size" ;
+            rdfs:comment "Length of the grains" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:semitone12TET ;
+            lv2:default 0.0 ;
+            lv2:index 8 ;
+            lv2:maximum 24.0 ;
+            lv2:minimum -24.0 ;
+            lv2:name "Pitch" ;
+            lv2:symbol "pitch" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 75.0 ;
+            lv2:index 9 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Density" ;
+            lv2:symbol "density" ;
+            rdfs:comment "Grains: none at 50 %, regular below it, random above it. Otherwise: diffusion" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 60.0 ;
+            lv2:index 10 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Texture" ;
+            lv2:symbol "texture" ;
+            rdfs:comment "Grains: from hard to soft edges, then diffusion. Otherwise: low-pass below 50 %, high-pass above" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 50.0 ;
+            lv2:index 11 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Spread" ;
+            lv2:symbol "spread" ;
+            rdfs:comment "Places the grains across the stereo field" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 20.0 ;
+            lv2:index 12 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Feedback" ;
+            lv2:symbol "feedback" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 25.0 ;
+            lv2:index 13 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Reverb" ;
+            lv2:symbol "reverb" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In 1" ;
+            lv2:symbol "in1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 6.0 ;
+            lv2:index 14 ;
+            lv2:maximum 24.0 ;
+            lv2:minimum -12.0 ;
+            lv2:name "Input Gain" ;
+            lv2:symbol "gain" ;
+            rdfs:comment "Level of the recording" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 50.0 ;
+            lv2:index 15 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mix" ;
+            lv2:symbol "mix" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 16 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "New Grain" ;
+            lv2:portProperty pprops:trigger,
+                lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "seed" ;
+            rdfs:comment "Starts one grain, or picks a new spot in the other modes" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 17 ;
+            lv2:maximum 3.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Memory" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "1 s stereo" ;
+                    rdf:value 0 ],
+                [ rdfs:label "2 s mono" ;
+                    rdf:value 1 ],
+                [ rdfs:label "4 s stereo lo-fi" ;
+                    rdf:value 2 ],
+                [ rdfs:label "8 s mono lo-fi" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "memory" ;
+            rdfs:comment "Changing it clears the recording" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "In 2" ;
+            lv2:symbol "in2" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Out 1" ;
+            lv2:symbol "out1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Out 2" ;
+            lv2:symbol "out2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 4 ;
+            lv2:maximum 3.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mode" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Spectrum" ;
+                    rdf:value 3 ],
+                [ rdfs:label "Grains" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Time stretch" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Looping delay" ;
+                    rdf:value 2 ] ;
+            lv2:symbol "mode" ] ;
+    mod:brand "Emilie Gillet" ;
+    mod:label "Granular Mist" ;
+    doap:homepage <https://github.com/pichenettes/eurorack> ;
+    doap:license <http://spdx.org/licenses/MIT> ;
+    doap:maintainer [ foaf:homepage <https://github.com/pichenettes/eurorack> ;
+            foaf:name "Emilie Gillet" ] ;
+    doap:name "Granular Mist" ;
+    rdfs:comment """Records what you play and gives it back as a cloud of grains, a time stretch, a looping delay or a smeared spectrum. Freeze holds the recording so that you can play over it.
+Based on an open source granular processor by Emilie Gillet, who is not involved in this version.""" .
+

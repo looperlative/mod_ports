@@ -1,0 +1,169 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/pichenettes/eurorack#wave-weaver> a lv2:ModulatorPlugin,
+        lv2:Plugin ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 1 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.0 ;
+            lv2:index 6 ;
+            lv2:maximum 3.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Carrier" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Carrier input" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Sine (vocoder: saw)" ;
+                    rdf:value 1 ],
+                [ rdfs:label "Triangle (vocoder: pulse)" ;
+                    rdf:value 2 ],
+                [ rdfs:label "Saw (vocoder: noise)" ;
+                    rdf:value 3 ] ;
+            lv2:symbol "carrier" ;
+            rdfs:comment "With an oscillator the carrier input modulates its phase or pitch" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:midiNote ;
+            lv2:default 57.0 ;
+            lv2:index 7 ;
+            lv2:maximum 108.0 ;
+            lv2:minimum 12.0 ;
+            lv2:name "Note" ;
+            lv2:symbol "note" ;
+            rdfs:comment "Pitch of the oscillator" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 80.0 ;
+            lv2:index 8 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Drive" ;
+            lv2:symbol "drive" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 80.0 ;
+            lv2:index 9 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Carrier Drive" ;
+            lv2:symbol "carrier_drive" ;
+            rdfs:comment "For the carrier input" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 10.0 ;
+            lv2:index 10 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum -100.0 ;
+            lv2:name "Shift" ;
+            lv2:symbol "shift" ;
+            rdfs:comment "Frequency shifter only; small amounts move by fractions of a hertz. With the carrier input it turns the phase instead" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 0.0 ;
+            lv2:index 11 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Feedback" ;
+            lv2:symbol "feedback" ;
+            rdfs:comment "Frequency shifter only" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 0 ;
+            lv2:name "In" ;
+            lv2:symbol "in1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 12 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Drone" ;
+            lv2:portProperty lv2:integer,
+                lv2:toggled ;
+            lv2:symbol "drone" ;
+            rdfs:comment "Let the oscillator sound on when you stop playing" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0.0 ;
+            lv2:index 13 ;
+            lv2:maximum 12.0 ;
+            lv2:minimum -24.0 ;
+            lv2:name "Level" ;
+            lv2:symbol "level" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 100.0 ;
+            lv2:index 14 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mix" ;
+            lv2:symbol "mix" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 1 ;
+            lv2:name "Carrier" ;
+            lv2:symbol "in2" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Out" ;
+            lv2:symbol "out1" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:index 3 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Mode" ;
+            lv2:portProperty lv2:enumeration,
+                lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Cross-modulate" ;
+                    rdf:value 0 ],
+                [ rdfs:label "Frequency shifter" ;
+                    rdf:value 1 ] ;
+            lv2:symbol "mode" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 2.0 ;
+            lv2:index 4 ;
+            lv2:maximum 8.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Algorithm" ;
+            lv2:symbol "algorithm" ;
+            rdfs:comment "0 crossfade, 1 fold, 2 analog ring modulator, 3 digital ring modulator, 4 XOR, 5 comparator, 6 to 8 vocoder with ever longer release" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:pc ;
+            lv2:default 50.0 ;
+            lv2:index 5 ;
+            lv2:maximum 100.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Timbre" ;
+            lv2:symbol "timbre" ;
+            rdfs:comment "Depth or colour of the algorithm; formant shift of the vocoder; balance of up and down in the frequency shifter" ] ;
+    mod:brand "Emilie Gillet" ;
+    mod:label "Wave Weaver" ;
+    doap:homepage <https://github.com/pichenettes/eurorack> ;
+    doap:license <http://spdx.org/licenses/MIT> ;
+    doap:maintainer [ foaf:homepage <https://github.com/pichenettes/eurorack> ;
+            foaf:name "Emilie Gillet" ] ;
+    doap:name "Wave Weaver" ;
+    rdfs:comment """Blends two sounds into one: your playing and either a second input or a built-in oscillator. The Algorithm knob glides from a crossfade through a wavefolder, two ring modulators, bitwise XOR and a comparator to a 20-band vocoder. A second mode shifts all frequencies up or down.
+Based on an open source meta-modulator by Emilie Gillet, who is not involved in this version.""" .
+

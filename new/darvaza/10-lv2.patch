@@ -1,0 +1,113 @@
+diff --git a/src/plugin_process.cpp b/src/plugin_process.cpp
+index c970a20..8ba08bd 100755
+--- a/src/plugin_process.cpp
++++ b/src/plugin_process.cpp
+@@ -34,10 +34,10 @@ PluginProcess::PluginProcess( int amountOfChannels ) {
+ 
+     // cache the waveforms (as sample rate is known to be accurate on PluginProcess construction)
+ 
+-    TablePool::setTable( WaveGenerator::generate( WaveGenerator::WaveForms::SINE ),     WaveGenerator::WaveForms::SINE );
+-    TablePool::setTable( WaveGenerator::generate( WaveGenerator::WaveForms::TRIANGLE ), WaveGenerator::WaveForms::TRIANGLE );
+-    TablePool::setTable( WaveGenerator::generate( WaveGenerator::WaveForms::SAWTOOTH ), WaveGenerator::WaveForms::SAWTOOTH );
+-    TablePool::setTable( WaveGenerator::generate( WaveGenerator::WaveForms::SQUARE ),   WaveGenerator::WaveForms::SQUARE );
++    if ( !TablePool::hasTable( WaveGenerator::WaveForms::SINE )) TablePool::setTable( WaveGenerator::generate( WaveGenerator::WaveForms::SINE ),     WaveGenerator::WaveForms::SINE );
++    if ( !TablePool::hasTable( WaveGenerator::WaveForms::TRIANGLE )) TablePool::setTable( WaveGenerator::generate( WaveGenerator::WaveForms::TRIANGLE ), WaveGenerator::WaveForms::TRIANGLE );
++    if ( !TablePool::hasTable( WaveGenerator::WaveForms::SAWTOOTH )) TablePool::setTable( WaveGenerator::generate( WaveGenerator::WaveForms::SAWTOOTH ), WaveGenerator::WaveForms::SAWTOOTH );
++    if ( !TablePool::hasTable( WaveGenerator::WaveForms::SQUARE )) TablePool::setTable( WaveGenerator::generate( WaveGenerator::WaveForms::SQUARE ),   WaveGenerator::WaveForms::SQUARE );
+ 
+     _gateWaveForm = WaveGenerator::WaveForms::SINE;
+     for ( size_t i = 0; i < _amountOfChannels; ++i ) {
+@@ -102,7 +102,7 @@ PluginProcess::~PluginProcess() {
+ 
+     clearGateTables();
+ 
+-    TablePool::flush();
++    // the pool stays, as other instances in this process use it too
+ }
+ 
+ /* setters */
+diff --git a/src/plugin_process.h b/src/plugin_process.h
+index 045a578..dcdba95 100755
+--- a/src/plugin_process.h
++++ b/src/plugin_process.h
+@@ -148,6 +148,14 @@ class PluginProcess {
+ 
+         // related to playback of precorded content (when downsampling or playing at reduced speed)
+ 
++        // rand() takes a lock, which an audio thread should not wait for
++
++        uint32 _ditherSeed = 1;
++        inline int ditherNoise() {
++            _ditherSeed = _ditherSeed * 1664525u + 1013904223u;
++            return ( int ) ( _ditherSeed >> 1 );
++        }
++
+         float* _lastSamples; // last written sample, per channel
+         float _downSampleAmount = 0.f; // 1 == no change (original sample rate), > 1 provides down sampling
+         float _maxDownSample;
+diff --git a/src/plugin_process.tcc b/src/plugin_process.tcc
+index cfdf549..3416d86 100755
+--- a/src/plugin_process.tcc
++++ b/src/plugin_process.tcc
+@@ -47,7 +47,7 @@ void PluginProcess::process( SampleType** inBuffer, SampleType** outBuffer, int
+ 
+     int recordMax     = _maxRecordBufferSize - 1;
+     int maxBufferPos  = bufferSize - 1;
+-    int maxReadOffset = _writePointer + maxBufferPos; // never read beyond the range of the current incoming input
++    int maxReadOffset = std::min( recordMax, _writePointer + maxBufferPos ); // never read beyond the range of the current incoming input
+ 
+     prepareMixBuffers( inBuffer, numInChannels, bufferSize );
+ 
+@@ -108,7 +108,7 @@ void PluginProcess::process( SampleType** inBuffer, SampleType** outBuffer, int
+ 
+             i = 0;
+             while ( i < bufferSize ) {
+-                t  = ( int ) readPointer;
++                t  = std::max( 0, std::min( recordMax, ( int ) readPointer ));
+                 t2 = std::min( recordMax, t + _sampleIncr );
+ 
+                 // this fractional is in the 0 - 1 range
+@@ -126,7 +126,7 @@ void PluginProcess::process( SampleType** inBuffer, SampleType** outBuffer, int
+                 int start = i;
+                 for ( int32 l = std::min( bufferSize, start + _sampleIncr ); i < l; ++i ) {
+                     r2 = r1;
+-                    r1 = rand();
++                    r1 = ditherNoise();
+ 
+                     nextSample = outSample + lastSample;
+                     lastSample = nextSample * .25f;
+diff --git a/src/reverb.h b/src/reverb.h
+index f4e446d..8d49c23 100644
+--- a/src/reverb.h
++++ b/src/reverb.h
+@@ -44,7 +44,7 @@ class Reverb {
+                 filters.erase( filters.begin() );
+             }
+             while ( !buffers.empty() ) {
+-                delete buffers.at( 0 );
++                delete[] buffers.at( 0 );
+                 buffers.erase( buffers.begin() );
+             }
+         }
+@@ -60,7 +60,7 @@ class Reverb {
+                 filters.erase( filters.begin() );
+             }
+             while ( !buffers.empty() ) {
+-                delete buffers.at( 0 );
++                delete[] buffers.at( 0 );
+                 buffers.erase( buffers.begin() );
+             }
+         }
+diff --git a/src/wavetable.h b/src/wavetable.h
+index 6597baf..376bb32 100644
+--- a/src/wavetable.h
++++ b/src/wavetable.h
+@@ -64,7 +64,7 @@ class WaveTable
+                 _accumulator -= VST::SAMPLE_RATE;
+ 
+             // return the sample present at the calculated offset within the table
+-            return _buffer[ readOffset ];
++            return _buffer[ readOffset < tableLength ? readOffset : tableLength - 1 ];
+         }
+ 
+         void cloneTable( WaveTable* waveTable );

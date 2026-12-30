@@ -1,0 +1,32 @@
+diff --git a/lib/lame/libmp3lame/newmdct.c b/lib/lame/libmp3lame/newmdct.c
+index 86974f5..08d3f68 100644
+--- a/lib/lame/libmp3lame/newmdct.c
++++ b/lib/lame/libmp3lame/newmdct.c
+@@ -965,7 +965,9 @@ mdct_sub48(lame_internal_flags * gfc, const sample_t * w0, const sample_t * w1)
+         for (gr = 0; gr < cfg->mode_gr; gr++) {
+             int     band;
+             gr_info *const gi = &(gfc->l3_side.tt[gr][ch]);
+-            FLOAT  *mdct_enc = gi->xr;
++            /* upside down, the bands reach past the end of xr: work in a longer place */
++            FLOAT   bent[32 * 18 + 18];
++            FLOAT  *mdct_enc = bent;
+             FLOAT  *samp = esv->sb_sample[ch][1 - gr][0];
+ #if SAMP_INCR_BEND
+             memset(samp, 0, 18 * SBLIMIT * sizeof(FLOAT));
+@@ -1021,7 +1023,7 @@ mdct_sub48(lame_internal_flags * gfc, const sample_t * w0, const sample_t * w1)
+             // mdct_enc += 18 * 32; and mdct_enc -= 18 in the for loop: flip script, very tinny
+             // change that 18 to a smaller number (down to 7 works): high freq stuff, but kinda cool, tambourine like
+             int mdct_step = gfc->bendFlagsAndData->mdct_band_step;
+-            memset(mdct_enc, 0, 18 * 32 * sizeof(FLOAT));
++            memset(bent, 0, sizeof(bent));
+             if (gfc->bendFlagsAndData->mdct_invert) {
+                 mdct_enc += 32 * gfc->bendFlagsAndData->mdct_band_step;
+                 mdct_step *= -1;
+@@ -1116,6 +1118,7 @@ mdct_sub48(lame_internal_flags * gfc, const sample_t * w0, const sample_t * w1)
+                     }
+                 }
+             }
++            memcpy(gi->xr, bent, sizeof(gi->xr));
+         }
+         wk = w1 + 286;
+         if (wk_incr < 0) {

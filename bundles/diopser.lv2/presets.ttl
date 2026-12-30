@@ -1,0 +1,57 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+@prefix time: <http://lv2plug.in/ns/ext/time#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+
+<https://github.com/robbert-vdh/nih-plug#diopser-preset1>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/robbert-vdh/nih-plug#diopser> ;
+	rdfs:label "Soft Pick" ;
+	lv2:port [ lv2:symbol "stages" ; pset:value 8.0 ] ,
+	[ lv2:symbol "freq" ; pset:value 1200.0 ] ,
+	[ lv2:symbol "res" ; pset:value 0.4 ] ,
+	[ lv2:symbol "spread" ; pset:value 0.0 ] ,
+	[ lv2:symbol "style" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/robbert-vdh/nih-plug#diopser-preset2>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/robbert-vdh/nih-plug#diopser> ;
+	rdfs:label "Laser Drop" ;
+	lv2:port [ lv2:symbol "stages" ; pset:value 200.0 ] ,
+	[ lv2:symbol "freq" ; pset:value 500.0 ] ,
+	[ lv2:symbol "res" ; pset:value 0.5 ] ,
+	[ lv2:symbol "spread" ; pset:value 1.5 ] ,
+	[ lv2:symbol "style" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/robbert-vdh/nih-plug#diopser-preset3>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/robbert-vdh/nih-plug#diopser> ;
+	rdfs:label "Spring Drip" ;
+	lv2:port [ lv2:symbol "stages" ; pset:value 160.0 ] ,
+	[ lv2:symbol "freq" ; pset:value 3500.0 ] ,
+	[ lv2:symbol "res" ; pset:value 0.7 ] ,
+	[ lv2:symbol "spread" ; pset:value 0.0 ] ,
+	[ lv2:symbol "style" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 60.0 ] .
+
+<https://github.com/robbert-vdh/nih-plug#diopser-preset4>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/robbert-vdh/nih-plug#diopser> ;
+	rdfs:label "Low Zap" ;
+	lv2:port [ lv2:symbol "stages" ; pset:value 80.0 ] ,
+	[ lv2:symbol "freq" ; pset:value 110.0 ] ,
+	[ lv2:symbol "res" ; pset:value 1.2 ] ,
+	[ lv2:symbol "spread" ; pset:value 0.0 ] ,
+	[ lv2:symbol "style" ; pset:value 0.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+

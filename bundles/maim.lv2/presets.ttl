@@ -1,0 +1,274 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+@prefix time: <http://lv2plug.in/ns/ext/time#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+
+<https://github.com/ArdenButterfield/Maim#maim-preset1>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/ArdenButterfield/Maim#maim> ;
+	rdfs:label "Bad Download" ;
+	lv2:port [ lv2:symbol "encoder" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bitrate" ; pset:value 3.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 0.0 ] ,
+	[ lv2:symbol "makeup" ; pset:value 0.0 ] ,
+	[ lv2:symbol "butterfly" ; pset:value 1.0 ] ,
+	[ lv2:symbol "crossed" ; pset:value 0.0 ] ,
+	[ lv2:symbol "step" ; pset:value 18.0 ] ,
+	[ lv2:symbol "invert" ; pset:value 0.0 ] ,
+	[ lv2:symbol "pitch" ; pset:value 0.0 ] ,
+	[ lv2:symbol "amplitude" ; pset:value 0.0 ] ,
+	[ lv2:symbol "window" ; pset:value 64.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 0.0 ] ,
+	[ lv2:symbol "turbo" ; pset:value 0.3 ] ,
+	[ lv2:symbol "bias" ; pset:value 0.0 ] ,
+	[ lv2:symbol "error" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bands" ; pset:value 0.0 ] ,
+	[ lv2:symbol "band_shift" ; pset:value 0.0 ] ,
+	[ lv2:symbol "loss" ; pset:value 1.0 ] ,
+	[ lv2:symbol "width" ; pset:value 1.0 ] ,
+	[ lv2:symbol "jitter" ; pset:value 0.0 ] ,
+	[ lv2:symbol "stick" ; pset:value 0.0 ] ,
+	[ lv2:symbol "hicut" ; pset:value 18000.0 ] ,
+	[ lv2:symbol "locut" ; pset:value 10.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/ArdenButterfield/Maim#maim-preset2>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/ArdenButterfield/Maim#maim> ;
+	rdfs:label "Underwater" ;
+	lv2:port [ lv2:symbol "encoder" ; pset:value 1.0 ] ,
+	[ lv2:symbol "bitrate" ; pset:value 10.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 0.0 ] ,
+	[ lv2:symbol "makeup" ; pset:value 0.0 ] ,
+	[ lv2:symbol "butterfly" ; pset:value 1.0 ] ,
+	[ lv2:symbol "crossed" ; pset:value 0.0 ] ,
+	[ lv2:symbol "step" ; pset:value 18.0 ] ,
+	[ lv2:symbol "invert" ; pset:value 0.0 ] ,
+	[ lv2:symbol "pitch" ; pset:value 0.0 ] ,
+	[ lv2:symbol "amplitude" ; pset:value 0.0 ] ,
+	[ lv2:symbol "window" ; pset:value 64.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 0.8 ] ,
+	[ lv2:symbol "turbo" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bias" ; pset:value 0.0 ] ,
+	[ lv2:symbol "error" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bands" ; pset:value 0.0 ] ,
+	[ lv2:symbol "band_shift" ; pset:value 0.0 ] ,
+	[ lv2:symbol "loss" ; pset:value 1.0 ] ,
+	[ lv2:symbol "width" ; pset:value 1.0 ] ,
+	[ lv2:symbol "jitter" ; pset:value 0.0 ] ,
+	[ lv2:symbol "stick" ; pset:value 0.0 ] ,
+	[ lv2:symbol "hicut" ; pset:value 5000.0 ] ,
+	[ lv2:symbol "locut" ; pset:value 10.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/ArdenButterfield/Maim#maim-preset3>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/ArdenButterfield/Maim#maim> ;
+	rdfs:label "Tin Robot" ;
+	lv2:port [ lv2:symbol "encoder" ; pset:value 1.0 ] ,
+	[ lv2:symbol "bitrate" ; pset:value 10.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 0.0 ] ,
+	[ lv2:symbol "makeup" ; pset:value 0.0 ] ,
+	[ lv2:symbol "butterfly" ; pset:value 1.0 ] ,
+	[ lv2:symbol "crossed" ; pset:value 0.0 ] ,
+	[ lv2:symbol "step" ; pset:value 12.0 ] ,
+	[ lv2:symbol "invert" ; pset:value 0.0 ] ,
+	[ lv2:symbol "pitch" ; pset:value 0.0 ] ,
+	[ lv2:symbol "amplitude" ; pset:value 0.0 ] ,
+	[ lv2:symbol "window" ; pset:value 64.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 0.0 ] ,
+	[ lv2:symbol "turbo" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bias" ; pset:value -0.3 ] ,
+	[ lv2:symbol "error" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bands" ; pset:value 0.0 ] ,
+	[ lv2:symbol "band_shift" ; pset:value 0.0 ] ,
+	[ lv2:symbol "loss" ; pset:value 1.0 ] ,
+	[ lv2:symbol "width" ; pset:value 1.0 ] ,
+	[ lv2:symbol "jitter" ; pset:value 0.0 ] ,
+	[ lv2:symbol "stick" ; pset:value 0.0 ] ,
+	[ lv2:symbol "hicut" ; pset:value 18000.0 ] ,
+	[ lv2:symbol "locut" ; pset:value 10.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/ArdenButterfield/Maim#maim-preset4>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/ArdenButterfield/Maim#maim> ;
+	rdfs:label "Upside Down" ;
+	lv2:port [ lv2:symbol "encoder" ; pset:value 1.0 ] ,
+	[ lv2:symbol "bitrate" ; pset:value 10.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 0.0 ] ,
+	[ lv2:symbol "makeup" ; pset:value 6.0 ] ,
+	[ lv2:symbol "butterfly" ; pset:value 1.0 ] ,
+	[ lv2:symbol "crossed" ; pset:value 0.0 ] ,
+	[ lv2:symbol "step" ; pset:value 8.0 ] ,
+	[ lv2:symbol "invert" ; pset:value 1.0 ] ,
+	[ lv2:symbol "pitch" ; pset:value 0.0 ] ,
+	[ lv2:symbol "amplitude" ; pset:value 0.0 ] ,
+	[ lv2:symbol "window" ; pset:value 64.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 0.0 ] ,
+	[ lv2:symbol "turbo" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bias" ; pset:value 0.0 ] ,
+	[ lv2:symbol "error" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bands" ; pset:value 0.0 ] ,
+	[ lv2:symbol "band_shift" ; pset:value 0.0 ] ,
+	[ lv2:symbol "loss" ; pset:value 1.0 ] ,
+	[ lv2:symbol "width" ; pset:value 1.0 ] ,
+	[ lv2:symbol "jitter" ; pset:value 0.0 ] ,
+	[ lv2:symbol "stick" ; pset:value 0.0 ] ,
+	[ lv2:symbol "hicut" ; pset:value 18000.0 ] ,
+	[ lv2:symbol "locut" ; pset:value 10.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 60.0 ] .
+
+<https://github.com/ArdenButterfield/Maim#maim-preset5>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/ArdenButterfield/Maim#maim> ;
+	rdfs:label "Stalled" ;
+	lv2:port [ lv2:symbol "encoder" ; pset:value 1.0 ] ,
+	[ lv2:symbol "bitrate" ; pset:value 10.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 0.0 ] ,
+	[ lv2:symbol "makeup" ; pset:value 0.0 ] ,
+	[ lv2:symbol "butterfly" ; pset:value 1.0 ] ,
+	[ lv2:symbol "crossed" ; pset:value 0.0 ] ,
+	[ lv2:symbol "step" ; pset:value 18.0 ] ,
+	[ lv2:symbol "invert" ; pset:value 0.0 ] ,
+	[ lv2:symbol "pitch" ; pset:value 0.0 ] ,
+	[ lv2:symbol "amplitude" ; pset:value 0.0 ] ,
+	[ lv2:symbol "window" ; pset:value 8.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 0.0 ] ,
+	[ lv2:symbol "turbo" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bias" ; pset:value 0.0 ] ,
+	[ lv2:symbol "error" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bands" ; pset:value 0.0 ] ,
+	[ lv2:symbol "band_shift" ; pset:value 0.0 ] ,
+	[ lv2:symbol "loss" ; pset:value 1.0 ] ,
+	[ lv2:symbol "width" ; pset:value 1.0 ] ,
+	[ lv2:symbol "jitter" ; pset:value 0.0 ] ,
+	[ lv2:symbol "stick" ; pset:value 0.0 ] ,
+	[ lv2:symbol "hicut" ; pset:value 18000.0 ] ,
+	[ lv2:symbol "locut" ; pset:value 10.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/ArdenButterfield/Maim#maim-preset6>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/ArdenButterfield/Maim#maim> ;
+	rdfs:label "Shuffled Bands" ;
+	lv2:port [ lv2:symbol "encoder" ; pset:value 1.0 ] ,
+	[ lv2:symbol "bitrate" ; pset:value 10.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 0.0 ] ,
+	[ lv2:symbol "makeup" ; pset:value 0.0 ] ,
+	[ lv2:symbol "butterfly" ; pset:value 1.0 ] ,
+	[ lv2:symbol "crossed" ; pset:value 0.0 ] ,
+	[ lv2:symbol "step" ; pset:value 18.0 ] ,
+	[ lv2:symbol "invert" ; pset:value 0.0 ] ,
+	[ lv2:symbol "pitch" ; pset:value 0.0 ] ,
+	[ lv2:symbol "amplitude" ; pset:value 0.0 ] ,
+	[ lv2:symbol "window" ; pset:value 64.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 0.0 ] ,
+	[ lv2:symbol "turbo" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bias" ; pset:value 0.0 ] ,
+	[ lv2:symbol "error" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bands" ; pset:value 7.0 ] ,
+	[ lv2:symbol "band_shift" ; pset:value 0.0 ] ,
+	[ lv2:symbol "loss" ; pset:value 1.0 ] ,
+	[ lv2:symbol "width" ; pset:value 1.0 ] ,
+	[ lv2:symbol "jitter" ; pset:value 0.0 ] ,
+	[ lv2:symbol "stick" ; pset:value 0.0 ] ,
+	[ lv2:symbol "hicut" ; pset:value 18000.0 ] ,
+	[ lv2:symbol "locut" ; pset:value 10.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 70.0 ] .
+
+<https://github.com/ArdenButterfield/Maim#maim-preset7>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/ArdenButterfield/Maim#maim> ;
+	rdfs:label "Ghost Shift" ;
+	lv2:port [ lv2:symbol "encoder" ; pset:value 1.0 ] ,
+	[ lv2:symbol "bitrate" ; pset:value 10.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 0.0 ] ,
+	[ lv2:symbol "makeup" ; pset:value 0.0 ] ,
+	[ lv2:symbol "butterfly" ; pset:value 1.0 ] ,
+	[ lv2:symbol "crossed" ; pset:value 0.0 ] ,
+	[ lv2:symbol "step" ; pset:value 18.0 ] ,
+	[ lv2:symbol "invert" ; pset:value 0.0 ] ,
+	[ lv2:symbol "pitch" ; pset:value 24.0 ] ,
+	[ lv2:symbol "amplitude" ; pset:value 0.0 ] ,
+	[ lv2:symbol "window" ; pset:value 64.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 0.4 ] ,
+	[ lv2:symbol "turbo" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bias" ; pset:value 0.0 ] ,
+	[ lv2:symbol "error" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bands" ; pset:value 0.0 ] ,
+	[ lv2:symbol "band_shift" ; pset:value 0.0 ] ,
+	[ lv2:symbol "loss" ; pset:value 1.0 ] ,
+	[ lv2:symbol "width" ; pset:value 1.0 ] ,
+	[ lv2:symbol "jitter" ; pset:value 0.0 ] ,
+	[ lv2:symbol "stick" ; pset:value 0.0 ] ,
+	[ lv2:symbol "hicut" ; pset:value 18000.0 ] ,
+	[ lv2:symbol "locut" ; pset:value 10.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 60.0 ] .
+
+<https://github.com/ArdenButterfield/Maim#maim-preset8>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/ArdenButterfield/Maim#maim> ;
+	rdfs:label "Bad Connection" ;
+	lv2:port [ lv2:symbol "encoder" ; pset:value 2.0 ] ,
+	[ lv2:symbol "bitrate" ; pset:value 2.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 0.0 ] ,
+	[ lv2:symbol "makeup" ; pset:value 0.0 ] ,
+	[ lv2:symbol "butterfly" ; pset:value 1.0 ] ,
+	[ lv2:symbol "crossed" ; pset:value 0.0 ] ,
+	[ lv2:symbol "step" ; pset:value 18.0 ] ,
+	[ lv2:symbol "invert" ; pset:value 0.0 ] ,
+	[ lv2:symbol "pitch" ; pset:value 0.0 ] ,
+	[ lv2:symbol "amplitude" ; pset:value 0.0 ] ,
+	[ lv2:symbol "window" ; pset:value 64.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 0.0 ] ,
+	[ lv2:symbol "turbo" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bias" ; pset:value 0.0 ] ,
+	[ lv2:symbol "error" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bands" ; pset:value 0.0 ] ,
+	[ lv2:symbol "band_shift" ; pset:value 0.0 ] ,
+	[ lv2:symbol "loss" ; pset:value 0.4 ] ,
+	[ lv2:symbol "width" ; pset:value 0.6 ] ,
+	[ lv2:symbol "jitter" ; pset:value 0.5 ] ,
+	[ lv2:symbol "stick" ; pset:value 0.0 ] ,
+	[ lv2:symbol "hicut" ; pset:value 18000.0 ] ,
+	[ lv2:symbol "locut" ; pset:value 10.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
+<https://github.com/ArdenButterfield/Maim#maim-preset9>
+	a pset:Preset ;
+	lv2:appliesTo <https://github.com/ArdenButterfield/Maim#maim> ;
+	rdfs:label "Frozen Call" ;
+	lv2:port [ lv2:symbol "encoder" ; pset:value 2.0 ] ,
+	[ lv2:symbol "bitrate" ; pset:value 4.0 ] ,
+	[ lv2:symbol "drive" ; pset:value 0.0 ] ,
+	[ lv2:symbol "makeup" ; pset:value 0.0 ] ,
+	[ lv2:symbol "butterfly" ; pset:value 1.0 ] ,
+	[ lv2:symbol "crossed" ; pset:value 0.0 ] ,
+	[ lv2:symbol "step" ; pset:value 18.0 ] ,
+	[ lv2:symbol "invert" ; pset:value 0.0 ] ,
+	[ lv2:symbol "pitch" ; pset:value 0.0 ] ,
+	[ lv2:symbol "amplitude" ; pset:value 0.0 ] ,
+	[ lv2:symbol "window" ; pset:value 64.0 ] ,
+	[ lv2:symbol "feedback" ; pset:value 0.0 ] ,
+	[ lv2:symbol "turbo" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bias" ; pset:value 0.0 ] ,
+	[ lv2:symbol "error" ; pset:value 0.0 ] ,
+	[ lv2:symbol "bands" ; pset:value 0.0 ] ,
+	[ lv2:symbol "band_shift" ; pset:value 0.0 ] ,
+	[ lv2:symbol "loss" ; pset:value 0.55 ] ,
+	[ lv2:symbol "width" ; pset:value 0.5 ] ,
+	[ lv2:symbol "jitter" ; pset:value 0.3 ] ,
+	[ lv2:symbol "stick" ; pset:value 1.0 ] ,
+	[ lv2:symbol "hicut" ; pset:value 18000.0 ] ,
+	[ lv2:symbol "locut" ; pset:value 10.0 ] ,
+	[ lv2:symbol "mix" ; pset:value 100.0 ] .
+
