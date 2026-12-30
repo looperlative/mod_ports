@@ -25,8 +25,6 @@ from plugin import DOAP, GUI, LV2, MOD
 B = T / 'build'
 REPO = 'https://github.com/looperlative/mod_ports'
 
-# No licence found for these
-HELD = {'TheFunction.lv2', 'ThePilgrim.lv2', 'Wolpertinger.lv2'}
 BROKEN = {'gx_mbcompressor.lv2'}     # upstream's graphics lack the knob picture
 PLAIN = BROKEN | {'cabsim-IR-loader.lv2'}      # made of MOD's shared artwork
 GPL3 = 'GPL-3.0-only'
@@ -44,7 +42,8 @@ LICENCE = {r: l for l, rs in {
     # mod-pitchshifter and mrfreeze: upstream says "GPL" without a version
     GPL3: 'beatslash-lv2-labs chow-analogtapemodel deteriorate-lv2-labs neural-amp-modeler-lv2 shiro-plugins shiro-plugins-labs '
         'mod-pitchshifter mrfreeze-labs'}.items() for r in rs.split()}
-JUCE = {'Luftikus': 'MIT', 'Obxd': GPL3, 'SwankyAmp': GPL3, 'Temper': GPL3, 'vex': 'GPL-2.0-or-later', 'vitalium': 'GPL-3.0-or-later'}
+NONE = 'Not stated by the author'      # no licence in the author's files or in DISTRHO-Ports
+JUCE = {'TheFunction': NONE, 'ThePilgrim': NONE, 'Wolpertinger': NONE, 'Luftikus': 'MIT', 'Obxd': GPL3, 'SwankyAmp': GPL3, 'Temper': GPL3, 'vex': 'GPL-2.0-or-later', 'vitalium': 'GPL-3.0-or-later'}
 LICENCE |= {l.split()[0]: 'GPL-3.0-or-later' for l in (T / 'ports.list').read_text().splitlines() if l.startswith('gx')}
 UNVERSIONED = {'mod-pitchshifter', 'mrfreeze-labs'}
 
@@ -56,7 +55,11 @@ CLASS |= {'CHOWTapeModel': 'Simulator', 'quadrafuzz': 'Distortion', 'rezonateur'
     'ZamAutoSat': 'Distortion', 'ZamDelay': 'Delay', 'ZamDynamicEQ': 'EQ', 'ZamEQ2': 'EQ', 'ZamGEQ31': 'EQ', 'ZamGate': 'Gate', 'ZamGateX2': 'Gate',
     'ZamHeadX2': 'Spatial', 'ZamPhono': 'EQ', 'ZamTube': 'Simulator', 'envfollower': 'Dynamics',
     'capta': 'Utility', 'friza': 'Delay', 'panda': 'Compressor', 'vihda': 'Spatial', 'whaaa': 'Filter'}
+CLASS |= {'TheFunction': 'Utility', 'ThePilgrim': 'Filter', 'Wolpertinger': 'Instrument'}
 ABOUT = {
+    'thefunction': 'Sets the gain, phase and panning of the left and right channels separately.',
+    'thepilgrim': 'A one-knob filter: turn it down to remove highs, up to remove lows. Mix blends in the dry sound.',
+    'tumbetoene.tuxfamily.org': 'A synthesizer with saw, square and triangle waves and a band filter. Play it over MIDI. It sounds lower than the key you play.',
     'edisdim': 'Turns mid/side audio back into left and right. The partner of MidSide.', 'midside': 'Turns left and right audio into mid and side. The partner of EdIsDim.',
     'beatrepeater_mono': 'Repeats a slice of the incoming beat, in time with the tempo.', 'beatrepeater_stereo': 'Repeats a slice of the incoming beat, in time with the tempo. Stereo.',
     'beatslicer_mono': 'Cuts the incoming beat into slices and plays them in another order.', 'beatslicer_stereo': 'Cuts the incoming beat into slices and plays them in another order. Stereo.',
@@ -165,6 +168,9 @@ def licence_text(recipe, name, spdx, commit, url):
         out.append('Upstream states "GPL" without a version, which lets anyone choose a version (GPL version 3,\nsection 14). This package is distributed under version 3.\n')
     if recipe == 'distrho-ports-v6':
         out.append('This plugin includes the JUCE library, used here under the GPL version 3.\n')
+    if spdx == NONE:
+        out.append("The author's own source files state no licence, and neither does DISTRHO-Ports, which publishes them.\n"
+                   "The licence texts below are for JUCE and the port; they are not a statement by the plugin's author.\n")
     src = B / 'src' / ('tal-reverb' if recipe == 'distrho-ports-v6' else recipe)
     texts = [] if recipe in UNVERSIONED | {'distrho-ports-v6'} else [p for pat in ('*', 'trunk/*') for p in sorted(src.glob(pat)) if p.is_file() and re.match(r'(licen[sc]e|copying|unlicense|artwork-licen|authors|credits)', p.name, re.I)]
     if recipe == 'distrho-ports-v6':
@@ -244,7 +250,7 @@ def prepare(job):
         shutil.rmtree(d / 'modgui', ignore_errors=True)
     # --- metadata
     spdx = JUCE.get(stem, 'GPL-2.0-or-later' if 'drow' in stem else 'GPL-2.0-only') if recipe == 'distrho-ports-v6' else LICENCE[recipe]
-    lic = URIRef('http://spdx.org/licenses/' + spdx)
+    lic = Literal(spdx) if spdx == NONE else URIRef('http://spdx.org/licenses/' + spdx)
     versions = {(str(t.value(u, LV2.minorVersion)), str(t.value(u, LV2.microVersion))) for u in uris}
     title = SHOW.get(stem) or str(t.value(uris[0], DOAP.name))
     for u in uris:
@@ -254,14 +260,14 @@ def prepare(job):
         if len(versions) > 1 or versions & {('None', 'None'), ('0', '0')}:
             t.set(u, LV2.minorVersion, Literal(0)); t.set(u, LV2.microVersion, Literal(1))
         kinds = [str(o).split('#')[-1] for g in t.g.values() for o in g.objects(u, RDF.type)]
-        for old in [k for k in kinds if k in ('EnvelopePlugin', 'gatePlugin')]:     # not categories mod-ui knows
+        for old in [k for k in kinds if k in ('EnvelopePlugin', 'gatePlugin') or (stem, k) == ('ThePilgrim', 'PhaserPlugin')]:     # not categories mod-ui knows; the Pilgrim is a filter
             for f, g in t.g.items():
                 for ns in (LV2, MOD):
                     if (u, RDF.type, ns[old]) in g:
                         g.remove((u, RDF.type, ns[old])); t.dirty.add(f)
             kinds.remove(old)
             if not [k for k in kinds if k.endswith('Plugin') and k != 'Plugin']:
-                new = 'GatePlugin' if old == 'gatePlugin' else 'DynamicsPlugin'
+                new = {'gatePlugin': 'GatePlugin', 'PhaserPlugin': 'FilterPlugin'}.get(old, 'DynamicsPlugin')
                 t.add(u, RDF.type, LV2[new]); kinds.append(new)
         want = CLASS.get(tail(u)) or CLASS.get(stem)
         if want and not [k for k in kinds if k.endswith('Plugin') and k != 'Plugin']:
@@ -362,7 +368,7 @@ def main():
         out.rename(B / f'publish.{int(out.stat().st_mtime)}')
     out.mkdir()
     only = sys.argv[1:]
-    todo = [b for b in json.loads((B / 'bundles.json').read_text()) if b['bundle'] not in HELD and (not only or b['bundle'] in only)]
+    todo = [b for b in json.loads((B / 'bundles.json').read_text()) if not only or b['bundle'] in only]
     jobs = [(b, None, pins[b['recipe']], re.sub(r'\.git$', '', pins[b['recipe']][0]), up, places) for b in todo]
     with ProcessPoolExecutor(14) as ex:
         res = list(ex.map(prepare, jobs))

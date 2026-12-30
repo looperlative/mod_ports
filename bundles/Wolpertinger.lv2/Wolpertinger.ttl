@@ -1,0 +1,212 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://tumbetoene.tuxfamily.org> a lv2:InstrumentPlugin,
+        lv2:Plugin ;
+    lv2:extensionData <http://kxstudio.sf.net/ns/lv2ext/programs#Interface>,
+        <http://lv2plug.in/ns/ext/options#interface> ;
+    lv2:microVersion 1 ;
+    lv2:minorVersion 0 ;
+    lv2:port [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports <http://lv2plug.in/ns/ext/midi#MidiEvent> ;
+            lv2:designation lv2:control ;
+            lv2:index 0 ;
+            lv2:name "Events Input" ;
+            lv2:symbol "lv2_events_in" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 9 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Tune" ;
+            lv2:symbol "tune" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 10 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Filter X" ;
+            lv2:symbol "filter_x" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.400000 ;
+            lv2:index 11 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Resonance" ;
+            lv2:symbol "resonance" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.400000 ;
+            lv2:index 12 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Bandwidth" ;
+            lv2:symbol "bandwidth" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.250000 ;
+            lv2:index 13 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Velocity" ;
+            lv2:symbol "velocity" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.250000 ;
+            lv2:index 14 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Inertia" ;
+            lv2:symbol "inertia" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 15 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Passes" ;
+            lv2:symbol "passes" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.250000 ;
+            lv2:index 16 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Filter Freq" ;
+            lv2:symbol "filter_freq" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.250000 ;
+            lv2:index 17 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Attack" ;
+            lv2:symbol "attack" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.250000 ;
+            lv2:index 18 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Decay" ;
+            lv2:symbol "decay" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.0 ;
+            lv2:designation lv2:freeWheeling ;
+            lv2:index 1 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Freewheel" ;
+            lv2:portProperty <http://lv2plug.in/ns/ext/port-props#notOnGUI>,
+                lv2:toggled ;
+            lv2:symbol "lv2_freewheel" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 19 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Sustain" ;
+            lv2:symbol "sustain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 20 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Release" ;
+            lv2:symbol "release" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.100000 ;
+            lv2:index 21 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Filter Min" ;
+            lv2:symbol "filter_min" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 22 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Filter Max" ;
+            lv2:symbol "filter_max" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.500000 ;
+            lv2:index 23 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Oversampling" ;
+            lv2:symbol "oversampling" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 2 ;
+            lv2:name "Audio Output 1" ;
+            lv2:symbol "lv2_audio_out_1" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Audio Output 2" ;
+            lv2:symbol "lv2_audio_out_2" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.300000 ;
+            lv2:index 4 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Gain" ;
+            lv2:symbol "gain" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 5 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Clip" ;
+            lv2:symbol "clip" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 1.000000 ;
+            lv2:index 6 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Saw" ;
+            lv2:symbol "saw" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 7 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Rect" ;
+            lv2:symbol "rect" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            lv2:default 0.000000 ;
+            lv2:index 8 ;
+            lv2:maximum 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:name "Tri" ;
+            lv2:symbol "tri" ] ;
+    lv2:requiredFeature <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength>,
+        <http://lv2plug.in/ns/ext/urid#map> ;
+    mod:brand "Tumbetoene" ;
+    mod:label "Wolpertinger" ;
+    doap:license "Not stated by the author" ;
+    doap:maintainer [ foaf:name "tumbetoene" ] ;
+    doap:name "Wolpertinger" ;
+    rdfs:comment "A synthesizer with saw, square and triangle waves and a band filter. Play it over MIDI. It sounds lower than the key you play." .
+

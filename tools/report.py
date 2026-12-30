@@ -5,7 +5,6 @@ from collections import Counter
 from pathlib import Path
 T = Path(__file__).resolve().parent.parent; B = T / 'build'
 def tsv(f, k=1): return {l.split('\t')[k]: l.split('\t') for l in (B / f).read_text().splitlines() if '\t' in l} if (B / f).exists() else {}
-HELD = ('TheFunction.lv2', 'ThePilgrim.lv2', 'Wolpertinger.lv2')      # no licence found
 bundles = json.loads((B / 'bundles.json').read_text())
 host, dev, live = tsv('test-host.tsv'), tsv('test-device-alone.tsv'), tsv('live-test.tsv')
 pub = json.loads((B / 'publish.json').read_text())
@@ -42,7 +41,7 @@ o += ['', '## Every plugin', '', '| Plugin | Bundle | Licence | CPU | Emulator |
 for b in bundles:
     for u in b['uris']:
         k = u['uri']; f = lambda t: t[k][0].split()[0] if k in t else '-'
-        o.append('| `%s` | %s | %s | %s | %s | %s | %s |' % (k, b['bundle'], pub[b['bundle']]['licence'] if b['bundle'] in pub else '**no licence found, not published**', dev[k][6] + '%' if k in dev and dev[k][0] in ('ok', 'SILENT') else '-', f(host), f(dev), f(live)))
+        o.append('| `%s` | %s | %s | %s | %s | %s | %s |' % (k, b['bundle'], pub[b['bundle']]['licence'], dev[k][6] + '%' if k in dev and dev[k][0] in ('ok', 'SILENT') else '-', f(host), f(dev), f(live)))
 (T / 'PORTS.md').write_text('\n'.join(o) + '\n')
 print(n, 'plugins;', Counter(t[0] for u, t in dev.items()), Counter(t[0].split()[0] for t in live.values()))
 print('not tested on device:', [u['uri'] for b in bundles for u in b['uris'] if u['uri'] not in dev])

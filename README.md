@@ -77,7 +77,9 @@ are under the GNU GPL version 3 (`LICENSE`).
 MOD's pitch shifters and MrFreeze say only "GPL" upstream, without a version, which lets anyone choose one.
 They are distributed here under version 3.
 
-The Function, The Pilgrim and Wolpertinger build and work, but no licence was found for them, so they are not
-published. AidaDSP's sample models are left out because they may not be used commercially.
+The authors of The Function, The Pilgrim and Wolpertinger state no licence in their source, and neither does
+DISTRHO-Ports, which publishes it. Their packages say so.
+
+AidaDSP's sample models are left out because they may not be used commercially.
 mod-cabsim-IR-loader comes without its default recording, whose maker states no licence, so it is silent until
 you choose a cabinet file.
