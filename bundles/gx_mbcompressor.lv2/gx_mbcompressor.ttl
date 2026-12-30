@@ -417,7 +417,7 @@
             lv2:symbol "MODE3" ] ;
     lv2:project <http://guitarix.sourceforge.net/plugins/gx_mbcompressor_> ;
     mod:brand "Guitarix" ;
-    mod:label "GxMultiBandCompr" ;
+    mod:label "GxMultiBandCompressor" ;
     doap:license <http://spdx.org/licenses/GPL-3.0-or-later> ;
     doap:maintainer <http://guitarix.sourceforge.net#me> ;
     doap:name "GxMultiBandCompressor" ;

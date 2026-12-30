@@ -59,6 +59,7 @@ that emulation hides. Run both after changing a port: ordinary runs did not show
 | MOD pitch shifters | same freeze, right after a Fidelity change |
 | bentdelay | played uninitialised memory at start |
 | ams, beatslash, envfollower | CV jacks were invisible in mod-ui |
+| gxechocat, gxtubetremelo | their switches were lists without choices, which do not work in mod-ui |
 | airwindows Console7Channel | NaN with the fader at zero |
 
 ## Pedal graphics

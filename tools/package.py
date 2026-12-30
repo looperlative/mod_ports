@@ -27,6 +27,7 @@ REPO = 'https://github.com/looperlative/mod_ports'
 
 # No licence found for these
 HELD = {'cabsim-IR-loader.lv2', 'TheFunction.lv2', 'ThePilgrim.lv2', 'Wolpertinger.lv2'}
+BROKEN = {'gx_mbcompressor.lv2'}     # upstream's graphics lack the knob picture
 GPL3 = 'GPL-3.0-only'
 LICENCE = {r: l for l, rs in {
     'LGPL-3.0-or-later': 'abgate', 'LGPL-3.0-only': 'remaincalm-plugins',
@@ -210,7 +211,15 @@ def prepare(job):
     for f, g in t.g.items():
         for s in set(g.subjects(RDF.type, LV2.Plugin)) - set(uris):
             closure(g, s); t.dirty.add(f)
-    plain = bool(design)
+    plain = bool(design) or name in BROKEN
+    for f in d.glob('modgui/*.css') if name == 'gx_timray.lv2' else []:
+        f.write_text(re.sub(r'.*/resources/switches/grid\.png.*\n', '', f.read_text()))      # not in upstream's files
+    # a list without choices is a dead switch in mod-ui
+    for f, g in t.g.items():
+        for port in list(g.subjects(LV2.portProperty, LV2.enumeration)):
+            if g.value(port, LV2.scalePoint) is None and (float(g.value(port, LV2.minimum) or 0), float(g.value(port, LV2.maximum) or 1)) == (0, 1):
+                g.remove((port, LV2.portProperty, LV2.enumeration)); g.remove((port, LV2.portProperty, LV2.integer))
+                g.add((port, LV2.portProperty, LV2.toggled)); t.dirty.add(f)
     if plain:
         for u in uris:
             t.drop(u, GUI.gui)
