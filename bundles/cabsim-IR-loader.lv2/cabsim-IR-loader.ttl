@@ -1,0 +1,79 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix bsize: <http://lv2plug.in/ns/ext/buf-size#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix patch: <http://lv2plug.in/ns/ext/patch#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <http://lv2plug.in/ns/ext/state#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+@prefix work: <http://lv2plug.in/ns/ext/worker#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://moddevices.com/plugins/mod-devel/cabsim-IR-loader> a lv2:Plugin,
+        lv2:SimulatorPlugin ;
+    patch:writable <http://moddevices.com/plugins/mod-devel/cabsim-IR-loader#ir> ;
+    lv2:extensionData state:interface,
+        work:interface ;
+    lv2:microVersion 0 ;
+    lv2:minorVersion 1 ;
+    lv2:optionalFeature state:loadDefaultState,
+        lv2:hardRTCapable ;
+    lv2:port [ a atom:AtomPort,
+                lv2:InputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports patch:Message ;
+            lv2:designation lv2:control ;
+            lv2:index 0 ;
+            lv2:name "Control" ;
+            lv2:symbol "control" ],
+        [ a atom:AtomPort,
+                lv2:OutputPort ;
+            atom:bufferType atom:Sequence ;
+            atom:supports patch:Message ;
+            lv2:designation lv2:control ;
+            lv2:index 1 ;
+            lv2:name "Notify" ;
+            lv2:symbol "notify" ],
+        [ a lv2:AudioPort,
+                lv2:InputPort ;
+            lv2:index 2 ;
+            lv2:name "In" ;
+            lv2:symbol "in" ],
+        [ a lv2:AudioPort,
+                lv2:OutputPort ;
+            lv2:index 3 ;
+            lv2:name "Out" ;
+            lv2:symbol "out" ],
+        [ a lv2:ControlPort,
+                lv2:InputPort ;
+            units:unit units:db ;
+            lv2:default 0 ;
+            lv2:index 4 ;
+            lv2:maximum 0 ;
+            lv2:minimum -90 ;
+            lv2:name "Gain" ;
+            lv2:symbol "Gain" ] ;
+    lv2:project <http://lv2plug.in/ns/lv2> ;
+    lv2:requiredFeature bsize:powerOf2BlockLength,
+        urid:map,
+        work:schedule ;
+    mod:brand "MOD" ;
+    mod:label "IR loader cabsim" ;
+    doap:developer [ foaf:homepage <cabsim-IR-loader.ttl> ;
+            foaf:mbox <mailto:bram@moddevices.com> ;
+            foaf:name "Jarno Verheesen & Bram Giesen" ] ;
+    doap:license <http://spdx.org/licenses/ISC> ;
+    doap:maintainer [ foaf:homepage <http://moddevices.com> ;
+            foaf:mbox <mailto:bram@moddevices.com> ;
+            foaf:name "MOD" ] ;
+    doap:name "IR loader cabsim" ;
+    rdfs:comment "A speaker cabinet simulator that loads an impulse response (IR) file. It is silent until you choose one: put your files in the \"Speaker Cabinet IRs\" folder. It uses the first 42.7 ms of the file and converts other sample rates to 48 kHz, so trim any silence at the start." .
+
+<http://moddevices.com/plugins/mod-devel/cabsim-IR-loader#ir> a lv2:Parameter ;
+    rdfs:label "Impulse Response" ;
+    mod:fileTypes "cabsim" ;
+    rdfs:range atom:Path .
+

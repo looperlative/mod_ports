@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the packages for the LoopPad Pedal Collection from the finished bundles in lv2/.
 
-    ../../PedalCollection/.venv/bin/python tools/package.py
+    ../../PedalCollection/.venv/bin/python tools/package.py [bundle.lv2...]     (all by default)
 
 Writes build/packages/<id>/, the metadata of every package in bundles/ (kept in git, as the collection
 compares it with the package), and the collection's settings files in ../../PedalCollection/pedals/.
@@ -26,14 +26,15 @@ B = T / 'build'
 REPO = 'https://github.com/looperlative/mod_ports'
 
 # No licence found for these
-HELD = {'cabsim-IR-loader.lv2', 'TheFunction.lv2', 'ThePilgrim.lv2', 'Wolpertinger.lv2'}
+HELD = {'TheFunction.lv2', 'ThePilgrim.lv2', 'Wolpertinger.lv2'}
 BROKEN = {'gx_mbcompressor.lv2'}     # upstream's graphics lack the knob picture
+PLAIN = BROKEN | {'cabsim-IR-loader.lv2'}      # made of MOD's shared artwork
 GPL3 = 'GPL-3.0-only'
 LICENCE = {r: l for l, rs in {
     'LGPL-3.0-or-later': 'abgate', 'LGPL-3.0-only': 'remaincalm-plugins',
     'MIT': 'aether airwindows alo-labs loopor-labs nhe-taj-mahal nhe-taj-mahal-stereo regrader',
     'BSL-1.0': 'rezonateur stone-phaser-labs', 'BSD-3-Clause': 'chow-centaur ratatouille',
-    '0BSD': 'bluesbreaker fatfrog harmonicexciter rumor', 'ISC': 'hvcc-arcade hvcc-freezer hvcc-wow mod-convolution-loader',
+    '0BSD': 'bluesbreaker fatfrog harmonicexciter rumor', 'ISC': 'hvcc-arcade hvcc-freezer hvcc-wow mod-convolution-loader mod-cabsim-ir-loader',
     'WTFPL': 'shiru-plugins-labs', 'Apache-2.0': 'srmourasilva-plugins',
     'GPL-2.0-only': 'ams-lv2-labs artyfx artyfx-labs freaked rkrlv2 ykchorus-labs',
     'GPL-2.0-or-later': 'die-plugins die-plugins-labs infamous-plugins infamous-plugins-labs oneknob-series oneknob-series-labs '
@@ -170,6 +171,8 @@ def licence_text(recipe, name, spdx, commit, url):
         texts = [src / 'doc/GPL.txt', B / 'src/guitarix/trunk/COPYING']
         if spdx == 'MIT':
             texts.insert(0, T / 'licences/luftikus.txt')
+    if (T / 'licences' / f'{recipe}.txt').exists():     # upstream has it in its source files only
+        texts.append(T / 'licences' / f'{recipe}.txt')
     have = ' '.join(re.sub(r'\s+', ' ', p.read_text(errors='replace')) for p in texts)
     need = {'GPL-3': ('Version 3, 29 June 2007', B / 'src/caps-lv2/COPYING'), 'GPL-2': ('Version 2, June 1991', B / 'src/tap-lv2/COPYING')}.get(spdx[:5])
     if need and need[0] not in have:
@@ -192,6 +195,8 @@ def prepare(job):
     notes = []
     if recipe == 'aidadsp-lv2':
         shutil.rmtree(d / 'models')
+    if recipe == 'mod-cabsim-ir-loader':
+        (d / 'forward-audio_AliceInBones.wav').unlink()     # its maker states no licence
     # error messages name source files by their place on the build computer; same length, so nothing moves
     home = (str(Path.home()) + '/').encode()
     neutral = b'/' + b'build'.ljust(len(home) - 2, b'_')[:len(home) - 2] + b'/'
@@ -218,7 +223,7 @@ def prepare(job):
     for f, g in t.g.items():
         for s in set(g.subjects(RDF.type, LV2.Plugin)) - set(uris):
             closure(g, s); t.dirty.add(f)
-    plain = bool(design) or name in BROKEN
+    plain = bool(design) or name in PLAIN
     for f in d.glob('modgui/*.css') if name == 'gx_timray.lv2' else []:
         f.write_text(re.sub(r'.*/resources/switches/grid\.png.*\n', '', f.read_text()))      # not in upstream's files
     # a list without choices is a dead switch in mod-ui
@@ -276,6 +281,9 @@ def prepare(job):
             for s, p, o in list(g):
                 if 'deer%20ink' in str(o):
                     g.remove((s, p, o)); t.dirty.add(f)
+    if recipe == 'mod-cabsim-ir-loader':
+        t.drop(uris[0], STATE.state)        # named the recording left out above
+        t.set(uris[0], RDFS.comment, Literal(CABSIM))
     t.save()
     if plain:
         basic_gui.bundle(d, str(t.value(uris[0], MOD.brand)))
@@ -312,12 +320,19 @@ def prepare(job):
     return name, {'id': re.sub(r'[^A-Za-z0-9_-]', '-', stem).lower(), 'version': fx[0]['version'], 'uris': [e['uri'] for e in fx], 'show': show, 'licence': spdx}, notes, plain
 
 
+STATE = rdflib.Namespace('http://lv2plug.in/ns/ext/state#')
+CABSIM = ('A speaker cabinet simulator that loads an impulse response (IR) file. It is silent until you choose one: put your files in the '
+          '"Speaker Cabinet IRs" folder. It uses the first 42.7 ms of the file and converts other sample rates to 48 kHz, so trim any silence at the start.')
 BRANDS = {'airwindows': 'Airwindows', 'ams-lv2-labs': 'AMS', 'rkrlv2': 'Rakarrack', 'beatslash-lv2-labs': 'BeatSlash', 'deteriorate-lv2-labs': 'Deteriorate',
           'guitarix': 'Guitarix', 'artyfx': 'OpenAV', 'artyfx-labs': 'OpenAV', 'aether': "Dougal Stewart", 'dragonfly-reverb': 'Dragonfly'}
 
 
-def finish(good, recipe):
+def finish(good, some):
     for sub in (B / 'packages', T / 'bundles'):
+        if some:
+            for n, r in good.items():
+                shutil.rmtree(sub / (r['id'] if sub.name == 'packages' else n), ignore_errors=True)
+            continue
         if sub.exists():
             sub.rename(B / f'{sub.name}.{int(sub.stat().st_mtime)}')
         sub.mkdir()
@@ -356,9 +371,10 @@ def main():
             bad += 1; print('PROBLEM', n, notes)
     ids = [r['id'] for _, r, *_ in res if r]
     assert len(set(ids)) == len(ids), 'ids collide'
-    (B / 'publish.json').write_text(json.dumps({n: r for n, r, *_ in res if r}, indent=1))
-    if not only and not bad:
-        finish({n: r for n, r, *_ in res}, {b['bundle']: b['recipe'] for b in todo})
+    if not bad:
+        was = json.loads((B / 'publish.json').read_text()) if only else {}
+        (B / 'publish.json').write_text(json.dumps(was | {n: r for n, r, *_ in res if r}, indent=1))
+        finish({n: r for n, r, *_ in res}, bool(only))
     print(len(res), 'bundles,', sum(len(r['uris']) for _, r, *_ in res if r), 'plugins,', sum(p for *_, p in res), 'given a plain pedal,', bad, 'with a problem')
 
 

@@ -58,6 +58,7 @@ that emulation hides. Run both after changing a port: ordinary runs did not show
 | ams FFT vocoder | planned its FFTs in the audio thread: a dropout when added, and removing it then could freeze mod-host |
 | MOD pitch shifters | same freeze, right after a Fidelity change |
 | bentdelay | played uninitialised memory at start |
+| mod-cabsim-IR-loader | read past the end of the file name when saving; did not expand a shortened path when restoring (LoopPad's own saves do not need that) |
 | ams, beatslash, envfollower | CV jacks were invisible in mod-ui |
 | gxechocat, gxtubetremelo | their switches were lists without choices, which do not work in mod-ui |
 | airwindows Console7Channel | NaN with the fader at zero |
@@ -78,3 +79,5 @@ They are distributed here under version 3.
 
 The Function, The Pilgrim and Wolpertinger build and work, but no licence was found for them, so they are not
 published. AidaDSP's sample models are left out because they may not be used commercially.
+mod-cabsim-IR-loader comes without its default recording, whose maker states no licence, so it is silent until
+you choose a cabinet file.

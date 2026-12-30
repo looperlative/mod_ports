@@ -64,6 +64,7 @@ loopor-labs https://github.com/stevie67/loopor.git f89802c87db3b360c20af50ef2ade
 master_me https://github.com/trummerschlunk/master_me.git da3033e090372168dcda395103c84d4475491365 trummerschlunk/master_me
 matk https://github.com/brummer10/ModularAmpToolKit.lv2.git 0f65a665b31f4715cc1225d19dd868a8a5a90c13 brummer10/ModularAmpToolKit.lv2
 metaltone https://github.com/brummer10/MetalTone.git 3321e9df7093f722075c38b5106e3e250e094d95 brummer10/MetalTone
+mod-cabsim-ir-loader https://github.com/mod-audio/mod-cabsim-IR-loader.git 6fcc59f57f19b93db94cf74a5f529421a7fb4c16 mod-audio/mod-cabsim-IR-loader
 mod-convolution-loader https://github.com/mod-audio/mod-convolution-loader.git 0da4507eab4945f43d179227feae7599189ab2cd mod-audio/mod-convolution-loader
 mod-pitchshifter https://github.com/mod-audio/mod-pitchshifter.git efd26e6b02ddf9683ffae00a59ad72b5ab59d585 mod-audio/mod-pitchshifter
 molot-lite-mono-lv2-labs https://github.com/bernhardrusch/molot-lite-mono-lv2.git b2f8f6d04e9d33b38dfdcf3df9a98af0f3258b6f bernhardrusch/molot-lite-mono-lv2

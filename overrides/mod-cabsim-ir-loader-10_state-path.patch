@@ -1,0 +1,31 @@
+diff -ruN a/source/cabsim-IR-loader.c b/source/cabsim-IR-loader.c
+--- a/source/cabsim-IR-loader.c	2026-12-30 13:21:41.322823741 -0800
++++ b/source/cabsim-IR-loader.c	2026-12-30 13:39:15.438332644 -0800
+@@ -628,7 +628,7 @@
+         store(handle,
+                 self->uris.cab_ir,
+                 apath,
+-                strlen(self->ir->path) + 1,
++                strlen(apath) + 1,
+                 self->uris.atom_Path,
+                 LV2_STATE_IS_POD | LV2_STATE_IS_PORTABLE);
+         free(apath);
+@@ -658,7 +658,17 @@
+ 
+     if (value) {
+         const char* path = (const char*)value;
+-        ImpulseResponse *ir = load_ir(self, path, size);
++        // save() stored an abstract path: expand it again
++        char* apath = NULL;
++        for (int i = 0; features && features[i]; ++i) {
++            if (!strcmp(features[i]->URI, LV2_STATE__mapPath)) {
++                LV2_State_Map_Path* map_path = (LV2_State_Map_Path*)features[i]->data;
++                free(apath);
++                apath = map_path->absolute_path(map_path->handle, path);
++            }
++        }
++        ImpulseResponse *ir = apath ? load_ir(self, apath, strlen(apath) + 1) : load_ir(self, path, size);
++        free(apath);
+         if (ir) {
+             lv2_log_trace(&self->logger, "Restoring file %s\n", path);
+             free_ir(self, self->ir);

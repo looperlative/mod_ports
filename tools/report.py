@@ -6,10 +6,11 @@ from pathlib import Path
 T = Path(__file__).resolve().parent.parent; B = T / 'build'
 def tsv(f, k=1): return {l.split('\t')[k]: l.split('\t') for l in (B / f).read_text().splitlines() if '\t' in l} if (B / f).exists() else {}
 HELD = ('TheFunction.lv2', 'ThePilgrim.lv2', 'Wolpertinger.lv2')      # no licence found
-bundles = [b for b in json.loads((B / 'bundles.json').read_text()) if b['recipe'] != 'mod-cabsim-ir-loader']
+bundles = json.loads((B / 'bundles.json').read_text())
 host, dev, live = tsv('test-host.tsv'), tsv('test-device-alone.tsv'), tsv('live-test.tsv')
 pub = json.loads((B / 'publish.json').read_text())
 WHY = {
+ 'http://moddevices.com/plugins/mod-devel/cabsim-IR-loader': 'silent until an IR is loaded',
  'http://github.com/blablack/ams-lv2/ringmodulator': 'silent until a CV signal is connected',
  'http://kunz.corrupt.ch/products/tal-vocoder': 'silent until it gets MIDI notes',
  'http://moddevices.com/plugins/sooperlooper-2x2': 'Dry Level defaults to 0, so silent until something is recorded or Dry is raised',
