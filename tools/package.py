@@ -192,6 +192,13 @@ def prepare(job):
     notes = []
     if recipe == 'aidadsp-lv2':
         shutil.rmtree(d / 'models')
+    # error messages name source files by their place on the build computer; same length, so nothing moves
+    home = (str(Path.home()) + '/').encode()
+    neutral = b'/' + b'build'.ljust(len(home) - 2, b'_')[:len(home) - 2] + b'/'
+    for so in d.rglob('*.so'):
+        raw = so.read_bytes()
+        if home in raw:
+            so.write_bytes(raw.replace(home, neutral))
     # --- graphics
     mine = {s['slug'] for s in info['drawn'].values()}
     foreign = [p for p in d.rglob('*') if p.suffix in IMAGES and p.is_file() and md5(p) not in up and not any(s in p.name for s in mine) and p.name != 'manual.html']
